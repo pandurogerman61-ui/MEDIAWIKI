@@ -1,0 +1,76 @@
+# Manual de usuario y administración
+
+## Entrada y cuentas
+
+Ejecuta `Iniciar.cmd` y abre el portal. El menú de MediaWiki permite registrarse, iniciar sesión y cerrar sesión. Esta demostración admite registro de cuentas de guía; en una instalación empresarial se debe decidir el proceso de admisión antes de publicarla.
+
+El administrador y su contraseña aleatoria se conservan en `.env`; los perfiles ficticios y sus contraseñas aleatorias están en `.runtime/demo-credentials.json`. Una captura de esos archivos revelaría accesos. Los perfiles iniciales usan nombres terminados en Demo y se identifican como ficticios.
+
+## Leer, buscar y preguntar
+
+Desde Inicio, escribe palabras clave y selecciona Buscar. Los resultados proceden de MediaWiki y se enlazan al artículo real. El enlace de búsqueda completa abre los filtros y la paginación nativos.
+
+El botón **GuíaIA · necesito ayuda** aparece en todas las páginas. Permite llegar al editor, documentos, foros, comunidad y contribuciones. Estas indicaciones son ayuda preparada, disponible sin una API generativa. El diálogo se cierra con Cerrar o Escape y devuelve el foco al elemento de origen.
+
+Con el modelo local Qwen instalado y disponible, los resultados ofrecen Consultar las fuentes con IA. El modelo selecciona un fragmento y el servidor comprueba que exista literalmente en una fuente que puedes leer. Esto comprueba su procedencia, no la exactitud del documento. En un artículo aparecen Resumir y Explicar. Si no hay contexto suficiente o falla el modelo, se muestra un error. Una respuesta no se convierte en un procedimiento oficial. Gemini es una alternativa opcional.
+
+## Crear y editar
+
+Inicia sesión. En GuíaIA selecciona Crear un artículo, elige un título y abre el editor. Puedes utilizar las herramientas nativas de edición visual o código wiki; las herramientas adicionales de borrador se integran por ahora en el editor de código wiki.
+
+Durante la escritura se comprueba una lista de términos. Una advertencia permite corregirlos o preparar su reemplazo por asteriscos. Ese reemplazo solicita confirmación y afecta al borrador. El servidor vuelve a comprobarlo al guardar, incluso mediante la API.
+
+Las herramientas Mejorar redacción, Traducir y Revisar el tono consultan al proveedor cuando está configurado. Muestran primero una propuesta. Aplicarla requiere confirmación y no publica el artículo. Si cambias el borrador mientras llega una respuesta, el sistema evita sustituir tu nueva versión.
+
+Antes de guardar, selecciona Mostrar previsualización, comprueba fuentes y categorías y añade un resumen de edición respetuoso. Guardar registra una nueva revisión. Para comparar versiones, abre Historial y selecciona dos revisiones; restaurar genera otra revisión y conserva las anteriores.
+
+## Participar en los foros
+
+El enlace Foros reúne páginas de discusión por tema. Utiliza Añadir tema para formular una pregunta y Responder cuando DiscussionTools reconozca un comentario firmado. El editor nativo incorpora firma y fecha en las intervenciones nuevas. Si editas código wiki, `~~~~` produce tu firma y fecha al guardar mediante el editor/API nativos.
+
+Los párrafos de las conversaciones iniciales son ejemplos ficticios; no se presentan como publicaciones reales de personas distintas. Puedes crear temas nuevos para demostrar respuestas, historial y autores reales del sistema. El foro no es un chat instantáneo.
+
+## Documentos y perfiles
+
+En Documentos abre Subir un documento y selecciona un PDF o imagen autorizada de hasta 10 MB. Añade título, descripción y categoría. El sistema rechaza formatos no permitidos y revisa lenguaje de la descripción. El PDF inicial de bienvenida es un documento académico original, sin información operativa oficial.
+
+El directorio muestra las páginas del espacio Usuario. Cada integrante puede editar su presentación y enlazar su lista de contribuciones. Las imágenes de perfil pueden añadirse como archivos permitidos mediante la sintaxis nativa. Los perfiles son páginas wiki colaborativas, no un directorio con datos privados ni formularios de RR. HH.
+
+## Documentos privados y PDF
+
+Abre Documentos privados desde el menú. Selecciona un archivo, marca los grupos con quienes deseas compartirlo y confirma que tienes autorización para cargarlo. No seleccionar grupos mantiene el documento para el propietario y administradores. La carga sólo se acepta después del análisis de ClamAV. Si el antivirus no responde o requiere firmas nuevas, el sistema bloquea la operación.
+
+Cada tarjeta muestra únicamente archivos que puedes consultar. Descargar comprueba otra vez tus permisos. En Gestionar acceso, el propietario puede cambiar los grupos; retirar un grupo impide nuevas descargas y extracciones para sus integrantes. Los permisos no retiran copias que un destinatario ya descargó anteriormente.
+
+Leer texto del PDF extrae texto localmente. Resumir PDF con GuíaIA necesita el modelo configurado y, para documentos privados, pide confirmar el procesamiento del texto. Con Qwen y Ollama local el texto permanece en el equipo o servidor; una API externa sí recibiría el texto. La salida identifica sus fuentes y los límites de páginas/texto. No se realiza OCR de imágenes y se rechazan PDF cifrados o no compatibles.
+
+## Roles
+
+| Rol | Permisos principales |
+| --- | --- |
+| Visitante | Leer contenido público y buscar; no publicar ni usar generación |
+| Guía registrado | Editar artículos, participar en discusiones, subir formatos permitidos y usar GuíaIA configurada |
+| Coordinador | Lo anterior, publicar páginas institucionales/avisos y consultar el panel |
+| Moderador | Moderar mediante bloqueo, protección, borrado y reversión nativos; consultar panel |
+| Administrador | Gestionar usuarios y permisos, configuración y herramientas nativas |
+
+El espacio GuíaWiki contiene avisos y páginas institucionales y requiere `guiawiki-coordinate` para editar. El espacio de artículos y las discusiones siguen abiertos a los guías registrados. El panel requiere `guiawiki-admin` también en servidor. Ocultar un enlace no concede ni retira permisos.
+
+La administración de grupos se realiza en las herramientas nativas de MediaWiki con una cuenta autorizada. Los indicadores del panel reflejan registros reales; no muestran mejoras porcentuales ni costos estimados como si fueran mediciones.
+
+## Mantenimiento local
+
+`python scripts/local.py status` muestra los servicios locales y sus puertos, incluido Ollama cuando se usa IA local. Los registros técnicos locales están en `.runtime/logs`; no se guardan preguntas ni respuestas de GuíaIA en el backend.
+
+Para volver a sincronizar la extensión y aplicar migraciones/semillas sin sobrescribir páginas, ejecuta `python scripts/local.py setup`. Conserva `.env`, `.runtime/db` y los archivos subidos. Una actualización de las claves de base de datos requiere un procedimiento explícito; editar `.env` por sí solo no cambia contraseñas ya existentes.
+
+`python scripts/backup.py create` detiene temporalmente los servicios web, realiza un respaldo de MariaDB e imágenes y vuelve a iniciarlos si estaban activos. No borra datos. Las copias quedan en `backups`, fuera de Git y del servidor web.
+
+Las tareas de MediaWiki se procesan al preparar la instalación. Para ejecutarlas manualmente en este entorno, usa:
+
+```powershell
+python -c "import sys; sys.path.insert(0,'scripts'); import local; local.run_php(['maintenance/run.php','runJobs','--maxjobs=100'],local.configuration())"
+```
+
+En Docker el servicio opcional `jobs` atiende la cola periódicamente. La recuperación y despliegue están descritos en [DESPLIEGUE.md](DESPLIEGUE.md).
+

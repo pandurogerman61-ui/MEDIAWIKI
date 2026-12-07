@@ -1,0 +1,21 @@
+services:
+  proxy:
+    image: caddy:2.11.9-alpine@sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0
+    restart: unless-stopped
+    ports: ["80:80", "443:443", "443:443/udp"]
+    environment:
+      WIKI_DOMAIN: ${WIKI_DOMAIN:?Configura un dominio real}
+      ACME_EMAIL: ${ACME_EMAIL:?Configura correo para HTTPS}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on: [wiki]
+    networks: [frontend]
+  wiki:
+    environment:
+      WIKI_SERVER: https://${WIKI_DOMAIN}
+volumes:
+  caddy_data:
+  caddy_config:
+

@@ -1,0 +1,11 @@
+.git
+.env
+.env.*
+.runtime
+backups
+logs
+docs/evidencias
+node_modules
+__pycache__
+*.pyc
+

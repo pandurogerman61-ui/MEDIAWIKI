@@ -1,0 +1,40 @@
+{
+  "name": "GuiaWiki",
+  "version": "0.2.0",
+  "author": "GuíaWiki Amazonía",
+  "url": "https://www.mediawiki.org/wiki/Manual:Extensions",
+  "descriptionmsg": "guiawiki-desc",
+  "license-name": "GPL-2.0-or-later",
+  "type": "other",
+  "requires": {"MediaWiki": ">= 1.43.0", "platform": {"php": ">= 8.1.0", "ext-mbstring": "*"}},
+  "AutoloadNamespaces": {"GuiaWiki\\": "includes/"},
+  "MessagesDirs": {"GuiaWiki": ["i18n"]},
+  "Hooks": {
+    "BeforePageDisplay": "GuiaWiki\\Hooks::onBeforePageDisplay",
+    "EditFilterMergedContent": "GuiaWiki\\Hooks::onEditFilterMergedContent",
+    "UploadVerifyUpload": "GuiaWiki\\Hooks::onUploadVerifyUpload",
+    "UploadVerifyFile": "GuiaWiki\\Hooks::onUploadVerifyFile",
+    "LoadExtensionSchemaUpdates": "GuiaWiki\\Hooks::onLoadExtensionSchemaUpdates",
+    "SkinBuildSidebar": "GuiaWiki\\Hooks::onSkinBuildSidebar"
+  },
+  "SpecialPages": {"GuiaWiki": "GuiaWiki\\SpecialGuiaWiki", "DocumentosPrivados": "GuiaWiki\\SpecialPrivateDocuments"},
+  "APIModules": {"guiawiki": "GuiaWiki\\ApiGuiaWiki"},
+  "AvailableRights": ["guiaia", "guiawiki-admin", "guiawiki-coordinate", "guiawiki-private-admin"],
+  "GroupPermissions": {"user": {"guiaia": true}, "sysop": {"guiawiki-admin": true}},
+  "ResourceModules": {
+    "ext.guiawiki": {
+      "scripts": ["resources/guiawiki.js"],
+      "styles": ["resources/guiawiki.css"],
+      "dependencies": ["mediawiki.api", "mediawiki.util", "mediawiki.user"],
+      "localBasePath": "",
+      "remoteExtPath": "GuiaWiki"
+    }
+  },
+  "config": {
+    "GuiaWikiAIUrl": {"value": "http://guiaia:8000"},
+    "GuiaWikiAIToken": {"value": ""},
+    "GuiaWikiPrivateDir": {"value": ""}
+  },
+  "manifest_version": 2
+}
+

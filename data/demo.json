@@ -1,0 +1,358 @@
+{
+  "users": [
+    {
+      "name": "Ana Bosque Demo",
+      "specialty": "Interpretación ambiental",
+      "group": "guia"
+    },
+    {
+      "name": "Luis Río Demo",
+      "specialty": "Observación de aves",
+      "group": "guia"
+    },
+    {
+      "name": "María Sendero Demo",
+      "specialty": "Atención al visitante",
+      "group": "guia"
+    },
+    {
+      "name": "Carlos Collpa Demo",
+      "specialty": "Logística de recorridos",
+      "group": "coordinador"
+    },
+    {
+      "name": "Elena Hoja Demo",
+      "specialty": "Capacitación",
+      "group": "coordinador"
+    },
+    {
+      "name": "Pedro Guacamayo Demo",
+      "specialty": "Comunidad y convivencia",
+      "group": "moderador"
+    },
+    {
+      "name": "Rosa Tambopata Demo",
+      "specialty": "Patrimonio cultural",
+      "group": "guia"
+    },
+    {
+      "name": "Diego Selva Demo",
+      "specialty": "Documentación colaborativa",
+      "group": "guia"
+    }
+  ],
+  "pages": [
+    {
+      "title": "Categoría:Rutas turísticas",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\nAquí se reúnen aportes de demostración relacionados con rutas turísticas. Puedes consultar el historial de cada artículo y proponer mejoras desde su discusión."
+    },
+    {
+      "title": "Categoría:Destinos amazónicos",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\nAquí se reúnen aportes de demostración relacionados con destinos amazónicos. Puedes consultar el historial de cada artículo y proponer mejoras desde su discusión."
+    },
+    {
+      "title": "Categoría:Flora",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\nAquí se reúnen aportes de demostración relacionados con flora. Puedes consultar el historial de cada artículo y proponer mejoras desde su discusión."
+    },
+    {
+      "title": "Categoría:Fauna",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\nAquí se reúnen aportes de demostración relacionados con fauna. Puedes consultar el historial de cada artículo y proponer mejoras desde su discusión."
+    },
+    {
+      "title": "Categoría:Cultura local",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\nAquí se reúnen aportes de demostración relacionados con cultura local. Puedes consultar el historial de cada artículo y proponer mejoras desde su discusión."
+    },
+    {
+      "title": "Categoría:Atención al turista",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\nAquí se reúnen aportes de demostración relacionados con atención al turista. Puedes consultar el historial de cada artículo y proponer mejoras desde su discusión."
+    },
+    {
+      "title": "Categoría:Buenas prácticas",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\nAquí se reúnen aportes de demostración relacionados con buenas prácticas. Puedes consultar el historial de cada artículo y proponer mejoras desde su discusión."
+    },
+    {
+      "title": "Categoría:Equipamiento",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\nAquí se reúnen aportes de demostración relacionados con equipamiento. Puedes consultar el historial de cada artículo y proponer mejoras desde su discusión."
+    },
+    {
+      "title": "Categoría:Capacitación",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\nAquí se reúnen aportes de demostración relacionados con capacitación. Puedes consultar el historial de cada artículo y proponer mejoras desde su discusión."
+    },
+    {
+      "title": "Categoría:Procedimientos empresariales",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\nAquí se reúnen aportes de demostración relacionados con procedimientos empresariales. Puedes consultar el historial de cada artículo y proponer mejoras desde su discusión."
+    },
+    {
+      "title": "Categoría:Experiencias de los guías",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\nAquí se reúnen aportes de demostración relacionados con experiencias de los guías. Puedes consultar el historial de cada artículo y proponer mejoras desde su discusión."
+    },
+    {
+      "title": "Categoría:Preguntas frecuentes",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\nAquí se reúnen aportes de demostración relacionados con preguntas frecuentes. Puedes consultar el historial de cada artículo y proponer mejoras desde su discusión."
+    },
+    {
+      "title": "Categoría:Avisos",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\nComunicados académicos de la comunidad. Las fechas corresponden a la creación real de las páginas; no anuncian actividades empresariales reales."
+    },
+    {
+      "title": "Plantilla:Destino",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n{| class=\"wikitable\"\n! Destino !! {{{nombre|Por documentar}}}\n|-\n! Descripción\n| {{{descripcion|Ficha de demostración.}}}\n|-\n! Fuentes\n| {{{fuentes|Añadir fuentes oficiales antes de usar para planificar una visita.}}}\n|}"
+    },
+    {
+      "title": "Lago Sandoval",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n{{Destino|nombre=Lago Sandoval|descripcion=Ficha de ejemplo para organizar conocimientos de los guías.}}\n\n== Antes de completar esta ficha ==\nDocumenta la descripción y la ubicación con fuentes verificables. No añadas tarifas, horarios, coordenadas, restricciones o condiciones de acceso sin comprobarlas.\n\n== Aportes de la comunidad ==\nUtiliza la página de discusión para proponer información y conserva las referencias del aporte.\n\n== Consulta y verificación ==\n* [https://www.gob.pe/sernanp Servicio Nacional de Áreas Naturales Protegidas por el Estado]\n* [https://www.gob.pe/mincetur Ministerio de Comercio Exterior y Turismo]\n\nEstos enlaces orientan hacia instituciones; no acreditan datos específicos de esta ficha aún pendientes de documentación.\n\n[[Categoría:Destinos amazónicos]]\n\n[[Categoría:Rutas turísticas]]"
+    },
+    {
+      "title": "Reserva Nacional Tambopata",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n{{Destino|nombre=Reserva Nacional Tambopata|descripcion=Ficha de ejemplo para organizar conocimientos de los guías.}}\n\n== Antes de completar esta ficha ==\nDocumenta la descripción y la ubicación con fuentes verificables. No añadas tarifas, horarios, coordenadas, restricciones o condiciones de acceso sin comprobarlas.\n\n== Aportes de la comunidad ==\nUtiliza la página de discusión para proponer información y conserva las referencias del aporte.\n\n== Consulta y verificación ==\n* [https://www.gob.pe/sernanp Servicio Nacional de Áreas Naturales Protegidas por el Estado]\n* [https://www.gob.pe/mincetur Ministerio de Comercio Exterior y Turismo]\n\nEstos enlaces orientan hacia instituciones; no acreditan datos específicos de esta ficha aún pendientes de documentación.\n\n[[Categoría:Destinos amazónicos]]\n\n[[Categoría:Rutas turísticas]]"
+    },
+    {
+      "title": "Collpas de guacamayos",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n{{Destino|nombre=Collpas de guacamayos|descripcion=Ficha de ejemplo para organizar conocimientos de los guías.}}\n\n== Antes de completar esta ficha ==\nDocumenta la descripción y la ubicación con fuentes verificables. No añadas tarifas, horarios, coordenadas, restricciones o condiciones de acceso sin comprobarlas.\n\n== Aportes de la comunidad ==\nUtiliza la página de discusión para proponer información y conserva las referencias del aporte.\n\n== Consulta y verificación ==\n* [https://www.gob.pe/sernanp Servicio Nacional de Áreas Naturales Protegidas por el Estado]\n* [https://www.gob.pe/mincetur Ministerio de Comercio Exterior y Turismo]\n\nEstos enlaces orientan hacia instituciones; no acreditan datos específicos de esta ficha aún pendientes de documentación.\n\n[[Categoría:Destinos amazónicos]]\n\n[[Categoría:Rutas turísticas]]"
+    },
+    {
+      "title": "Río Madre de Dios",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n{{Destino|nombre=Río Madre de Dios|descripcion=Ficha de ejemplo para organizar conocimientos de los guías.}}\n\n== Antes de completar esta ficha ==\nDocumenta la descripción y la ubicación con fuentes verificables. No añadas tarifas, horarios, coordenadas, restricciones o condiciones de acceso sin comprobarlas.\n\n== Aportes de la comunidad ==\nUtiliza la página de discusión para proponer información y conserva las referencias del aporte.\n\n== Consulta y verificación ==\n* [https://www.gob.pe/sernanp Servicio Nacional de Áreas Naturales Protegidas por el Estado]\n* [https://www.gob.pe/mincetur Ministerio de Comercio Exterior y Turismo]\n\nEstos enlaces orientan hacia instituciones; no acreditan datos específicos de esta ficha aún pendientes de documentación.\n\n[[Categoría:Destinos amazónicos]]\n\n[[Categoría:Rutas turísticas]]"
+    },
+    {
+      "title": "Bosques amazónicos",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n{{Destino|nombre=Bosques amazónicos|descripcion=Ficha de ejemplo para organizar conocimientos de los guías.}}\n\n== Antes de completar esta ficha ==\nDocumenta la descripción y la ubicación con fuentes verificables. No añadas tarifas, horarios, coordenadas, restricciones o condiciones de acceso sin comprobarlas.\n\n== Aportes de la comunidad ==\nUtiliza la página de discusión para proponer información y conserva las referencias del aporte.\n\n== Consulta y verificación ==\n* [https://www.gob.pe/sernanp Servicio Nacional de Áreas Naturales Protegidas por el Estado]\n* [https://www.gob.pe/mincetur Ministerio de Comercio Exterior y Turismo]\n\nEstos enlaces orientan hacia instituciones; no acreditan datos específicos de esta ficha aún pendientes de documentación.\n\n[[Categoría:Destinos amazónicos]]\n\n[[Categoría:Rutas turísticas]]"
+    },
+    {
+      "title": "Senderos interpretativos",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n{{Destino|nombre=Senderos interpretativos|descripcion=Ficha de ejemplo para organizar conocimientos de los guías.}}\n\n== Antes de completar esta ficha ==\nDocumenta la descripción y la ubicación con fuentes verificables. No añadas tarifas, horarios, coordenadas, restricciones o condiciones de acceso sin comprobarlas.\n\n== Aportes de la comunidad ==\nUtiliza la página de discusión para proponer información y conserva las referencias del aporte.\n\n== Consulta y verificación ==\n* [https://www.gob.pe/sernanp Servicio Nacional de Áreas Naturales Protegidas por el Estado]\n* [https://www.gob.pe/mincetur Ministerio de Comercio Exterior y Turismo]\n\nEstos enlaces orientan hacia instituciones; no acreditan datos específicos de esta ficha aún pendientes de documentación.\n\n[[Categoría:Destinos amazónicos]]\n\n[[Categoría:Rutas turísticas]]"
+    },
+    {
+      "title": "Preparar una ficha de ruta",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n== Propuesta para la demostración ==\nDescribe el propósito del recorrido y separa los datos comprobados de las experiencias personales. Añade referencias y fecha de consulta. Revisa la ficha con un coordinador antes de usarla en una actividad real.\n\n== Colaborar ==\nPropón mejoras en la discusión de este artículo y documenta las fuentes de cualquier dato real que incorpores.\n\n[[Categoría:Rutas turísticas]]"
+    },
+    {
+      "title": "Registrar observaciones de flora",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n== Propuesta para la demostración ==\nAnota el nombre conocido y describe los rasgos observados. Si la identificación no está confirmada, indícalo. No inventes nombres científicos ni usos medicinales. Adjunta únicamente fotografías propias o autorizadas.\n\n== Colaborar ==\nPropón mejoras en la discusión de este artículo y documenta las fuentes de cualquier dato real que incorpores.\n\n[[Categoría:Flora]]"
+    },
+    {
+      "title": "Compartir observaciones de fauna",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n== Propuesta para la demostración ==\nDistingue la observación directa de los comentarios de terceros. Evita publicar ubicaciones sensibles y añade fuentes al identificar especies. Las recomendaciones deben revisarse antes de aplicarse.\n\n== Colaborar ==\nPropón mejoras en la discusión de este artículo y documenta las fuentes de cualquier dato real que incorpores.\n\n[[Categoría:Fauna]]"
+    },
+    {
+      "title": "Aprender de la cultura local",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n== Propuesta para la demostración ==\nSolicita autorización antes de publicar fotografías o relatos de personas. Atribuye el contenido a la fuente autorizada y evita presentar una experiencia individual como descripción de toda una comunidad.\n\n== Colaborar ==\nPropón mejoras en la discusión de este artículo y documenta las fuentes de cualquier dato real que incorpores.\n\n[[Categoría:Cultura local]]"
+    },
+    {
+      "title": "Responder consultas de visitantes",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n== Propuesta para la demostración ==\nLee la consulta completa, responde con información comprobada y enlaza el artículo pertinente. Si falta un dato, reconoce la limitación y solicita revisión del coordinador.\n\n== Colaborar ==\nPropón mejoras en la discusión de este artículo y documenta las fuentes de cualquier dato real que incorpores.\n\n[[Categoría:Atención al turista]]"
+    },
+    {
+      "title": "Comunicación respetuosa",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n== Propuesta para la demostración ==\nComenta la idea y evita atacar a la persona. Formula preguntas concretas y usa la discusión para resolver diferencias. El filtro de lenguaje puede advertir o bloquear términos definidos; los moderadores revisan el contexto.\n\n== Colaborar ==\nPropón mejoras en la discusión de este artículo y documenta las fuentes de cualquier dato real que incorpores.\n\n[[Categoría:Buenas prácticas]]"
+    },
+    {
+      "title": "Lista colaborativa de equipamiento",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n== Propuesta para la demostración ==\nRegistra el elemento, su función y la persona que revisó la lista. Esta es una plantilla académica; no contiene un inventario real ni una lista suficiente para realizar una expedición.\n\n== Colaborar ==\nPropón mejoras en la discusión de este artículo y documenta las fuentes de cualquier dato real que incorpores.\n\n[[Categoría:Equipamiento]]"
+    },
+    {
+      "title": "Primeros pasos en GuíaWiki",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n== Propuesta para la demostración ==\nInicia sesión, abre un artículo y revisa su historial. Utiliza la discusión para preguntar. Para practicar, crea un artículo cuyo título indique que es una prueba y revisa la previsualización antes de publicarlo.\n\n== Colaborar ==\nPropón mejoras en la discusión de este artículo y documenta las fuentes de cualquier dato real que incorpores.\n\n[[Categoría:Capacitación]]"
+    },
+    {
+      "title": "Organizar los procedimientos",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n== Propuesta para la demostración ==\nAsigna a cada propuesta un responsable y registra sus fuentes. Marca las propuestas pendientes de revisión. La IA no aprueba procedimientos y un texto generado no adquiere carácter oficial por publicarse en la wiki.\n\n== Colaborar ==\nPropón mejoras en la discusión de este artículo y documenta las fuentes de cualquier dato real que incorpores.\n\n[[Categoría:Procedimientos empresariales]]"
+    },
+    {
+      "title": "Registrar una experiencia profesional",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n== Propuesta para la demostración ==\nExplica qué aprendiste, cuándo ocurrió y qué parte es interpretación personal. Omite datos personales de visitantes. Relaciona el relato con una ruta sin añadir información operativa no comprobada.\n\n== Colaborar ==\nPropón mejoras en la discusión de este artículo y documenta las fuentes de cualquier dato real que incorpores.\n\n[[Categoría:Experiencias de los guías]]"
+    },
+    {
+      "title": "Preguntas frecuentes de la comunidad",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n== Propuesta para la demostración ==\nPara editar necesitas iniciar sesión. El historial permite ver quién cambió una página. Los documentos se publican desde Subir archivo. El botón GuíaIA permite encontrar las herramientas disponibles sin abrir un chat.\n\n== Colaborar ==\nPropón mejoras en la discusión de este artículo y documenta las fuentes de cualquier dato real que incorpores.\n\n[[Categoría:Preguntas frecuentes]]"
+    },
+    {
+      "title": "Añadir referencias a un artículo",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n== Propuesta para la demostración ==\nCopia la URL de una fuente verificable e indica qué afirmación respalda. Puedes escribir <nowiki><ref>Fuente consultada</ref></nowiki> y añadir <nowiki><references /></nowiki> al final. Revisa que el enlace funcione.\n\n== Colaborar ==\nPropón mejoras en la discusión de este artículo y documenta las fuentes de cualquier dato real que incorpores.\n\n[[Categoría:Capacitación]]"
+    },
+    {
+      "title": "Revisar el historial de cambios",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n== Propuesta para la demostración ==\nAbre la pestaña Historial. Selecciona dos revisiones para comparar sus diferencias. Una restauración genera una nueva revisión; no borra el historial anterior.\n\n== Colaborar ==\nPropón mejoras en la discusión de este artículo y documenta las fuentes de cualquier dato real que incorpores.\n\n[[Categoría:Capacitación]]"
+    },
+    {
+      "title": "Publicar documentos autorizados",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n== Propuesta para la demostración ==\nComprueba que tienes permiso para compartir el archivo. Se admiten PDF e imágenes de hasta 10 MB. Añade una descripción y una categoría. No subas documentos de identidad, contraseñas ni datos privados.\n\n== Colaborar ==\nPropón mejoras en la discusión de este artículo y documenta las fuentes de cualquier dato real que incorpores.\n\n[[Categoría:Procedimientos empresariales]]"
+    },
+    {
+      "title": "Dar la bienvenida a nuevos guías",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n== Propuesta para la demostración ==\nComparte el enlace al portal y explica cómo buscar, preguntar y revisar fuentes. Acompaña la primera edición y distingue los perfiles ficticios de esta demostración de los trabajadores reales.\n\n== Colaborar ==\nPropón mejoras en la discusión de este artículo y documenta las fuentes de cualquier dato real que incorpores.\n\n[[Categoría:Capacitación]]"
+    },
+    {
+      "title": "Proponer mejoras a la comunidad",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n== Propuesta para la demostración ==\nDescribe el problema, añade un ejemplo sin datos personales y propón un cambio concreto. Usa el foro de sugerencias y conserva la discusión para que otros integrantes puedan participar.\n\n== Colaborar ==\nPropón mejoras en la discusión de este artículo y documenta las fuentes de cualquier dato real que incorpores.\n\n[[Categoría:Buenas prácticas]]"
+    },
+    {
+      "title": "Organizar una discusión",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n== Propuesta para la demostración ==\nElige un título específico, plantea una pregunta y enlaza los artículos relacionados. Firma las respuestas mediante la herramienta de MediaWiki. Un foro conserva temas y respuestas; no es mensajería instantánea.\n\n== Colaborar ==\nPropón mejoras en la discusión de este artículo y documenta las fuentes de cualquier dato real que incorpores.\n\n[[Categoría:Procedimientos empresariales]]"
+    },
+    {
+      "title": "Comprobar información turística",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n== Propuesta para la demostración ==\nRevisa las fuentes oficiales y registra la fecha de consulta. Evita copiar horarios, restricciones o tarifas de textos antiguos. Cuando no puedas verificar un dato, márcalo como pendiente.\n\n== Colaborar ==\nPropón mejoras en la discusión de este artículo y documenta las fuentes de cualquier dato real que incorpores.\n\n[[Categoría:Buenas prácticas]]"
+    },
+    {
+      "title": "Usar GuíaIA con criterio",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n== Propuesta para la demostración ==\nLa ayuda de uso, la búsqueda y el filtro de términos funcionan mediante reglas. Resumir, explicar, mejorar la redacción y traducir requieren un proveedor generativo real. Revisa sus respuestas y confirma cada cambio antes de publicar.\n\n== Colaborar ==\nPropón mejoras en la discusión de este artículo y documenta las fuentes de cualquier dato real que incorpores.\n\n[[Categoría:Capacitación]]"
+    },
+    {
+      "title": "Usuario:Ana Bosque Demo",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n== Perfil ficticio ==\n'''Especialidad declarada en la demostración:''' Interpretación ambiental.\n\n'''Idiomas de ejemplo:''' español.\n\nEste perfil fue creado exclusivamente para demostrar el directorio y las contribuciones. No describe a una persona real.\n\n[[:Especial:Contribuciones/Ana Bosque Demo|Consultar contribuciones]]"
+    },
+    {
+      "title": "Usuario:Luis Río Demo",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n== Perfil ficticio ==\n'''Especialidad declarada en la demostración:''' Observación de aves.\n\n'''Idiomas de ejemplo:''' español.\n\nEste perfil fue creado exclusivamente para demostrar el directorio y las contribuciones. No describe a una persona real.\n\n[[:Especial:Contribuciones/Luis Río Demo|Consultar contribuciones]]"
+    },
+    {
+      "title": "Usuario:María Sendero Demo",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n== Perfil ficticio ==\n'''Especialidad declarada en la demostración:''' Atención al visitante.\n\n'''Idiomas de ejemplo:''' español.\n\nEste perfil fue creado exclusivamente para demostrar el directorio y las contribuciones. No describe a una persona real.\n\n[[:Especial:Contribuciones/María Sendero Demo|Consultar contribuciones]]"
+    },
+    {
+      "title": "Usuario:Carlos Collpa Demo",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n== Perfil ficticio ==\n'''Especialidad declarada en la demostración:''' Logística de recorridos.\n\n'''Idiomas de ejemplo:''' español.\n\nEste perfil fue creado exclusivamente para demostrar el directorio y las contribuciones. No describe a una persona real.\n\n[[:Especial:Contribuciones/Carlos Collpa Demo|Consultar contribuciones]]"
+    },
+    {
+      "title": "Usuario:Elena Hoja Demo",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n== Perfil ficticio ==\n'''Especialidad declarada en la demostración:''' Capacitación.\n\n'''Idiomas de ejemplo:''' español.\n\nEste perfil fue creado exclusivamente para demostrar el directorio y las contribuciones. No describe a una persona real.\n\n[[:Especial:Contribuciones/Elena Hoja Demo|Consultar contribuciones]]"
+    },
+    {
+      "title": "Usuario:Pedro Guacamayo Demo",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n== Perfil ficticio ==\n'''Especialidad declarada en la demostración:''' Comunidad y convivencia.\n\n'''Idiomas de ejemplo:''' español.\n\nEste perfil fue creado exclusivamente para demostrar el directorio y las contribuciones. No describe a una persona real.\n\n[[:Especial:Contribuciones/Pedro Guacamayo Demo|Consultar contribuciones]]"
+    },
+    {
+      "title": "Usuario:Rosa Tambopata Demo",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n== Perfil ficticio ==\n'''Especialidad declarada en la demostración:''' Patrimonio cultural.\n\n'''Idiomas de ejemplo:''' español.\n\nEste perfil fue creado exclusivamente para demostrar el directorio y las contribuciones. No describe a una persona real.\n\n[[:Especial:Contribuciones/Rosa Tambopata Demo|Consultar contribuciones]]"
+    },
+    {
+      "title": "Usuario:Diego Selva Demo",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n== Perfil ficticio ==\n'''Especialidad declarada en la demostración:''' Documentación colaborativa.\n\n'''Idiomas de ejemplo:''' español.\n\nEste perfil fue creado exclusivamente para demostrar el directorio y las contribuciones. No describe a una persona real.\n\n[[:Especial:Contribuciones/Diego Selva Demo|Consultar contribuciones]]"
+    },
+    {
+      "title": "Ayuda:Publicar conocimientos",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n== Crear o editar ==\n# Inicia sesión.\n# Usa GuíaIA y selecciona Crear un artículo, o abre un artículo y pulsa Editar.\n# Redacta, añade referencias y categorías.\n# Revisa la previsualización y el resumen de edición.\n# Confirma Guardar cambios.\n\n== Moderación ==\nLa advertencia local facilita corregir el borrador. El filtro del servidor impide guardar lenguaje prohibido incluso mediante la API. Puedes preparar un reemplazo por asteriscos, revisar y guardar después.\n\n== Herramientas generativas ==\nGuíaIA ofrece propuestas; no publica automáticamente. Si no hay proveedor configurado, informa del bloqueo."
+    },
+    {
+      "title": "MediaWiki:Mainpage",
+      "text": "Especial:GuiaWiki"
+    },
+    {
+      "title": "MediaWiki:Group-guia",
+      "text": "Guías turísticos"
+    },
+    {
+      "title": "MediaWiki:Group-coordinador",
+      "text": "Coordinadores"
+    },
+    {
+      "title": "MediaWiki:Group-moderador",
+      "text": "Moderadores"
+    },
+    {
+      "title": "MediaWiki:Sidebar",
+      "text": "* GuíaWiki Amazonía\n** Especial:GuiaWiki|Inicio\n** Categoría:Rutas turísticas|Rutas y destinos\n** GuíaWiki:Foros|Foros\n** Especial:GuiaWiki/comunidad|Comunidad\n** Especial:GuiaWiki/documentos|Documentos\n** Especial:GuiaWiki/ayuda|GuíaIA · herramientas\n* TOOLBOX"
+    },
+    {
+      "title": "Discusión:Comunidad/Consultas generales",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n== Pregunta de demostración ==\n¿Cómo podemos compartir conocimientos sobre consultas generales de forma clara y verificable?\n\nEsta pregunta y las respuestas siguientes son ejemplos ficticios publicados por el script de inicialización. No representan una conversación real.\n\n: Propuesta de ejemplo: enlazar el artículo relacionado y revisar juntos sus fuentes.\n:: Respuesta de ejemplo: podemos anotar lo que falta verificar antes de proponer una actualización.\n\n[[Categoría:Foros]]"
+    },
+    {
+      "title": "Discusión:Comunidad/Rutas y destinos",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n== Pregunta de demostración ==\n¿Cómo podemos compartir conocimientos sobre rutas y destinos de forma clara y verificable?\n\nEsta pregunta y las respuestas siguientes son ejemplos ficticios publicados por el script de inicialización. No representan una conversación real.\n\n: Propuesta de ejemplo: enlazar el artículo relacionado y revisar juntos sus fuentes.\n:: Respuesta de ejemplo: podemos anotar lo que falta verificar antes de proponer una actualización.\n\n[[Categoría:Foros]]"
+    },
+    {
+      "title": "Discusión:Comunidad/Experiencias profesionales",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n== Pregunta de demostración ==\n¿Cómo podemos compartir conocimientos sobre experiencias profesionales de forma clara y verificable?\n\nEsta pregunta y las respuestas siguientes son ejemplos ficticios publicados por el script de inicialización. No representan una conversación real.\n\n: Propuesta de ejemplo: enlazar el artículo relacionado y revisar juntos sus fuentes.\n:: Respuesta de ejemplo: podemos anotar lo que falta verificar antes de proponer una actualización.\n\n[[Categoría:Foros]]"
+    },
+    {
+      "title": "Discusión:Comunidad/Flora y fauna",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n== Pregunta de demostración ==\n¿Cómo podemos compartir conocimientos sobre flora y fauna de forma clara y verificable?\n\nEsta pregunta y las respuestas siguientes son ejemplos ficticios publicados por el script de inicialización. No representan una conversación real.\n\n: Propuesta de ejemplo: enlazar el artículo relacionado y revisar juntos sus fuentes.\n:: Respuesta de ejemplo: podemos anotar lo que falta verificar antes de proponer una actualización.\n\n[[Categoría:Foros]]"
+    },
+    {
+      "title": "Discusión:Comunidad/Equipamiento turístico",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n== Pregunta de demostración ==\n¿Cómo podemos compartir conocimientos sobre equipamiento turístico de forma clara y verificable?\n\nEsta pregunta y las respuestas siguientes son ejemplos ficticios publicados por el script de inicialización. No representan una conversación real.\n\n: Propuesta de ejemplo: enlazar el artículo relacionado y revisar juntos sus fuentes.\n:: Respuesta de ejemplo: podemos anotar lo que falta verificar antes de proponer una actualización.\n\n[[Categoría:Foros]]"
+    },
+    {
+      "title": "Discusión:Comunidad/Atención a visitantes",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n== Pregunta de demostración ==\n¿Cómo podemos compartir conocimientos sobre atención a visitantes de forma clara y verificable?\n\nEsta pregunta y las respuestas siguientes son ejemplos ficticios publicados por el script de inicialización. No representan una conversación real.\n\n: Propuesta de ejemplo: enlazar el artículo relacionado y revisar juntos sus fuentes.\n:: Respuesta de ejemplo: podemos anotar lo que falta verificar antes de proponer una actualización.\n\n[[Categoría:Foros]]"
+    },
+    {
+      "title": "Discusión:Comunidad/Capacitación",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n== Pregunta de demostración ==\n¿Cómo podemos compartir conocimientos sobre capacitación de forma clara y verificable?\n\nEsta pregunta y las respuestas siguientes son ejemplos ficticios publicados por el script de inicialización. No representan una conversación real.\n\n: Propuesta de ejemplo: enlazar el artículo relacionado y revisar juntos sus fuentes.\n:: Respuesta de ejemplo: podemos anotar lo que falta verificar antes de proponer una actualización.\n\n[[Categoría:Foros]]"
+    },
+    {
+      "title": "Discusión:Comunidad/Sugerencias para la empresa",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n== Pregunta de demostración ==\n¿Cómo podemos compartir conocimientos sobre sugerencias para la empresa de forma clara y verificable?\n\nEsta pregunta y las respuestas siguientes son ejemplos ficticios publicados por el script de inicialización. No representan una conversación real.\n\n: Propuesta de ejemplo: enlazar el artículo relacionado y revisar juntos sus fuentes.\n:: Respuesta de ejemplo: podemos anotar lo que falta verificar antes de proponer una actualización.\n\n[[Categoría:Foros]]"
+    },
+    {
+      "title": "Discusión:Comunidad/Avisos de la comunidad",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n== Pregunta de demostración ==\n¿Cómo podemos compartir conocimientos sobre avisos de la comunidad de forma clara y verificable?\n\nEsta pregunta y las respuestas siguientes son ejemplos ficticios publicados por el script de inicialización. No representan una conversación real.\n\n: Propuesta de ejemplo: enlazar el artículo relacionado y revisar juntos sus fuentes.\n:: Respuesta de ejemplo: podemos anotar lo que falta verificar antes de proponer una actualización.\n\n[[Categoría:Foros]]"
+    },
+    {
+      "title": "Discusión:Comunidad/Referencias para nuevas fichas",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n== Pregunta de demostración ==\n¿Cómo podemos compartir conocimientos sobre referencias para nuevas fichas de forma clara y verificable?\n\nEsta pregunta y las respuestas siguientes son ejemplos ficticios publicados por el script de inicialización. No representan una conversación real.\n\n: Propuesta de ejemplo: enlazar el artículo relacionado y revisar juntos sus fuentes.\n:: Respuesta de ejemplo: podemos anotar lo que falta verificar antes de proponer una actualización.\n\n[[Categoría:Foros]]"
+    },
+    {
+      "title": "Discusión:Comunidad/Organización de documentos",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n== Pregunta de demostración ==\n¿Cómo podemos compartir conocimientos sobre organización de documentos de forma clara y verificable?\n\nEsta pregunta y las respuestas siguientes son ejemplos ficticios publicados por el script de inicialización. No representan una conversación real.\n\n: Propuesta de ejemplo: enlazar el artículo relacionado y revisar juntos sus fuentes.\n:: Respuesta de ejemplo: podemos anotar lo que falta verificar antes de proponer una actualización.\n\n[[Categoría:Foros]]"
+    },
+    {
+      "title": "Discusión:Comunidad/Mejorar un artículo",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n== Pregunta de demostración ==\n¿Cómo podemos compartir conocimientos sobre mejorar un artículo de forma clara y verificable?\n\nEsta pregunta y las respuestas siguientes son ejemplos ficticios publicados por el script de inicialización. No representan una conversación real.\n\n: Propuesta de ejemplo: enlazar el artículo relacionado y revisar juntos sus fuentes.\n:: Respuesta de ejemplo: podemos anotar lo que falta verificar antes de proponer una actualización.\n\n[[Categoría:Foros]]"
+    },
+    {
+      "title": "Discusión:Comunidad/Primer aporte a la wiki",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n== Pregunta de demostración ==\n¿Cómo podemos compartir conocimientos sobre primer aporte a la wiki de forma clara y verificable?\n\nEsta pregunta y las respuestas siguientes son ejemplos ficticios publicados por el script de inicialización. No representan una conversación real.\n\n: Propuesta de ejemplo: enlazar el artículo relacionado y revisar juntos sus fuentes.\n:: Respuesta de ejemplo: podemos anotar lo que falta verificar antes de proponer una actualización.\n\n[[Categoría:Foros]]"
+    },
+    {
+      "title": "Discusión:Comunidad/Preguntas sobre el historial",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n== Pregunta de demostración ==\n¿Cómo podemos compartir conocimientos sobre preguntas sobre el historial de forma clara y verificable?\n\nEsta pregunta y las respuestas siguientes son ejemplos ficticios publicados por el script de inicialización. No representan una conversación real.\n\n: Propuesta de ejemplo: enlazar el artículo relacionado y revisar juntos sus fuentes.\n:: Respuesta de ejemplo: podemos anotar lo que falta verificar antes de proponer una actualización.\n\n[[Categoría:Foros]]"
+    },
+    {
+      "title": "Discusión:Comunidad/Convivencia y moderación",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n== Pregunta de demostración ==\n¿Cómo podemos compartir conocimientos sobre convivencia y moderación de forma clara y verificable?\n\nEsta pregunta y las respuestas siguientes son ejemplos ficticios publicados por el script de inicialización. No representan una conversación real.\n\n: Propuesta de ejemplo: enlazar el artículo relacionado y revisar juntos sus fuentes.\n:: Respuesta de ejemplo: podemos anotar lo que falta verificar antes de proponer una actualización.\n\n[[Categoría:Foros]]"
+    },
+    {
+      "title": "GuíaWiki:Foros",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n== Conversaciones ==\nEstas son páginas de discusión de MediaWiki organizadas por tema. Usa Añadir tema o Responder para participar; las fechas y los autores de nuevas intervenciones los registra el sistema.\n\n* [[Discusión:Comunidad/Consultas generales|Consultas generales]]\n* [[Discusión:Comunidad/Rutas y destinos|Rutas y destinos]]\n* [[Discusión:Comunidad/Experiencias profesionales|Experiencias profesionales]]\n* [[Discusión:Comunidad/Flora y fauna|Flora y fauna]]\n* [[Discusión:Comunidad/Equipamiento turístico|Equipamiento turístico]]\n* [[Discusión:Comunidad/Atención a visitantes|Atención a visitantes]]\n* [[Discusión:Comunidad/Capacitación|Capacitación]]\n* [[Discusión:Comunidad/Sugerencias para la empresa|Sugerencias para la empresa]]\n* [[Discusión:Comunidad/Avisos de la comunidad|Avisos de la comunidad]]\n* [[Discusión:Comunidad/Referencias para nuevas fichas|Referencias para nuevas fichas]]\n* [[Discusión:Comunidad/Organización de documentos|Organización de documentos]]\n* [[Discusión:Comunidad/Mejorar un artículo|Mejorar un artículo]]\n* [[Discusión:Comunidad/Primer aporte a la wiki|Primer aporte a la wiki]]\n* [[Discusión:Comunidad/Preguntas sobre el historial|Preguntas sobre el historial]]\n* [[Discusión:Comunidad/Convivencia y moderación|Convivencia y moderación]]\n"
+    },
+    {
+      "title": "Categoría:Foros",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\nDiscusiones académicas de la comunidad. No son un servicio de mensajería instantánea."
+    },
+    {
+      "title": "GuíaWiki:Acerca de",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\nGuíaWiki Amazonía es un proyecto académico construido sobre MediaWiki. La empresa, los perfiles y los procedimientos iniciales son ficticios. MediaWiki es software existente; la extensión GuiaWiki incorpora la personalización y las herramientas contextuales."
+    },
+    {
+      "title": "GuíaWiki:Política de privacidad",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\nEsta instalación es una demostración local. MediaWiki conserva usuarios, revisiones, contribuciones y registros necesarios para la colaboración. No publiques información personal sensible. Las claves de servicios se conservan en el servidor. El backend de GuíaIA no guarda conversaciones. El envío a proveedores externos está deshabilitado inicialmente y requiere habilitación del responsable de la instalación."
+    },
+    {
+      "title": "GuíaWiki:Limitación general de responsabilidad",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\nEl contenido inicial es académico y no describe condiciones actuales de acceso, tarifas, protocolos médicos o procedimientos oficiales. Comprueba las fuentes oficiales antes de utilizar información para actividades reales. Revisa todas las propuestas generadas por IA."
+    },
+    {
+      "title": "GuíaWiki:Bienvenida a la comunidad",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\nExplora el portal, consulta un artículo y revisa el historial para conocer cómo se conserva el conocimiento.\n\n[[Categoría:Avisos]]"
+    },
+    {
+      "title": "GuíaWiki:Práctica de edición colaborativa",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\nActividad de demostración sin fecha de convocatoria: dos integrantes pueden proponer cambios y comparar revisiones.\n\n[[Categoría:Avisos]]"
+    },
+    {
+      "title": "GuíaWiki:Materiales para comenzar",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\nConsulta [[Primeros pasos en GuíaWiki]] y [[Ayuda:Publicar conocimientos]].\n\n[[Categoría:Avisos]]"
+    },
+    {
+      "title": "GuíaWiki:Revisión de referencias",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\nLas fichas de destinos iniciales son ejemplos pendientes de documentación, sin horarios ni tarifas oficiales.\n\n[[Categoría:Avisos]]"
+    },
+    {
+      "title": "GuíaWiki:Convivencia en los foros",
+      "text": "'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\nPublica con respeto, revisa el tono del borrador y consulta al moderador ante un desacuerdo.\n\n[[Categoría:Avisos]]"
+    }
+  ]
+}

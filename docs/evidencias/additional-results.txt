@@ -1,0 +1,10 @@
+test_03_guide_can_publish_and_history_is_real (integration.IntegrationTests.test_03_guide_can_publish_and_history_is_real) ... ok
+test_10_disabled_provider_not_fake_answer (integration.IntegrationTests.test_10_disabled_provider_not_fake_answer) ... ok
+test_12_private_backend_rejects_direct_calls (integration.IntegrationTests.test_12_private_backend_rejects_direct_calls) ... ok
+test_17_discussion_with_signatures_and_different_authors (integration.IntegrationTests.test_17_discussion_with_signatures_and_different_authors) ... ok
+test_18_restore_creates_new_revision (integration.IntegrationTests.test_18_restore_creates_new_revision) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 42.672s
+
+OK

@@ -1,0 +1,16 @@
+{
+  "@metadata": {"authors": ["GuíaWiki Amazonía"]},
+  "guiawiki-desc": "Portal amazónico, asistencia contextual y moderación previa a la publicación.",
+  "guiawiki": "GuíaWiki Amazonía",
+  "documentosprivados": "Documentos privados",
+  "guiawiki-file-error": "$1",
+  "right-guiawiki-private-admin": "Administrar documentos privados y su auditoría",
+  "log-name-guiawiki-private": "Auditoría de documentos privados",
+  "log-description-guiawiki-private": "Registro restringido de cargas y cambios de acceso a documentos privados.",
+  "guiawiki-language-blocked": "Tu publicación contiene lenguaje no permitido. Revisa el texto con la ayuda de GuíaWiki y vuelve a guardarlo. No se ha publicado ni registrado una revisión con ese contenido.",
+  "right-guiaia": "Usar las herramientas generativas de GuíaIA",
+  "right-guiawiki-admin": "Consultar el panel de GuíaWiki",
+  "right-guiawiki-coordinate": "Publicar avisos y páginas institucionales",
+  "action-guiawiki-admin": "consultar el panel administrativo"
+}
+

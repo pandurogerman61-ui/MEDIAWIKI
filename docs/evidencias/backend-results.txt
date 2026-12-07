@@ -1,0 +1,18 @@
+test_answer_requires_sources (test_ai.BackendTests.test_answer_requires_sources) ... ok
+test_disabled_provider_is_explicit (test_ai.BackendTests.test_disabled_provider_is_explicit) ... ok
+test_draft_can_be_rewritten_without_articles (test_ai.BackendTests.test_draft_can_be_rewritten_without_articles) ... ok
+test_empty_provider_response_is_reported (test_ai.BackendTests.test_empty_provider_response_is_reported) ... ok
+test_external_transmission_requires_opt_in (test_ai.BackendTests.test_external_transmission_requires_opt_in) ... ok
+test_gemini_adapter_keeps_key_out_of_url (test_ai.BackendTests.test_gemini_adapter_keeps_key_out_of_url) ... ok
+test_input_types_and_limits (test_ai.BackendTests.test_input_types_and_limits) ... ok
+test_model_path_injection_is_rejected (test_ai.BackendTests.test_model_path_injection_is_rejected) ... ok
+test_ollama_adapter_and_server_only_url (test_ai.BackendTests.test_ollama_adapter_and_server_only_url) ... ok
+test_ollama_rejects_credentials_in_endpoint (test_ai.BackendTests.test_ollama_rejects_credentials_in_endpoint) ... ok
+test_private_http_endpoint_returns_401_for_unicode_header (test_ai.BackendTests.test_private_http_endpoint_returns_401_for_unicode_header) ... ok
+test_rate_limit_expires (test_ai.BackendTests.test_rate_limit_expires) ... ok
+test_sources_are_bounded_and_urls_not_forwarded (test_ai.BackendTests.test_sources_are_bounded_and_urls_not_forwarded) ... ok
+
+----------------------------------------------------------------------
+Ran 13 tests in 0.522s
+
+OK

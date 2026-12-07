@@ -1,0 +1,64 @@
+# Pruebas y matriz de trazabilidad
+
+## Evidencia disponible
+
+La verificación utiliza una instalación real de MediaWiki 1.43.13 con MariaDB 11.4.14 y PHP 8.3.37. Las pruebas principales se ejecutaron el 6 de diciembre de 2026; las pruebas finales de IA local corresponden al 7 de diciembre. Los archivos de evidencia conservan los resultados observados; el estado más reciente se registra en PROGRESS.md.
+
+| Prueba | Evidencia | Alcance |
+| --- | --- | --- |
+| Backend | `python -m unittest discover -s tests -p test_ai.py -v` | Validación, límites, autorización externa y contratos de adaptadores con transportes simulados |
+| IA local real | `evidencias/local-ai-results.json` | Cinco operaciones reales con Qwen2.5, traducción al inglés y selección de cita contrastada; acceso anónimo rechazado |
+| Integración | `evidencias/integration-results.txt` | API, cuentas, edición, historial, rechazo de lenguaje, búsqueda, permisos, cargas y descargas |
+| Navegador | `evidencias/browser-results.json` | Edge real, ayuda contextual, búsqueda, reemplazo confirmado, herramientas y respuesta de Parsoid |
+| Persistencia | `evidencias/persistence-results.json` | Reinicio de PHP, backend y MariaDB con comparación de páginas, usuarios, archivo y revisión |
+| Imágenes Docker | `evidencias/docker-images.json` | Existencia de etiquetas y digest en el registro oficial; no acredita un arranque de contenedores |
+| Respaldo y restauración | `evidencias/restore-results.json` | Restauración en otra base y carpetas nuevas; registros, archivos, API, login y descarga comprobados |
+| Documentos y antivirus | `evidencias/documents-results.txt` | Siete pruebas reales de ClamAV, extracción, acceso, revocación y protección de formularios |
+| Límites PDF | `evidencias/pdf-unit-results.txt` | Seis casos con texto real, cifrado, PDF sin texto, límite de páginas y antivirus no disponible |
+| Interfaz privada | `evidencias/documents-browser-results.json` | Carga privada, extracción, otra sesión sin acceso y diseño a 390 px |
+
+El informe de integración completo contiene 18 pruebas aprobadas, incluido el historial de discusiones y la restauración nativa de revisiones. El backend tiene 17 pruebas de contrato y el extractor seis pruebas adicionales. Las siete pruebas de documentos y antivirus emplean ClamAV y MediaWiki reales, sin simular el resultado del análisis. Los contratos de proveedor con transporte simulado no acreditan generación real; ésta se verifica por separado en scripts/verify-local-ai.py y su evidencia local-ai-results.json. Esta prueba incluye comprobación mínima del idioma y selección de una cita que debe coincidir con una fuente autorizada; no demuestra exactitud universal de los resúmenes.
+
+## Matriz
+
+| Necesidad | Implementación | Verificación o límite |
+| --- | --- | --- |
+| Wiki colaborativa | MediaWiki nativo, sin modificar su motor | Edición, autor y revisiones por API real |
+| Orientación dentro de la página | Botón GuíaIA, diálogo y navegación | Recorrido de navegador y cierre con Escape |
+| Encontrar información | SearchEngine de MediaWiki y enlaces locales | Búsqueda Sandoval y acceso a resultados |
+| Moderar antes de publicar | Hooks oficiales y filtro normalizado | Intentos rechazados conservan lastrevid |
+| Censurar en el borrador | Reemplazo por asteriscos confirmado | Prueba de navegador sin guardar automáticamente |
+| Moderar descripción de carga | UploadVerifyUpload | Carga rechazada sin página de archivo |
+| Evitar formatos peligrosos | Validación nativa de extensión/MIME y límite de tamaño | PDF cargado y descargado, EXE rechazado |
+| Autenticación y roles | Usuarios y grupos nativos | Visitante no edita, guía no administra ni publica avisos, coordinador sí publica avisos |
+| Proteger acciones | CSRF y permisos en servidor | Solicitudes sin token rechazadas |
+| IA con fuentes | Backend y recuperación autorizada | Contratos y error de configuración; generación real pendiente |
+| Documentos confidenciales | Tabla de extensión y almacén fuera del servidor web | Usuario ajeno sin listado, descarga ni acceso mediante IA; revocación comprobada |
+| Análisis antivirus | ClamAV con firmas oficiales y validación obligatoria | PDF limpio aceptado y prueba estándar EICAR rechazada |
+| Leer PDF | Proceso pypdf aislado y limitado | Texto extraído real y errores explícitos en documentos no compatibles |
+| Recuperar instalación | Ensayo en base y carpetas nuevas | Hashes, registros, API, autenticación y PDF descargado tras importar el respaldo |
+| Persistencia | Directorios locales/volúmenes | Mismos datos y hash del PDF tras reiniciar |
+| Interfaz adaptable | ResourceLoader y CSS responsive | Sin desbordamiento en 360, 390, 768, 1024, 1440 y 1920 px |
+| Disponibilidad independiente | Compose y proxy preparados | Pendiente de servidor y prueba externa |
+
+## Defectos corregidos durante la implementación
+
+- Ajustes del manifiesto de extensión al esquema v2 y requisitos de MediaWiki 1.43.
+- Uso de las API reales de comentarios, contenido y estadísticas de la versión instalada.
+- Cabeceras de autenticación del backend configuradas con MWHttpRequest::setHeader.
+- Respuesta 401 del servidor Python corregida para no reiniciar el socket por cuerpos pendientes en Windows.
+- Pruebas adaptadas al formato plural `errors` de la API moderna.
+- Manejo de bienvenida inicial de VisualEditor durante la automatización del editor.
+- Respaldo local corregido para la negociación TLS del cliente MariaDB en loopback.
+
+## Limitaciones y pendientes
+
+- Gemini no se ha probado con una clave real y es opcional. Qwen2.5 1.5B Instruct con Ollama local pasó la verificación real. El envío a API externas está deshabilitado. Las consultas locales muestran citas seleccionadas por IA y cotejadas con sus fuentes; los resúmenes y borradores siguen necesitando revisión.
+- Docker Engine no pudo ejecutarse por la virtualización deshabilitada que informó WSL 2.
+- No hay URL pública, certificado emitido ni servidor independiente comprobado.
+- Los artículos y archivos de la biblioteca nativa son públicos. La confidencialidad se implementa en Documentos privados, con el alcance y permisos descritos en el manual.
+- La extracción y el antivirus se verificaron. Los resúmenes generados de adjuntos utilizan el modelo local configurado y no necesitan clave API; OCR, traducción certificada y modo oscuro completo no están incluidos.
+- El filtro por palabras es limitado; no identifica todo abuso y necesita revisión de falsos positivos. La revisión del tono por IA requiere el proveedor real.
+- Las pruebas crean datos de prueba identificados y no miden reducción de tiempo, satisfacción ni mejoras empresariales. No se han inventado métricas de rendimiento.
+- El ensayo local de restauración pasó. El procedimiento debe repetirse en el servidor definitivo; no se ha sustituido la base activa.
+

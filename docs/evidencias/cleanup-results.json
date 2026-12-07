@@ -1,0 +1,127 @@
+{
+  "applied": true,
+  "files": [
+    {
+      "path": ".runtime\\EmptySettings.php",
+      "bytes": 7
+    },
+    {
+      "path": ".runtime\\check.json",
+      "bytes": 2342
+    },
+    {
+      "path": ".runtime\\clamav-release.json",
+      "bytes": 50813
+    },
+    {
+      "path": ".runtime\\clamav.zip",
+      "bytes": 225800047
+    },
+    {
+      "path": ".runtime\\guiawiki-source-3f859633a1d5.tar.gz",
+      "bytes": 939922
+    },
+    {
+      "path": ".runtime\\guiawiki-source-520d205f57b9.tar.gz",
+      "bytes": 1287354
+    },
+    {
+      "path": ".runtime\\home.html",
+      "bytes": 29219
+    },
+    {
+      "path": ".runtime\\integration-results.txt",
+      "bytes": 8924
+    },
+    {
+      "path": ".runtime\\mariadb-index.html",
+      "bytes": 1805
+    },
+    {
+      "path": ".runtime\\mariadb-releases.html",
+      "bytes": 116394
+    },
+    {
+      "path": ".runtime\\mariadb.sha256",
+      "bytes": 298
+    },
+    {
+      "path": ".runtime\\mariadb.zip",
+      "bytes": 97165882
+    },
+    {
+      "path": ".runtime\\mediawiki.tar.gz",
+      "bytes": 93289483
+    },
+    {
+      "path": ".runtime\\model-downloads\\183715c435899236895da3869489cc30ac241476b4971a20285b1a462818a5b4",
+      "bytes": 986048512
+    },
+    {
+      "path": ".runtime\\model-downloads\\3e4cb14174460404e7a233e531675303b2fbf7749c02f91864fe311ab6344e4f",
+      "bytes": 4410931680
+    },
+    {
+      "path": ".runtime\\ollama-0.40.21-windows-amd64.zip",
+      "bytes": 1742541101
+    },
+    {
+      "path": ".runtime\\ollama-models\\blobs\\sha256-2d54db2b9bb29ce7db54fea63a891f5859603813c555b1f88b5e0994652897f9",
+      "bytes": 1506
+    },
+    {
+      "path": ".runtime\\ollama-models\\blobs\\sha256-3e4cb14174460404e7a233e531675303b2fbf7749c02f91864fe311ab6344e4f",
+      "bytes": 2497280480
+    },
+    {
+      "path": ".runtime\\ollama-models\\blobs\\sha256-cff3f395ef3756ab63e58b0ad1b32bb6f802905cae1472e6a12034e4246fbbdb",
+      "bytes": 120
+    },
+    {
+      "path": ".runtime\\ollama-models\\blobs\\sha256-d18a5cc71b84bc4af394a31116bd3932b42241de70c77d2b76d69a314ec8aa12",
+      "bytes": 11338
+    },
+    {
+      "path": ".runtime\\ollama-models\\blobs\\sha256-e18a783aae5525fd2852fc94c985541a77e791e034abc2d3056474d59de336fc",
+      "bytes": 487
+    },
+    {
+      "path": ".runtime\\ollama-models\\manifests\\registry.ollama.ai\\library\\qwen3\\4b",
+      "bytes": 859
+    },
+    {
+      "path": ".runtime\\php-releases.json",
+      "bytes": 28782
+    },
+    {
+      "path": ".runtime\\php.zip",
+      "bytes": 34185054
+    },
+    {
+      "path": ".runtime\\private-page.html",
+      "bytes": 23782
+    },
+    {
+      "path": ".runtime\\probe-local-ai.py",
+      "bytes": 980
+    },
+    {
+      "path": ".runtime\\rl-guiawiki.js",
+      "bytes": 21746
+    },
+    {
+      "path": "ai-service\\__pycache__",
+      "bytes": 49442
+    },
+    {
+      "path": "scripts\\__pycache__",
+      "bytes": 82533
+    },
+    {
+      "path": "tests\\__pycache__",
+      "bytes": 56820
+    }
+  ],
+  "bytes": 10089957712,
+  "protected_data_unchanged": true
+}

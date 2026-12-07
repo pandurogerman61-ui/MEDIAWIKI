@@ -1,0 +1,142 @@
+# Progreso
+
+Inicio del análisis: 3 de diciembre de 2026. Última verificación: 7 de diciembre de 2026 (America/Lima).
+
+## Entorno observado
+
+- Carpeta inicialmente vacía.
+- Windows, PowerShell, Python 3.11.9, Node 24.16.0 y Git 2.56.1 disponibles.
+- Docker CLI 29.9.3 y Compose v5.7.1 instalados.
+- Docker Engine no está activo. WSL 2 informa que la virtualización no está habilitada y que debe comprobarse la característica Plataforma de máquina virtual y el firmware.
+- PHP no está en PATH. Existe una carpeta MySQL; aún no se ha utilizado ni modificado.
+- Sin credenciales de IA ni servidor público proporcionados. No se ha consumido una API de pago.
+
+## Implementado y comprobado
+
+- MediaWiki 1.43.13 instalado realmente con PHP 8.3.37 y MariaDB 11.4.14. Paquetes oficiales descargados y SHA256 fijados en scripts/artifacts.json.
+- Entorno Windows aislado en .runtime, con base de datos en 127.0.0.1:3307, web en 8080 y backend en 8091. No se utilizó la instalación MySQL preexistente ni se modificó WSL/BIOS.
+- Portal, categorías, directorio, documentos, avisos y panel mediante la extensión GuiaWiki. Los indicadores proceden de MediaWiki; no se añadieron métricas empresariales inventadas.
+- Edición, autenticación, historial, restauración, archivos y discusiones mediante mecanismos nativos. VisualEditor y Parsoid respondieron con contenido real.
+- GuíaIA contextual: navegación, formulario de creación, búsqueda, herramientas junto al artículo y herramientas del editor. Se distinguen explícitamente las funciones deterministas y las generativas.
+- Moderación durante la escritura y bloqueo en servidor por EditFilterMergedContent y UploadVerifyUpload. Reemplazo por asteriscos confirmado en el borrador. Rechazos sin nuevas revisiones ni página de archivo.
+- Permisos de guía, coordinador, moderador y administrador; visitante sin escritura. Panel y avisos institucionales protegidos desde servidor.
+- Backend privado con límites, tiempo de espera, fuentes acotadas, claves sólo en servidor y adaptadores Gemini, Ollama y OpenAI. Qwen2.5 1.5B Instruct pasó cinco operaciones reales a través de MediaWiki; el informe registra los textos observados y las comprobaciones de traducción y citas.
+- La elección actual es IA local gratuita con Ollama, sin clave API y con AI_ALLOW_EXTERNAL=false. Gemini queda opcional. No se contrató infraestructura ni se consumió una API de pago.
+- Semilla idempotente de 78 páginas iniciales: incluye 25 artículos, 15 discusiones de ejemplo, 8 perfiles ficticios, 5 avisos, categorías, plantillas y ayuda. Un PDF original fue importado y descargado. Las pruebas agregaron sus propias páginas y archivos identificados, por lo que los contadores actuales pueden ser mayores.
+- Reinicio real de los tres servicios: páginas, usuarios, revisión de Lago Sandoval y hash del PDF se conservaron. Evidencia en docs/evidencias/persistence-results.json.
+- Respaldo MariaDB e imágenes creado y validado estructuralmente. Detiene temporalmente la web para evitar escrituras durante la copia y la vuelve a iniciar. No se restauró sobre la base activa.
+- Dockerfiles, Compose, proxy HTTPS, instalador y volúmenes preparados. Etiquetas y digest verificados contra el registro oficial; configuración local y de producción validada con Compose sin imprimir secretos.
+- Git inicializado localmente. .env, .runtime y backups ignorados. Se revisaron los archivos de entrega contra los secretos locales y no se encontraron coincidencias. No se creó ni publicó un repositorio remoto sin destino proporcionado.
+- Documentación técnica, manuales, guion y propuesta comercial. El documento completo proporcionado por el usuario quedó en docs/PROYECTO.md con el módulo 14 sustituido por la asistencia contextual solicitada.
+
+## Pruebas y evidencias
+
+- 13 pruebas de backend aprobadas, incluidos límites, contratos simulados y rechazo HTTP de credenciales no válidas. docs/evidencias/backend-results.txt.
+- Suite de 18 pruebas de integración aprobada contra MediaWiki y MariaDB reales, repetida después de los cambios de documentos y antivirus. docs/evidencias/integration-results.txt.
+- Cinco verificaciones adicionales aprobadas: dos casos nuevos de discusión firmada y restauración de revisiones, y tres comprobaciones de funciones afectadas por la configuración. docs/evidencias/additional-results.txt. Son 18 casos de integración distintos en total.
+- 13 comprobaciones de navegador aprobadas en Microsoft Edge, incluyendo búsqueda, diálogo, reemplazo confirmado, error de proveedor y Parsoid. docs/evidencias/browser-results.json.
+- Sin desbordamiento del portal a 360, 390, 768, 1024, 1440 y 1920 píxeles. Capturas de escritorio, móvil, ayuda y moderación en docs/evidencias.
+- Verificación de sintaxis de PHP, Python y JavaScript completada.
+- Configuración del instalador con un archivo de ajustes vacío comprobada mediante --env-checks, sin crear ni sustituir otra base.
+
+## Correcciones realizadas
+
+- Compatibilidad del manifiesto con MediaWiki 1.43, API de comentarios/contenido/estadísticas y formato errors de la API.
+- Cabeceras de autenticación del backend y tratamiento de cuerpos HTTP rechazados en Windows.
+- Advertencia y reemplazo de términos Unicode en el editor, control de bienvenida de VisualEditor durante las pruebas y fuentes de copyright del pie de página.
+- TLS del cliente MariaDB ajustado únicamente para el enlace local de respaldo en loopback.
+- Estadísticas de usuarios recalculadas desde las tablas reales después de corregir un incremento duplicado en el script inicial.
+
+## Bloqueos y límites pendientes
+
+1. **IA real:** Qwen2.5 1.5B Instruct quedó instalado y comprobado sin clave ni envío externo. La evidencia y sus límites se registran al final de este documento. Gemini queda opcional; no necesita activarse.
+2. **Docker en este equipo:** motor Linux sin arrancar por la virtualización deshabilitada indicada por WSL 2. Se conservó la alternativa nativa y no se cambiaron características del sistema ni firmware.
+3. **Nube:** faltan servidor, dominio y acceso autorizados. No hay URL pública HTTPS, prueba desde otra red ni prueba con laptop apagada. La configuración no se presenta como un despliegue completado.
+4. **Recuperación:** se realizó la restauración aislada y pasó. Falta repetir el ensayo en el servidor definitivo cuando exista.
+5. **Alcance:** artículos y biblioteca pública; los archivos confidenciales tienen un almacén privado con ACL por propietario y grupos. ClamAV y extracción de PDF ya funcionan. El resumen generado usa el modelo configurado, actualmente Qwen local, sin clave. No se ha incorporado OCR ni medido rendimiento empresarial ni habilitado mensajería instantánea.
+
+## Comprobación personal
+
+Usar Iniciar.cmd para arrancar y abrir el portal. Consultar README.md para las credenciales locales, la configuración de IA local y los comandos de prueba. Detener.cmd apaga los servicios propios sin borrar datos. Los archivos de datos y los respaldos permanecen en el equipo.
+
+
+## Cierre de la verificación
+
+Se detuvieron los servicios propios al terminar las pruebas. La base, los archivos y el respaldo se conservaron. Iniciar.cmd vuelve a arrancar la aplicación y abre el navegador. El panel administrativo también pasó una comprobación adicional después de incorporar el estado real del backend.
+
+## Ampliación autorizada: documentos, protección y recuperación
+
+El usuario pidió completar los pendientes y fijó el presupuesto en cero. Se conservaron los datos existentes y se agregó:
+
+- ClamAV 1.5.5 portátil, verificado por SHA256 contra el paquete oficial, y firmas oficiales descargadas con FreshClam. Se aceptó un PDF real y se rechazó la cadena estándar EICAR mantenida únicamente en memoria.
+- Análisis obligatorio de cargas públicas y privadas. Si el antivirus falla o sus firmas superan el límite de antigüedad, se bloquea la carga; no hay aceptación silenciosa.
+- Biblioteca privada fuera del directorio web, con tabla creada mediante LoadExtensionSchemaUpdates y permisos por propietario/grupos. Se verificaron listado, descarga, extracción por IA, revocación y ausencia de índice público.
+- Extracción PDF en proceso separado con límites de memoria, tiempo y páginas. Casos de PDF cifrado, sin texto y truncado producen mensajes veraces. Se corrigió la codificación UTF-8 de la salida del proceso en Windows.
+- Acciones de lectura y resumen de PDF en la interfaz. El resumen privado requiere confirmación de envío del texto; la generación real todavía no se probó por falta de clave.
+- Ensayo real de restauración en `guiawiki_restore_249cb8ec282f` y carpetas nuevas: 87 páginas, 10 usuarios, 93 revisiones, dos archivos públicos y un documento privado en la copia del momento del ensayo. Se compararon ocho archivos públicos y uno privado por hash, y funcionaron API, login y descarga. Evidencia en docs/evidencias/restore-results.json.
+- Siete pruebas de documentos/antivirus y seis de límites del extractor aprobadas. La interfaz privada pasó cinco comprobaciones en Edge y móvil.
+- Configuración ClamAV para Docker compatible con ARM, con base Debian por digest y paquete LTS fijado. Configuración Compose validada; ejecución pendiente de motor/servidor.
+- Script de paquete sin secretos y scripts de despliegue en VM existente, sin crear infraestructura. Búsqueda de alternativas gratuitas documentada en docs/ALOJAMIENTO_GRATUITO.md: Oracle Always Free es la opción preparada; requiere cuenta elegible y capacidad disponible. No hay servicios contratados ni URL pública creada.
+- Diagnóstico confirma virtualización del firmware y SLAT no expuestos a Windows, aunque detecta un hipervisor. El proceso actual tampoco dispone de elevación administrativa completa. No se alteró BIOS ni se reinició el equipo para simular una solución.
+
+Los recuentos del ensayo describen esa copia y pueden ser menores que el estado actual después de las pruebas. La clave Gemini sigue ausente; se pidió al usuario guardarla localmente y proporcionar acceso al servidor gratuito. El permiso de trabajo ya está dado; lo pendiente es disponer de esos accesos.
+
+El usuario indicó que creará una cuenta Oracle Cloud gratuita. Se mantiene pendiente la cuenta/VM disponible, IP pública y acceso SSH; no se solicitó cambiar a un plan de pago. La comprobación final del archivo .env siguió indicando que no hay clave de Gemini. Las 18 pruebas generales, siete de documentos, seis de extracción y las comprobaciones de ambas interfaces pasaron. El paquete versionable se examinó contra los secretos locales y no mostró coincidencias. Al terminar se detuvieron los procesos propios, incluida la web del ensayo de restauración; los datos y las copias permanecen intactos.
+
+## Cambio solicitado: IA gratuita sin Gemini — 6 de diciembre de 2026
+
+El usuario pidió buscar e implementar una IA gratuita sin depender de Gemini ni de una clave. Se eligió Qwen3 4B cuantizado, con licencia Apache 2.0, ejecutado mediante Ollama local. El equipo informa 31 GB de RAM y NVIDIA RTX 5060 Laptop de 8 GB; Ollama detectó su backend CUDA. No se contrató ningún servicio.
+
+- Motor Ollama portátil 0.40.21 descargado y verificado contra el SHA256 oficial de GitHub. El instalador y los modelos permanecen dentro de `.runtime`, ignorado por Git.
+- Instalador `Instalar-IA.cmd` y descarga reanudable por fragmentos de 4 MB. La descarga original de Ollama se interrumpió en la conexión CDN; se recuperaron datos parciales y se añadió verificación del SHA256 completo antes de activar el modelo. La elección de IPv4 se limita al proceso y no modifica Windows.
+- Arranque y apagado integrados, API sólo en loopback y `OLLAMA_NO_CLOUD=1`. El backend rechaza modelos `:cloud`, ajusta tiempos de espera y comprueba la presencia del modelo en el estado de salud. La interfaz identifica las propuestas de IA local y conserva la confirmación para usar borradores y procesar documentos privados.
+- Configuración opcional Compose para el modelo, con imagen oficial fijada por digest y compatible con AMD64/ARM64. Sintaxis base y combinación con producción verificadas; no se ejecutaron contenedores ni se desplegó un servidor.
+- Volvieron a pasar las 18 pruebas generales de MediaWiki, siete de documentos/antivirus, 15 contratos del backend y cinco comprobaciones de la interfaz privada en Edge. Las pruebas de contrato no acreditan generación real.
+
+Al registrar esta entrada todavía se completa la descarga del modelo. La verificación real se realizará con `scripts/verify-local-ai.py`; sólo se declarará aprobada cuando haya respuestas reales y evidencia. La cuenta/VM gratuita y la publicación independiente de la laptop siguen pendientes. La VM prevista para web y antivirus aún no tiene capacidad medida para el modelo adicional.
+
+## Verificación final de IA gratuita — 7 de diciembre de 2026
+
+La opción operativa es **Qwen2.5 1.5B Instruct mediante Ollama local**, sin cuenta ni clave API. Modelo oficial de 986 MB, peso SHA256 `183715c435899236895da3869489cc30ac241476b4971a20285b1a462818a5b4`; el instalador verifica también los componentes del manifiesto. `.env` usa `AI_PROVIDER=ollama`, `AI_MODEL=qwen2.5:1.5b`, `AI_ALLOW_EXTERNAL=false` y `OLLAMA_NUM_GPU=0`. Ollama escucha sólo en loopback con funciones de nube deshabilitadas. Los secretos y modelos continúan ignorados por Git.
+
+Qwen3 4B se descargó íntegramente y su SHA256 coincidió, pero no aprobó las pruebas de la aplicación: el arranque CUDA fue lento y el modo de respuesta directa no se aplicó de forma fiable. No se acreditó ese modelo como operativo ni se eliminaron sus archivos. Se retiraron del código los auxiliares de su plantilla descartada.
+
+La primera comprobación de Qwen2.5 recibió cinco respuestas reales, pero la revisión encontró una traducción sin traducir y una respuesta con información ausente de la ficha. Se corrigieron las instrucciones para expresar el idioma y separar claramente texto, consulta y fuentes. La prueba ahora exige la traducción inglesa del ejemplo. Las consultas locales utilizan selección de citas por IA y cotejo literal en servidor: una cita ausente, vacía o incompleta se rechaza. Esto acredita procedencia, no la verdad del documento original. La interfaz explica esta función y mantiene las propuestas generativas separadas.
+
+La verificación final a través de MediaWiki pasó cinco operaciones: resumen de artículo (7,59 s), selección de cita en fuentes (4,11 s), mejora de redacción (3,33 s), traducción al inglés (3,02 s) y resumen de PDF (5,91 s). Son tiempos observados en esta ejecución, no una garantía. El acceso anónimo fue rechazado. El informe `docs/evidencias/local-ai-results.json` contiene las respuestas reales, el proveedor, las fuentes y el uso de CPU; no usa transportes simulados.
+
+También pasaron 17 pruebas de contrato del backend y 15 comprobaciones en Edge: seis anchos de pantalla, búsqueda, ayuda, filtro, propuesta real, rechazo/aceptación de la confirmación del borrador, consulta real con cita cotejada y respuesta nativa de Parsoid, sin excepciones JavaScript. Evidencias en `ai-contract-tests.txt`, `browser-results.json`, `ia-local-editor.png` e `ia-local-fuentes.png`. Los borradores del navegador no se publicaron.
+
+Se añadió advertencia de truncamiento y se impide incorporar automáticamente una propuesta incompleta al borrador. La búsqueda, la orientación y el filtro siguen identificados como reglas deterministas. Los resúmenes y traducciones del modelo pequeño necesitan revisión: esta comprobación no certifica exactitud universal, traducción profesional ni rendimiento multiusuario.
+
+La configuración Compose con Ollama se validó sintácticamente y utiliza una imagen oficial fijada por digest. El arranque de contenedores, la VM Oracle, HTTPS público y la disponibilidad con la laptop apagada continúan pendientes; no se crearon recursos facturables. No se borraron ni reinicializaron la base o los archivos existentes.
+
+Al cerrar la verificación se detuvieron los procesos propios, incluidos Ollama y el motor auxiliar de diagnóstico. `Iniciar.cmd` vuelve a iniciar la instalación local con Qwen2.5. Los datos, modelos y respaldos se conservaron.
+
+## Limpieza y preparación del despliegue — 7 de diciembre de 2026
+
+El usuario autorizó eliminar elementos sobrantes y confirmó que todavía no dispone de una VM. Se completó la limpieza local; la publicación sigue pendiente de servidor, IP y acceso SSH.
+
+- Se retiraron **10.089.957.712 bytes (10,1 GB)** de instaladores ya utilizados, fragmentos duplicados de modelos, Qwen3 descartado, páginas capturadas para diagnóstico, una prueba auxiliar y paquetes de código antiguos. El inventario está en `docs/evidencias/cleanup-results.json`.
+- Se conservaron MediaWiki y sus componentes, Qwen2.5 activo, la base, imágenes públicas, documentos privados, credenciales, copias restauradas de ensayo y respaldos. Las huellas de los archivos protegidos coincidieron antes y después de la limpieza. El limpiador rechaza destinos fuera del proyecto, enlaces y carpetas protegidas; cinco comprobaciones de estos destinos pasaron.
+- `scripts/cleanup.py` muestra los candidatos por defecto; `--apply` elimina únicamente la lista permitida con los servicios detenidos. Los instaladores registran paquetes verificados y reutilizan la instalación existente. Se comprobó esa reutilización bloqueando nuevas descargas, después de retirar los ZIP y TAR.
+- Los informes duplicados de integración y documentos se consolidaron en sus nombres canónicos. PLAN.md se mantiene porque es un entregable del proyecto y se actualizó para reflejar la IA local. README.md explica dónde está cada parte y cómo ejecutar el mantenimiento.
+- Los paquetes se generan en una sola ruta `.runtime/packages/guiawiki-source.tar.gz`, mediante reemplazo atómico. Se excluyen datos, respaldos, configuraciones locales, directorios de credenciales y formatos de claves privadas; no se modifica la configuración global de Git.
+- El despliegue gratuito ahora incorpora Ollama y Qwen2.5, deshabilita API externas y espera al modelo antes de iniciar GuíaIA. Rechaza un directorio remoto existente. Sintaxis Bash/PowerShell y Compose de producción con IA comprobadas; no se ejecutó en un servidor.
+- El reinicio posterior mantuvo 95 páginas, 10 usuarios, cuatro archivos publicados, la revisión de referencia y el mismo SHA256 del PDF. Las cinco operaciones reales de IA volvieron a pasar después de la limpieza. Sus informes actuales están en `persistence-results.json` y `local-ai-results.json`.
+
+Docker Engine sigue sin estar disponible en este Windows; se comprobó el error de conexión al motor. No se declara arranque Docker, HTTPS público ni disponibilidad con la laptop apagada. No se crearon cuentas, servidores ni recursos facturables.
+
+El paquete final de 106 archivos pasó la comprobación de exclusión de datos y secretos locales. Su huella y resultado están en `.runtime/packages/package-check.json`. Se comprobó también la sintaxis Python y se eliminaron encabezados duplicados en los manuales. Al terminar se detuvieron los servicios de prueba; `Iniciar.cmd` vuelve a abrir el sistema con los datos conservados.
+
+## Preparación para GitHub — 7 de diciembre de 2026
+
+El usuario pidió subir el proyecto a un repositorio y especificó `https://github.com/pandurogerman61-ui/MEDIAWIKI.git` como destino. No se activa facturación ni servicios de ejecución. GitHub Pages no admite PHP y no sustituye al servidor de MediaWiki.
+
+- Se amplió `.gitignore` para excluir también el estado local de agentes y nombres habituales de claves SSH. Se añadió `docs/GITHUB.md` con creación del repositorio, autenticación mediante navegador, subida y clonación.
+- Se añadió `.gitattributes` para conservar los archivos binarios, incluido el PDF de demostración, y los finales de línea compatibles con Linux y los lanzadores de Windows al clonar.
+- La revisión inicial de los 106 archivos versionables no encontró coincidencias con los cinco secretos locales comprobados, claves privadas ni formatos habituales de tokens GitHub, Google o AWS. Los datos persistentes, documentos privados, respaldos y modelos permanecen fuera del repositorio.
+- Git estaba inicializado en `main`, sin commits ni remotos. La integración GitHub todavía no está conectada y no se encontró `gh` en PATH. La consulta mediante Git al repositorio indicado funcionó y no devolvió ramas; el destino está vacío. La publicación se comprobará mediante Git antes de declararla terminada.
+- La API de GitHub confirmó que el repositorio de destino es público. Se conserva la visibilidad elegida por su propietario. La revisión del índice preparado aprobó 108 archivos (unos 2,14 MB), la exclusión de 12 rutas sensibles, la inclusión de `.env.example`, la ausencia de los secretos comprobados y la conservación exacta de PDF e imágenes. Evidencia local: `.runtime/packages/github-preflight.json`.
+
+Estos cambios son de preparación del repositorio y documentación. No modifican la aplicación ni requieren repetir las pruebas de integración que crean datos de demostración.

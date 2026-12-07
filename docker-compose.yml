@@ -1,0 +1,100 @@
+name: guiawiki
+services:
+  db:
+    image: mariadb:11.4.14@sha256:221c31c85c2243416cd7067326bc803694243bcf1d1edd3e655bee3e3124a476
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${DB_NAME:-guiawiki}
+      MARIADB_USER: ${DB_USER:-guiawiki}
+      MARIADB_PASSWORD: ${DB_PASSWORD:?Configura DB_PASSWORD en .env}
+      MARIADB_ROOT_PASSWORD: ${DB_ROOT_PASSWORD:?Configura DB_ROOT_PASSWORD en .env}
+    volumes:
+      - database:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+    networks: [data]
+  wiki:
+    build: .
+    restart: unless-stopped
+    ports: ["127.0.0.1:${WIKI_PORT:-8080}:80"]
+    environment:
+      WIKI_SERVER: ${WIKI_SERVER:-http://localhost:8080}
+      DB_HOST: db
+      DB_NAME: ${DB_NAME:-guiawiki}
+      DB_USER: ${DB_USER:-guiawiki}
+      DB_PASSWORD: ${DB_PASSWORD:?Configura DB_PASSWORD}
+      WIKI_SECRET_KEY: ${WIKI_SECRET_KEY:?Configura WIKI_SECRET_KEY}
+      WIKI_UPGRADE_KEY: ${WIKI_UPGRADE_KEY:?Configura WIKI_UPGRADE_KEY}
+      WIKI_ADMIN: ${WIKI_ADMIN:-Administrador}
+      WIKI_ADMIN_PASSWORD: ${WIKI_ADMIN_PASSWORD:?Configura WIKI_ADMIN_PASSWORD}
+      GUIAIA_URL: http://guiaia:8000
+      GUIAIA_SHARED_TOKEN: ${GUIAIA_SHARED_TOKEN:?Configura GUIAIA_SHARED_TOKEN}
+      GUIAWIKI_PRIVATE_DIR: /opt/guiawiki/private
+    volumes:
+      - uploads:/var/www/html/images
+      - private_state:/opt/guiawiki/.runtime
+      - private_documents:/opt/guiawiki/private
+    depends_on:
+      db: {condition: service_healthy}
+      guiaia: {condition: service_healthy}
+    networks: [data, services, frontend]
+  guiaia:
+    build: ./ai-service
+    restart: unless-stopped
+    environment:
+      GUIAIA_SHARED_TOKEN: ${GUIAIA_SHARED_TOKEN:?Configura GUIAIA_SHARED_TOKEN}
+      AI_PROVIDER: ${AI_PROVIDER:-none}
+      AI_MODEL: ${AI_MODEL:-}
+      AI_API_KEY: ${AI_API_KEY:-}
+      AI_ALLOW_EXTERNAL: ${AI_ALLOW_EXTERNAL:-false}
+      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+      OLLAMA_NUM_GPU: ${OLLAMA_NUM_GPU:-0}
+      AI_TIMEOUT: ${AI_TIMEOUT:-85}
+      AI_RATE_LIMIT: ${AI_RATE_LIMIT:-10}
+      CLAMAV_HOST: antivirus
+      CLAMAV_PORT: 3310
+    depends_on:
+      antivirus: {condition: service_healthy}
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    extra_hosts: ["host.docker.internal:host-gateway"]
+    networks: [services, egress]
+  antivirus:
+    build: ./antivirus
+    restart: unless-stopped
+    volumes: ["antivirus_signatures:/var/lib/clamav"]
+    networks: [services, egress]
+  jobs:
+    build: .
+    restart: unless-stopped
+    profiles: [jobs]
+    environment:
+      WIKI_SERVER: ${WIKI_SERVER:-http://localhost:8080}
+      DB_HOST: db
+      DB_NAME: ${DB_NAME:-guiawiki}
+      DB_USER: ${DB_USER:-guiawiki}
+      DB_PASSWORD: ${DB_PASSWORD}
+      WIKI_SECRET_KEY: ${WIKI_SECRET_KEY}
+      WIKI_UPGRADE_KEY: ${WIKI_UPGRADE_KEY}
+    command: ["sh", "-c", "while true; do php maintenance/run.php runJobs --maxjobs=100; sleep 30; done"]
+    volumes: ["uploads:/var/www/html/images"]
+    depends_on:
+      db: {condition: service_healthy}
+    networks: [data, services]
+networks:
+  data: {internal: true}
+  services: {internal: true}
+  frontend: {}
+  egress: {}
+volumes:
+  database:
+  uploads:
+  private_state:
+  private_documents:
+  antivirus_signatures:
+

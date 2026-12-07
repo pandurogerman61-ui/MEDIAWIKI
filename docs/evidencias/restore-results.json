@@ -1,0 +1,20 @@
+{
+  "passed": true,
+  "target_database": "guiawiki_restore_249cb8ec282f",
+  "live_database_untouched": true,
+  "records": {
+    "pages": 87,
+    "users": 10,
+    "revisions": 93,
+    "images": 2,
+    "private_documents": 1
+  },
+  "files_verified": {
+    "images": 8,
+    "private": 1
+  },
+  "mediawiki_api": true,
+  "restored_login": true,
+  "restored_pdf_download": true,
+  "scope": "Restauración real en base y carpetas nuevas. Conservadas para revisión; no se sustituyó la base activa."
+}

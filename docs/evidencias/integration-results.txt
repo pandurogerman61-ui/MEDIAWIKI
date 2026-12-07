@@ -1,0 +1,37 @@
+python : test_01_portal_and_native_statistics (__main__.IntegrationTests.test_01_portal_and_native_statistics) ... ok
+En línea: 2 Carácter: 1
++ python tests/integration.py > docs/evidencias/integration-tests.txt 2 ...
++ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (test_01_portal_...tistics) ... ok:String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+test_02_anonymous_cannot_write (__main__.IntegrationTests.test_02_anonymous_cannot_write) ... ok
+test_03_guide_can_publish_and_history_is_real 
+(__main__.IntegrationTests.test_03_guide_can_publish_and_history_is_real) ... ok
+test_04_blocked_edit_creates_no_revision (__main__.IntegrationTests.test_04_blocked_edit_creates_no_revision) ... ok
+test_05_filter_avoids_substring_false_positives 
+(__main__.IntegrationTests.test_05_filter_avoids_substring_false_positives) ... ok
+test_06_summary_is_also_moderated (__main__.IntegrationTests.test_06_summary_is_also_moderated) ... ok
+test_07_native_search_and_safe_links (__main__.IntegrationTests.test_07_native_search_and_safe_links) ... ok
+test_08_csrf_required (__main__.IntegrationTests.test_08_csrf_required) ... ok
+test_09_anonymous_cannot_use_generative_tools 
+(__main__.IntegrationTests.test_09_anonymous_cannot_use_generative_tools) ... ok
+test_10_disabled_provider_not_fake_answer (__main__.IntegrationTests.test_10_disabled_provider_not_fake_answer) ... ok
+test_11_dashboard_requires_server_permission (__main__.IntegrationTests.test_11_dashboard_requires_server_permission) 
+... ok
+test_12_private_backend_rejects_direct_calls (__main__.IntegrationTests.test_12_private_backend_rejects_direct_calls) 
+... ok
+test_13_internal_files_not_served (__main__.IntegrationTests.test_13_internal_files_not_served) ... ok
+test_14_institutional_announcements_require_coordinator 
+(__main__.IntegrationTests.test_14_institutional_announcements_require_coordinator) ... ok
+test_15_upload_description_is_moderated (__main__.IntegrationTests.test_15_upload_description_is_moderated) ... ok
+test_16_document_upload_download_and_format_restriction 
+(__main__.IntegrationTests.test_16_document_upload_download_and_format_restriction) ... ok
+test_17_discussion_with_signatures_and_different_authors 
+(__main__.IntegrationTests.test_17_discussion_with_signatures_and_different_authors) ... ok
+test_18_restore_creates_new_revision (__main__.IntegrationTests.test_18_restore_creates_new_revision) ... ok
+
+----------------------------------------------------------------------
+Ran 18 tests in 139.944s
+
+OK

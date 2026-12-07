@@ -1,0 +1,6 @@
+test_11_dashboard_requires_server_permission (integration.IntegrationTests.test_11_dashboard_requires_server_permission) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 20.602s
+
+OK
