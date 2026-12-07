@@ -37,9 +37,9 @@ Con Git y Python 3.11.8 o posterior instalados:
 ```powershell
 git clone https://github.com/pandurogerman61-ui/MEDIAWIKI.git
 cd MEDIAWIKI
-python scripts/local.py setup
+python main.py setup
 ```
 
-Después usa `Instalar-IA.cmd` para instalar el modelo local e `Iniciar.cmd` para abrir la aplicación. Es una instalación nueva con datos ficticios; no descarga los datos privados del equipo original. Consulta los requisitos y pasos completos en [README.md](../README.md) e [IA_LOCAL.md](IA_LOCAL.md).
+Después abre `main.py` en tu editor y pulsa **Run** para iniciar la aplicación y abrir el navegador; también sirve `Iniciar.cmd`. Es una instalación nueva con datos ficticios; no descarga los datos privados del equipo original. Consulta los requisitos y pasos completos en [README.md](../README.md) e [IA_LOCAL.md](IA_LOCAL.md).
 
 Fuentes oficiales consultadas el 7 de diciembre de 2026: [planes de GitHub](https://docs.github.com/en/get-started/learning-about-github/githubs-plans), [crear un repositorio](https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository) y [límites de GitHub Pages para lenguajes del servidor](https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site).

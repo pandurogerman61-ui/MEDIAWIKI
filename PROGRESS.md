@@ -141,3 +141,13 @@ El usuario pidió subir el proyecto a un repositorio y especificó `https://gith
 - Se creó el primer commit local `9fc339d` y se configuró `origin` con la URL indicada. El primer intento de subida devolvió HTTP 403: la credencial existente corresponde a `German583-leg`, sin permiso sobre el repositorio de `pandurogerman61-ui`. Se abrió el inicio de sesión por navegador para añadir la cuenta propietaria mediante Git Credential Manager, conservando la cuenta anterior. La autorización está pendiente; el proyecto todavía no se ha publicado.
 
 Estos cambios son de preparación del repositorio y documentación. No modifican la aplicación ni requieren repetir las pruebas de integración que crean datos de demostración.
+
+## Lanzador directo con Run — 7 de diciembre de 2026
+
+El usuario pidió ejecutar el proyecto desde un `main.py`, usando Run en el editor. Se añadió ese archivo en la raíz, con inicio por defecto y apertura del portal en el navegador. Usa el mismo intérprete de Python que el editor y resuelve las rutas desde su propio archivo, independientemente del directorio de trabajo.
+
+`Iniciar.cmd` y `Detener.cmd` usan ahora el mismo lanzador. Los comandos opcionales son `stop`, `status` y `setup`; `--no-browser` permite verificar el arranque sin abrir una pestaña. No se añadieron dependencias Python duplicadas: el lanzador usa sólo la biblioteca estándar y reutiliza el instalador existente. Una instalación ausente se comunica con la instrucción de preparación, sin reinicializar datos.
+
+La aplicación ya estaba ejecutándose al empezar este cambio. Pasaron la sintaxis y dos ejecuciones reales: el inicio predeterminado desde la carpeta padre abrió el navegador y `--no-browser` funcionó desde `scripts`. Ambas terminaron con código 0; el portal respondió HTTP 200 y la API identificó MediaWiki 1.43.13. Los PID de los servicios existentes permanecieron iguales. Evidencia local: `.runtime/packages/main-launcher-check.json`. Se conservaron los servicios del usuario activos y no se ejecutaron pruebas que crean páginas o documentos.
+
+La subida a GitHub sigue pendiente de autenticar `pandurogerman61-ui`: Git Credential Manager todavía enumera únicamente la cuenta anterior. El nuevo lanzador se conserva localmente y no se declara publicado.

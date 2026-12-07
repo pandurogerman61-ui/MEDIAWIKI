@@ -6,28 +6,30 @@ GuíaIA ofrece ayuda dentro de las páginas: búsqueda, orientación, herramient
 
 ## Abrir en este equipo
 
-Haz doble clic en **Iniciar.cmd**. Inicia MariaDB, Ollama, el antivirus, el backend y MediaWiki, y abre:
+Abre **main.py** en tu editor y pulsa **Run / Ejecutar archivo de Python**. También puedes hacer doble clic en **Iniciar.cmd**. Inicia MariaDB, Ollama, el antivirus, el backend y MediaWiki, y abre:
 
 <http://localhost:8080/index.php?title=Especial:GuiaWiki>
 
 También puedes ejecutar desde esta carpeta:
 
 ```powershell
-python scripts/local.py start
+python main.py
 ```
+
+`main.py` localiza la carpeta del proyecto aunque el editor ejecute desde otro directorio. El lanzador usa sólo la biblioteca estándar de Python y reutiliza la instalación existente. Cuando termina Run, los servicios siguen activos.
 
 La cuenta administradora está indicada por `WIKI_ADMIN` y su contraseña por `WIKI_ADMIN_PASSWORD` en el archivo local `.env`. Los accesos de los ocho perfiles ficticios están en `.runtime/demo-credentials.json`. No compartas estos archivos ni las copias de seguridad. No hay una contraseña pública predeterminada.
 
 Para detener los servicios propios sin borrar datos, usa **Detener.cmd** o:
 
 ```powershell
-python scripts/local.py stop
+python main.py stop
 ```
 
 La primera instalación en otro Windows requiere Python 3.11.8 o posterior, acceso a los servidores oficiales y el runtime de Visual C++ compatible con PHP:
 
 ```powershell
-python scripts/local.py setup
+python main.py setup
 ```
 
 Los binarios se descargan y verifican por SHA256 en `.runtime`. El instalador no modifica la instalación MySQL del equipo ni registra servicios de Windows. Si ya existen datos, los conserva; la semilla no sobrescribe páginas ni cambia contraseñas.
