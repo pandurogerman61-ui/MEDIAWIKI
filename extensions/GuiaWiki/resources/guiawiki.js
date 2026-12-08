@@ -243,19 +243,26 @@
         statusLabel = element( 'span', 'gw-dock-status', 'Comprobando el modelo…' ); statusLabel.id = 'gw-ai-status'; statusLabel.setAttribute( 'role', 'status' );
         identity.append( statusLabel ); launcher.append( avatar, identity );
         var content = element( 'div', 'gw-dock-content' ); content.id = 'gw-dock-content';
-        var desktop = window.matchMedia( '(min-width: 1280px)' ), preference = null;
+        var preference = null;
         try { preference = sessionStorage.getItem( 'gw-assistant-compact' ); } catch ( error ) { /* Almacenamiento opcional. */ }
-        var compact = preference === null ? !desktop.matches : preference === 'true';
-        var toggle = button( compact ? '+' : '−', function () {
-            compact = !compact; setCompact();
-            preference = String( compact );
+        var compact = true;
+        function hasRoom() {
+            var unit = parseFloat( getComputedStyle( document.documentElement ).fontSize ) || 16;
+            return window.innerWidth >= 80 * unit && window.innerHeight >= 38 * unit;
+        }
+        var toggle = button( '+', function () {
+            if ( !hasRoom() ) { openPanel( 'help' ); return; }
+            preference = String( !compact ); setCompact();
             try { sessionStorage.setItem( 'gw-assistant-compact', preference ); } catch ( error ) { /* Mantener la ayuda accesible. */ }
         }, true );
         toggle.className = 'gw-dock-toggle'; toggle.setAttribute( 'aria-controls', content.id );
         function setCompact() {
-            dock.classList.toggle( 'is-collapsed', compact ); toggle.textContent = compact ? '+' : '−';
+            var room = hasRoom(); compact = !room || preference === 'true';
+            dock.classList.toggle( 'is-collapsed', compact ); toggle.textContent = room ? ( compact ? '+' : '−' ) : '↗';
             document.body.classList.toggle( 'gw-companion-expanded', !compact );
-            toggle.setAttribute( 'aria-expanded', String( !compact ) ); toggle.setAttribute( 'aria-label', compact ? 'Expandir GuíaIA' : 'Minimizar GuíaIA' );
+            toggle.setAttribute( 'aria-label', room ? ( compact ? 'Expandir GuíaIA' : 'Minimizar GuíaIA' ) : 'Abrir herramientas de GuíaIA' );
+            if ( room ) { toggle.setAttribute( 'aria-expanded', String( !compact ) ); toggle.setAttribute( 'aria-controls', content.id ); toggle.removeAttribute( 'aria-haspopup' ); }
+            else { toggle.removeAttribute( 'aria-expanded' ); toggle.removeAttribute( 'aria-controls' ); toggle.setAttribute( 'aria-haspopup', 'dialog' ); }
             content.hidden = compact;
         }
         header.append( launcher, toggle );
@@ -264,8 +271,14 @@
         var actions = element( 'div', 'gw-dock-actions' );
         actions.append( button( 'Buscar', function () { openPanel( 'search' ); }, true ), button( editing ? 'Mi borrador' : 'Esta página', function () { openPanel( 'article' ); }, true ), button( 'Cómo usar', function () { openPanel( 'help' ); }, true ) );
         content.append( actions, element( 'p', 'gw-dock-note', 'Búsqueda y orientación por reglas. La IA genera sólo cuando tú lo pides.' ) );
-        dock.append( header, content ); document.body.append( dock ); setCompact();
-        desktop.addEventListener( 'change', function () { if ( preference === null ) { compact = !desktop.matches; setCompact(); } } );
+        dock.append( header, content ); document.body.append( dock );
+        var nativeHeader = document.querySelector( '.vector-header-container' ), readingArea = document.querySelector( '.mw-page-container' );
+        if ( nativeHeader && readingArea ) { document.body.classList.add( 'gw-layout-ready' ); }
+        setCompact();
+        window.addEventListener( 'resize', setCompact );
+        if ( nativeHeader ) { new ResizeObserver( setCompact ).observe( nativeHeader ); }
+        new MutationObserver( setCompact ).observe( document.documentElement, { attributes: true, attributeFilter: [ 'style' ] } );
+        if ( readingArea ) { readingArea.tabIndex = 0; readingArea.setAttribute( 'aria-label', 'Contenido de la página' ); }
         refreshAssistantStatus();
         window.setInterval( refreshAssistantStatus, 60000 );
         document.addEventListener( 'visibilitychange', function () { if ( !document.hidden && Date.now() - lastHealthCheck > 60000 ) { refreshAssistantStatus(); } } );
@@ -309,10 +322,63 @@
             input.addEventListener( 'input', filterTopics ); bar.append( label, input, count ); list.before( bar ); filterTopics();
         }
     }
+    function fitNativeMenus() {
+        var reading = document.querySelector( '.mw-page-container' );
+        if ( !reading ) { return; }
+        document.querySelectorAll( '.vector-dropdown-checkbox:checked' ).forEach( function ( toggle ) {
+            var dropdown = toggle.closest( '.vector-dropdown' ), menu = dropdown && dropdown.querySelector( '.vector-dropdown-content' );
+            if ( !menu || !menu.getClientRects().length ) { return; }
+            var withinReading = !!toggle.closest( '.mw-page-container' ), area = reading.getBoundingClientRect();
+            var limits = withinReading ? area : { top: 0, left: 0, right: window.innerWidth, bottom: area.bottom };
+            [ 'top', 'bottom', 'max-height', 'max-width', 'translate' ].forEach( function ( name ) { menu.style.removeProperty( name ); } );
+            var anchor = toggle.getBoundingClientRect(), gap = 8;
+            var above = Math.max( 0, anchor.top - limits.top - gap ), below = Math.max( 0, limits.bottom - anchor.bottom - gap );
+            var upward = menu.scrollHeight > below && above > below;
+            menu.style.top = upward ? 'auto' : '100%'; menu.style.bottom = upward ? '100%' : 'auto';
+            menu.style.maxHeight = Math.floor( upward ? above : below ) + 'px';
+            menu.style.maxWidth = Math.max( 0, limits.right - limits.left - gap * 2 ) + 'px';
+            var bounds = menu.getBoundingClientRect(), shift = 0;
+            if ( bounds.left < limits.left + gap ) { shift = limits.left + gap - bounds.left; }
+            else if ( bounds.right > limits.right - gap ) { shift = limits.right - gap - bounds.right; }
+            menu.style.translate = shift + 'px 0';
+        } );
+    }
     function ready() {
         var navigation = document.querySelector( '.gw-explore-nav' ), main = document.querySelector( '.mw-body' );
         if ( navigation && main ) { main.prepend( navigation ); }
+        if ( navigation ) {
+            var sections = navigation.querySelector( '.gw-nav-links' ); sections.id = 'gw-sections';
+            var sectionToggle = button( 'Explorar secciones ⌄', function () {
+                var opened = navigation.classList.toggle( 'is-open' ); sectionToggle.setAttribute( 'aria-expanded', String( opened ) );
+            }, true );
+            sectionToggle.className = 'gw-sections-toggle'; sectionToggle.setAttribute( 'aria-expanded', 'false' ); sectionToggle.setAttribute( 'aria-controls', sections.id );
+            navigation.prepend( sectionToggle );
+        }
+        var searchHeader = document.querySelector( '.vector-header' ), headerSearch = document.querySelector( '#p-search' );
+        if ( searchHeader && headerSearch ) {
+            var closeSearch = button( '×', function () {
+                searchHeader.classList.remove( 'vector-header-search-toggled' );
+                var trigger = headerSearch.querySelector( '.search-toggle' ); if ( trigger ) { trigger.focus(); }
+            }, true );
+            closeSearch.className = 'gw-search-close'; closeSearch.setAttribute( 'aria-label', 'Cerrar búsqueda' ); headerSearch.after( closeSearch );
+            headerSearch.addEventListener( 'keydown', function ( event ) { if ( event.key === 'Escape' ) { closeSearch.click(); } } );
+        }
         installAssistant(); installDiscovery();
+        document.addEventListener( 'change', function ( event ) {
+            if ( event.target.matches( '.vector-dropdown-checkbox' ) ) { window.requestAnimationFrame( fitNativeMenus ); }
+        } );
+        window.addEventListener( 'resize', function () { window.requestAnimationFrame( fitNativeMenus ); } );
+        var reading = document.querySelector( '.mw-page-container' );
+        if ( reading ) { reading.addEventListener( 'scroll', function () { window.requestAnimationFrame( fitNativeMenus ); }, { passive: true } ); }
+        function fitTables() {
+            document.querySelectorAll( '#mw-content-text table.wikitable, #mw-content-text table.mw-datatable' ).forEach( function ( table ) {
+                if ( table.parentNode.classList.contains( 'gw-table-scroll' ) ) { return; }
+                var wrapper = element( 'div', 'gw-table-scroll' ); wrapper.tabIndex = 0;
+                wrapper.setAttribute( 'role', 'region' ); wrapper.setAttribute( 'aria-label', 'Tabla de contenido; desplaza para consultar todas las columnas' );
+                table.before( wrapper ); wrapper.append( table );
+            } );
+        }
+        fitTables(); mw.hook( 'wikipage.content' ).add( fitTables );
         document.querySelectorAll( '[data-gw-action]' ).forEach( function ( node ) { node.addEventListener( 'click', function () { openPanel( node.dataset.gwAction ); } ); } );
         function processPdf( node ) {
             var card = node.closest( 'article' );

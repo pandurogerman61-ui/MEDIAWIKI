@@ -11,6 +11,7 @@ La verificación utiliza una instalación real de MediaWiki 1.43.13 con MariaDB 
 | Integración | `evidencias/integration-results.txt` | API, cuentas, edición, historial, rechazo de lenguaje, búsqueda, permisos, cargas y descargas |
 | Navegador | `evidencias/browser-results.json` | Edge real, ayuda contextual, búsqueda, reemplazo confirmado, herramientas y respuesta de Parsoid |
 | Diseño amazónico y GuíaIA visible | `evidencias/design-results.json` | Seis anchuras, paisajes, filtros, foros, estado real sin secretos, generación anónima denegada y resumen real con Ollama; incluye un caso visual de indisponibilidad con respuesta de estado simulada |
+| Adaptación de la interfaz | `evidencias/responsive-results.json` | Geometría sin superposición, buscador a 320px, orientación horizontal, texto al 200% y ventanas CSS equivalentes al área de lectura con zoom; no automatiza el zoom nativo del navegador |
 | Persistencia | `evidencias/persistence-results.json` | Reinicio de PHP, backend y MariaDB con comparación de páginas, usuarios, archivo y revisión |
 | Imágenes Docker | `evidencias/docker-images.json` | Existencia de etiquetas y digest en el registro oficial; no acredita un arranque de contenedores |
 | Respaldo y restauración | `evidencias/restore-results.json` | Restauración en otra base y carpetas nuevas; registros, archivos, API, login y descarga comprobados |

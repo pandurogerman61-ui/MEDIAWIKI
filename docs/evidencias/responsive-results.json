@@ -1,0 +1,209 @@
+{
+  "passed": true,
+  "checks": [
+    "Diez tamaños y orientaciones con zonas separadas y sin desbordamiento",
+    "Reflujo con ventanas CSS equivalentes a ampliación de 80% a 400%",
+    "Texto ampliado al 200% sin conservar una tarjeta demasiado grande",
+    "Lupa, campo y botón de búsqueda completos a 320px; cierre accesible",
+    "Buscador de portada utilizable sin que GuíaIA tape el botón",
+    "Herramientas de GuíaIA dentro de una ventana corta y cierre alcanzable",
+    "Menú nativo de herramientas dentro del área de lectura, también en horizontal",
+    "Artículos, foros y biblioteca sin barras superpuestas al principio o al final",
+    "Tablas con desplazamiento propio y enlaces nativos conservados",
+    "Panel Apariencia ausente aunque estuviera fijado; sin excepciones JavaScript"
+  ],
+  "viewports": [
+    {
+      "label": "320×568",
+      "width": 320,
+      "height": 568,
+      "expanded": false
+    },
+    {
+      "label": "360×640",
+      "width": 360,
+      "height": 640,
+      "expanded": false
+    },
+    {
+      "label": "390×844",
+      "width": 390,
+      "height": 844,
+      "expanded": false
+    },
+    {
+      "label": "768×1024",
+      "width": 768,
+      "height": 1024,
+      "expanded": false
+    },
+    {
+      "label": "1024×768",
+      "width": 1024,
+      "height": 768,
+      "expanded": false
+    },
+    {
+      "label": "1280×720",
+      "width": 1280,
+      "height": 720,
+      "expanded": true
+    },
+    {
+      "label": "1440×900",
+      "width": 1440,
+      "height": 900,
+      "expanded": true
+    },
+    {
+      "label": "1920×1080",
+      "width": 1920,
+      "height": 1080,
+      "expanded": true
+    },
+    {
+      "label": "844×390",
+      "width": 844,
+      "height": 390,
+      "expanded": false
+    },
+    {
+      "label": "568×320",
+      "width": 568,
+      "height": 320,
+      "expanded": false
+    },
+    {
+      "label": "Viewport equivalente a 80%",
+      "width": 1800,
+      "height": 1125,
+      "expanded": true
+    },
+    {
+      "label": "Viewport equivalente a 125%",
+      "width": 1152,
+      "height": 720,
+      "expanded": false
+    },
+    {
+      "label": "Viewport equivalente a 150%",
+      "width": 960,
+      "height": 600,
+      "expanded": false
+    },
+    {
+      "label": "Viewport equivalente a 200%",
+      "width": 720,
+      "height": 450,
+      "expanded": false
+    },
+    {
+      "label": "Viewport equivalente a 300%",
+      "width": 480,
+      "height": 300,
+      "expanded": false
+    },
+    {
+      "label": "Viewport equivalente a 400%",
+      "width": 360,
+      "height": 225,
+      "expanded": false
+    },
+    {
+      "label": "Texto 200% a 1440px",
+      "width": 1440,
+      "height": 900,
+      "expanded": false
+    },
+    {
+      "label": "Texto 200% a 768px",
+      "width": 768,
+      "height": 900,
+      "expanded": false
+    },
+    {
+      "label": "Texto 200% a 390px",
+      "width": 390,
+      "height": 900,
+      "expanded": false
+    },
+    {
+      "label": "Menú móvil abierto",
+      "width": 320,
+      "height": 640,
+      "expanded": false
+    },
+    {
+      "label": "Buscador móvil abierto",
+      "width": 320,
+      "height": 640,
+      "expanded": false
+    },
+    {
+      "label": "Búsqueda en portada",
+      "width": 320,
+      "height": 640,
+      "expanded": false
+    },
+    {
+      "label": "GuíaWiki:Foros",
+      "width": 390,
+      "height": 844,
+      "expanded": false
+    },
+    {
+      "label": "GuíaWiki:Foros al final",
+      "width": 390,
+      "height": 844,
+      "expanded": false
+    },
+    {
+      "label": "Lago Sandoval",
+      "width": 390,
+      "height": 844,
+      "expanded": false
+    },
+    {
+      "label": "Lago Sandoval al final",
+      "width": 390,
+      "height": 844,
+      "expanded": false
+    },
+    {
+      "label": "Especial:GuiaWiki/documentos",
+      "width": 390,
+      "height": 844,
+      "expanded": false
+    },
+    {
+      "label": "Especial:GuiaWiki/documentos al final",
+      "width": 390,
+      "height": 844,
+      "expanded": false
+    },
+    {
+      "label": "Artículo con tabla y navegación nativa",
+      "width": 390,
+      "height": 844,
+      "expanded": false
+    },
+    {
+      "label": "Antigua preferencia Apariencia fijada",
+      "width": 1440,
+      "height": 900,
+      "expanded": true
+    },
+    {
+      "label": "Regreso a móvil con preferencia de escritorio guardada",
+      "width": 390,
+      "height": 844,
+      "expanded": false
+    }
+  ],
+  "zoom_scope": "Ventanas CSS equivalentes al área disponible al usar zoom; no cambia ni automatiza el ajuste de zoom del navegador del usuario.",
+  "screenshots": [
+    "adaptacion-buscador.png",
+    "adaptacion-escritorio.png",
+    "adaptacion-movil.png"
+  ]
+}

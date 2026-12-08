@@ -24,6 +24,7 @@ const address = title => base + '/index.php?' + new URLSearchParams({ title });
     const capture = async name => {
         await page.evaluate(async () => {
             window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
+            document.querySelector('.mw-page-container').scrollTo({ top: 0, left: 0, behavior: 'instant' });
             await document.fonts.ready;
             await new Promise(requestAnimationFrame);
             await new Promise(requestAnimationFrame);

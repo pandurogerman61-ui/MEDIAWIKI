@@ -10,7 +10,9 @@ El administrador y su contraseña aleatoria se conservan en `.env`; los perfiles
 
 Desde Inicio, escribe palabras clave y selecciona Buscar. Los resultados proceden de MediaWiki y se enlazan al artículo real. El enlace de búsqueda completa abre los filtros y la paginación nativos.
 
-La tarjeta **GuíaIA** está visible en las páginas y muestra el estado real del modelo. Usa Buscar, Esta página o Cómo usar; al pulsar su nombre se abren las herramientas. El signo menos permite minimizarla y el signo más volver a expandirla. En móvil comienza compacta para dejar espacio al contenido. Las herramientas permiten llegar al editor, documentos, foros, comunidad y contribuciones. Estas indicaciones son ayuda preparada, disponible sin una API generativa. El panel se cierra con Cerrar o Escape y devuelve el foco al elemento de origen.
+La tarjeta **GuíaIA** está visible en las páginas y muestra el estado real del modelo. Usa Buscar, Esta página o Cómo usar; al pulsar su nombre se abren las herramientas. En una ventana amplia, el signo menos permite minimizarla y el signo más volver a expandirla. Si la pantalla es estrecha o baja, se compacta automáticamente y la flecha abre sus herramientas. El contenido y el asistente ocupan zonas separadas. Las herramientas permiten llegar al editor, documentos, foros, comunidad y contribuciones. Estas indicaciones son ayuda preparada, disponible sin una API generativa. El panel se cierra con Cerrar o Escape y devuelve el foco al elemento de origen.
+
+La distribución se ajusta al dispositivo y al zoom; no hace falta un panel Apariencia. En móvil, **Explorar secciones** despliega la navegación. La lupa abre el buscador de la cabecera y el botón **Cerrar búsqueda** permite volver. Si una tabla tiene muchas columnas, desplázala dentro de su propio recuadro.
 
 En la portada puedes cambiar el paisaje entre Río, Sendero y Dosel y filtrar los temas de rutas, naturaleza o comunidad. Las tarjetas abren categorías reales. En los foros, escribe en Encuentra tu conversación para filtrar los temas existentes. Estas interacciones no son generación de IA.
 

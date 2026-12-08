@@ -46,6 +46,9 @@ $wgLogo = '/extensions/GuiaWiki/resources/logo.svg';
 $wgLogos = [ '1x' => $wgLogo, 'icon' => $wgLogo ];
 wfLoadSkin( 'Vector' );
 $wgDefaultSkin = 'vector-2022';
+$wgVectorResponsive = true;
+// La cabecera permanece visible en la distribución de GuíaWiki.
+$wgVectorStickyHeader = [ 'logged_in'=>false, 'logged_out'=>false ];
 // Los menús nativos siguen disponibles; por defecto no ocupan columnas laterales.
 foreach ( [ 'vector-main-menu-pinned', 'vector-page-tools-pinned', 'vector-toc-pinned', 'vector-appearance-pinned' ] as $preference ) {
     $wgDefaultUserOptions[$preference] = 0;
