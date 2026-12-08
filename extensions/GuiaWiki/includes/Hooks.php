@@ -6,8 +6,21 @@ use MediaWiki\MediaWikiServices;
 class Hooks {
     public static function onBeforePageDisplay( $out, $skin ): void {
         $out->addModules( 'ext.guiawiki' );
+        $out->addModuleStyles( 'ext.guiawiki' );
+        $out->addBodyClasses( 'gw-theme' );
         $out->addJsConfigVars( 'guiaWikiTerms', Moderation::TERMS );
         $out->addJsConfigVars( 'guiaWikiCanAI', $out->getUser()->isAllowed( 'guiaia' ) );
+        $links = '';
+        foreach ( [ 'Explorar'=>'Especial:GuiaWiki', 'Destinos'=>'Categoría:Rutas turísticas', 'Ecosistema'=>'Categoría:Flora', 'Comunidad'=>'Especial:GuiaWiki/comunidad', 'Foros'=>'GuíaWiki:Foros', 'Biblioteca'=>'Especial:GuiaWiki/documentos' ] as $label=>$name ) {
+            $title = \Title::newFromText( $name );
+            $attrs = [ 'href'=>$title->getLocalURL(), 'class'=>'gw-nav-link' ];
+            if ( $out->getTitle()->equals( $title ) ) { $attrs['aria-current'] = 'page'; }
+            $links .= \Html::element( 'a', $attrs, $label );
+        }
+        $out->prependHTML( '<nav class="gw-explore-nav" aria-label="Navegación de GuíaWiki"><span class="gw-nav-caption">TU GUÍA DE CAMPO</span><div class="gw-nav-links">' . $links . '</div><button type="button" class="gw-nav-assistant" data-gw-action="help">GuíaIA <span aria-hidden="true">↗</span></button></nav>' );
+        if ( $out->getTitle()->getNamespace() === NS_PROJECT && $out->getTitle()->getText() === 'Foros' ) {
+            $out->addBodyClasses( 'gw-forums' );
+        }
     }
 
     public static function onEditFilterMergedContent( $context, $content, $status, $summary, $user, $minoredit ): bool {

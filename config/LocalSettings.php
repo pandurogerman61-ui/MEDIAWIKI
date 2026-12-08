@@ -46,6 +46,10 @@ $wgLogo = '/extensions/GuiaWiki/resources/logo.svg';
 $wgLogos = [ '1x' => $wgLogo, 'icon' => $wgLogo ];
 wfLoadSkin( 'Vector' );
 $wgDefaultSkin = 'vector-2022';
+// Los menús nativos siguen disponibles; por defecto no ocupan columnas laterales.
+foreach ( [ 'vector-main-menu-pinned', 'vector-page-tools-pinned', 'vector-toc-pinned', 'vector-appearance-pinned' ] as $preference ) {
+    $wgDefaultUserOptions[$preference] = 0;
+}
 wfLoadExtension( 'Cite' );
 wfLoadExtension( 'ParserFunctions' );
 wfLoadExtension( 'VisualEditor' );

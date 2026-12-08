@@ -145,6 +145,7 @@ node tests/documents_browser.cjs
 - [Subir el código a GitHub y clonarlo en otro equipo](docs/GITHUB.md).
 - [Proyecto completo actualizado](docs/PROYECTO.md) y [nuevo módulo de GuíaIA](docs/MODULO_GUIAIA.md).
 - [Arquitectura y decisiones técnicas](docs/ARQUITECTURA.md).
+- [Diseño amazónico, GuíaIA visible y créditos de las fotografías](docs/DISENO.md).
 - [Manual de usuario y administración](docs/MANUAL.md).
 - [Despliegue y recuperación](docs/DESPLIEGUE.md).
 - [Pruebas, matriz y limitaciones](docs/PRUEBAS.md).

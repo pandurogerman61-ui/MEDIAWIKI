@@ -11,7 +11,22 @@ class ApiGuiaWiki extends \ApiBase {
         if ( !$user->isAllowed( 'read' ) ) {
             $this->dieWithError( [ 'apierror-permissiondenied', 'read' ], 'permissiondenied' );
         }
-        if ( $op === 'moderate' ) {
+        if ( $op === 'status' ) {
+            // Sólo disponibilidad: nunca devolver claves, direcciones internas ni contenido.
+            $request = MediaWikiServices::getInstance()->getHttpRequestFactory()->create(
+                rtrim( $this->getConfig()->get( 'GuiaWikiAIUrl' ), '/' ) . '/health',
+                [ 'method'=>'GET', 'timeout'=>4, 'connectTimeout'=>1, 'followRedirects'=>false ], __METHOD__
+            );
+            $status = $request->execute();
+            $health = $status->isOK() ? json_decode( $request->getContent(), true ) : null;
+            $available = is_array( $health ) && !empty( $health['ok'] );
+            $result = [
+                'available'=>$available,
+                'generationReady'=>$available && !empty( $health['ready'] ),
+                'local'=>$available && ( $health['provider'] ?? '' ) === 'ollama',
+                'canGenerate'=>$user->isRegistered() && $user->isAllowed( 'guiaia' ) && !$user->getBlock()
+            ];
+        } elseif ( $op === 'moderate' ) {
             $result = Moderation::check( $params['text'] );
         } elseif ( $op === 'search' ) {
             $query = trim( $params['query'] );
@@ -39,7 +54,7 @@ class ApiGuiaWiki extends \ApiBase {
                 $result['sources'] = [ [ 'title'=>$name, 'url'=>$url ] ];
             } catch ( \RuntimeException $e ) { $this->dieWithError( [ 'guiawiki-file-error', $e->getMessage() ], 'document-unavailable' ); }
         } elseif ( $op === 'assist' ) {
-            if ( !$user->isRegistered() || !$user->isAllowed( 'guiaia' ) ) {
+            if ( !$user->isRegistered() || !$user->isAllowed( 'guiaia' ) || $user->getBlock() ) {
                 $this->dieWithError( [ 'apierror-permissiondenied', 'guiaia' ], 'permissiondenied' );
             }
             if ( $user->pingLimiter( 'guiaia' ) ) {
@@ -111,7 +126,7 @@ class ApiGuiaWiki extends \ApiBase {
 
     public function getAllowedParams() {
         return [
-            'op' => [ self::PARAM_TYPE => [ 'moderate', 'search', 'assist', 'pdf' ], self::PARAM_REQUIRED => true ],
+            'op' => [ self::PARAM_TYPE => [ 'status', 'moderate', 'search', 'assist', 'pdf' ], self::PARAM_REQUIRED => true ],
             'document' => [ self::PARAM_TYPE=>'integer', self::PARAM_DFLT=>0, self::PARAM_MIN=>0 ],
             'pdfmode' => [ self::PARAM_TYPE=>[ 'extract', 'summarize' ], self::PARAM_DFLT=>'extract' ],
             'externalok' => [ self::PARAM_TYPE=>'boolean', self::PARAM_DFLT=>false ],

@@ -24,7 +24,7 @@
   "ResourceModules": {
     "ext.guiawiki": {
       "scripts": ["resources/guiawiki.js"],
-      "styles": ["resources/guiawiki.css"],
+      "styles": ["resources/guiawiki.css", "resources/theme.css"],
       "dependencies": ["mediawiki.api", "mediawiki.util", "mediawiki.user"],
       "localBasePath": "",
       "remoteExtPath": "GuiaWiki"

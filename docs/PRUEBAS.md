@@ -10,6 +10,7 @@ La verificación utiliza una instalación real de MediaWiki 1.43.13 con MariaDB 
 | IA local real | `evidencias/local-ai-results.json` | Cinco operaciones reales con Qwen2.5, traducción al inglés y selección de cita contrastada; acceso anónimo rechazado |
 | Integración | `evidencias/integration-results.txt` | API, cuentas, edición, historial, rechazo de lenguaje, búsqueda, permisos, cargas y descargas |
 | Navegador | `evidencias/browser-results.json` | Edge real, ayuda contextual, búsqueda, reemplazo confirmado, herramientas y respuesta de Parsoid |
+| Diseño amazónico y GuíaIA visible | `evidencias/design-results.json` | Seis anchuras, paisajes, filtros, foros, estado real sin secretos, generación anónima denegada y resumen real con Ollama; incluye un caso visual de indisponibilidad con respuesta de estado simulada |
 | Persistencia | `evidencias/persistence-results.json` | Reinicio de PHP, backend y MariaDB con comparación de páginas, usuarios, archivo y revisión |
 | Imágenes Docker | `evidencias/docker-images.json` | Existencia de etiquetas y digest en el registro oficial; no acredita un arranque de contenedores |
 | Respaldo y restauración | `evidencias/restore-results.json` | Restauración en otra base y carpetas nuevas; registros, archivos, API, login y descarga comprobados |
@@ -24,7 +25,7 @@ El informe de integración completo contiene 18 pruebas aprobadas, incluido el h
 | Necesidad | Implementación | Verificación o límite |
 | --- | --- | --- |
 | Wiki colaborativa | MediaWiki nativo, sin modificar su motor | Edición, autor y revisiones por API real |
-| Orientación dentro de la página | Botón GuíaIA, diálogo y navegación | Recorrido de navegador y cierre con Escape |
+| Orientación dentro de la página | Tarjeta persistente de GuíaIA, panel y navegación | Recorridos de navegador, estado real, minimizar/expandir y cierre con Escape |
 | Encontrar información | SearchEngine de MediaWiki y enlaces locales | Búsqueda Sandoval y acceso a resultados |
 | Moderar antes de publicar | Hooks oficiales y filtro normalizado | Intentos rechazados conservan lastrevid |
 | Censurar en el borrador | Reemplazo por asteriscos confirmado | Prueba de navegador sin guardar automáticamente |
@@ -32,7 +33,7 @@ El informe de integración completo contiene 18 pruebas aprobadas, incluido el h
 | Evitar formatos peligrosos | Validación nativa de extensión/MIME y límite de tamaño | PDF cargado y descargado, EXE rechazado |
 | Autenticación y roles | Usuarios y grupos nativos | Visitante no edita, guía no administra ni publica avisos, coordinador sí publica avisos |
 | Proteger acciones | CSRF y permisos en servidor | Solicitudes sin token rechazadas |
-| IA con fuentes | Backend y recuperación autorizada | Contratos y error de configuración; generación real pendiente |
+| IA con fuentes | Backend y recuperación autorizada | Modelo local real, fuentes enlazadas y selección de citas cotejadas; la API externa opcional no se ha probado con clave |
 | Documentos confidenciales | Tabla de extensión y almacén fuera del servidor web | Usuario ajeno sin listado, descarga ni acceso mediante IA; revocación comprobada |
 | Análisis antivirus | ClamAV con firmas oficiales y validación obligatoria | PDF limpio aceptado y prueba estándar EICAR rechazada |
 | Leer PDF | Proceso pypdf aislado y limitado | Texto extraído real y errores explícitos en documentos no compatibles |

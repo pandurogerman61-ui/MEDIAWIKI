@@ -8,3 +8,5 @@ El contenido académico inicial, el PDF y los SVG originales del proyecto se ofr
 
 La empresa y los perfiles de demostración son ficticios. La identidad gráfica se creó para este proyecto y no pretende representar a una empresa turística existente.
 
+Las fotografías `amazonia-rio.jpg`, `amazonia-sendero.jpg` y `amazonia-dosel.jpg` conservan la [licencia de Unsplash](https://unsplash.com/license) y la autoría de Eben Espinosa y Madeline Hogan. No quedan incluidas en la licencia CC BY-SA del contenido original. Sus fuentes y atribuciones se detallan en [docs/DISENO.md](docs/DISENO.md).
+

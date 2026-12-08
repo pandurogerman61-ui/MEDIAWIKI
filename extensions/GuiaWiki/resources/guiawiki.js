@@ -1,6 +1,7 @@
 ( function () {
     'use strict';
     var api = new mw.Api(), panel, lastFocus, activeEditor, editorVersion = '', pending = false;
+    var dock, statusLabel, lastHealth, checkingHealth = false, lastHealthCheck = 0;
     var terms = mw.config.get( 'guiaWikiTerms' ) || [];
 
     function element( tag, className, text ) {
@@ -49,7 +50,7 @@
             }
         } ).fail( function ( code, details ) { message( target, errorText( details ), true ); } );
     }
-    function closePanel() { panel.close(); if ( lastFocus ) { lastFocus.focus(); } }
+    function closePanel() { if ( panel && panel.open ) { panel.close(); } if ( lastFocus ) { lastFocus.focus(); } }
     function openPanel( mode ) {
         if ( !panel ) { buildPanel(); }
         lastFocus = document.activeElement;
@@ -60,12 +61,13 @@
         panel = element( 'dialog', 'gw-dialog' ); panel.id = 'gw-dialog';
         panel.setAttribute( 'aria-labelledby', 'gw-dialog-title' );
         var header = element( 'div', 'gw-dialog-header' );
-        var heading = element( 'div' ); heading.append( element( 'span', 'gw-eyebrow', 'TU AYUDA EN LA PLATAFORMA' ) );
+        var heading = element( 'div' ); heading.append( element( 'span', 'gw-eyebrow', 'TU COMPAÑERO DE RUTA' ) );
         var title = element( 'h2', '', 'GuíaIA' ); title.id = 'gw-dialog-title'; heading.append( title );
         header.append( heading, button( 'Cerrar', closePanel, true ) ); panel.append( header );
         var nav = element( 'nav', 'gw-tool-nav' ); nav.setAttribute( 'aria-label', 'Herramientas de ayuda' );
         [ [ 'Buscar', 'search' ], [ 'Usar la página', 'help' ], [ 'Este artículo', 'article' ] ].forEach( function ( item ) {
-            nav.append( button( item[ 0 ], function () { showTools( item[ 1 ] ); }, true ) );
+            var tab = button( item[ 0 ], function () { showTools( item[ 1 ] ); }, true );
+            tab.dataset.gwTool = item[ 1 ]; nav.append( tab );
         } );
         panel.append( nav ); var body = element( 'div', 'gw-dialog-body' ); body.id = 'gw-tool-body'; panel.append( body );
         panel.addEventListener( 'click', function ( event ) { if ( event.target === panel ) {
@@ -75,6 +77,7 @@
         document.body.append( panel );
     }
     function showTools( mode ) {
+        panel.querySelectorAll( '[data-gw-tool]' ).forEach( function ( tab ) { tab.setAttribute( 'aria-pressed', String( tab.dataset.gwTool === mode ) ); } );
         var body = panel.querySelector( '#gw-tool-body' ); body.replaceChildren();
         if ( mode === 'search' ) {
             body.append( element( 'h3', '', 'Encuentra conocimientos' ), element( 'p', '', 'Busca artículos, discusiones, documentos y perfiles publicados en la comunidad.' ) );
@@ -132,7 +135,7 @@
         var draftTask = [ 'rewrite', 'translate', 'moderate' ].indexOf( task ) !== -1;
         if ( draftTask && ( !activeEditor || !activeEditor.value.trim() ) ) { message( result, 'Escribe un borrador en el editor de código wiki antes de usar esta herramienta.' ); return; }
         editorVersion = activeEditor ? activeEditor.value : '';
-        message( result, 'Consultando GuíaIA…' ); result.setAttribute( 'aria-busy', 'true' ); pending = true;
+        message( result, 'Consultando GuíaIA…' ); result.setAttribute( 'aria-busy', 'true' ); pending = true; renderAssistantStatus();
         request( { op: 'assist', task: task, title: mw.config.get( 'wgPageName' ) || '', text: draftTask ? editorVersion : '', language: language || 'inglés', query: query || '' } ).done( function ( data ) {
             result.replaceChildren( element( 'h3', '', data.guiawiki.extractive ? 'Fragmento de la fuente elegido por IA' : ( data.guiawiki.provider === 'ollama' ? 'Propuesta generada por IA local' : 'Propuesta generada por IA' ) ) );
             var output = element( 'div', 'gw-ai-output', data.guiawiki.text ); result.append( output );
@@ -149,7 +152,7 @@
                     }
                 } ) );
             }
-        } ).fail( function ( code, details ) { message( result, errorText( details ), true ); } ).always( function () { pending = false; result.removeAttribute( 'aria-busy' ); } );
+        } ).fail( function ( code, details ) { message( result, errorText( details ), true ); } ).always( function () { pending = false; result.removeAttribute( 'aria-busy' ); renderAssistantStatus(); } );
     }
     function normalize( value ) {
         return value.toLowerCase().normalize( 'NFD' ).replace( /[\u0300-\u036f\u200b-\u200d\ufeff]/g, '' ).replace( /[0134@5$7]/g, function ( c ) { return { '0': 'o', '1': 'i', '3': 'e', '4': 'a', '@': 'a', '5': 's', '$': 's', '7': 't' }[ c ]; } );
@@ -209,9 +212,107 @@
         }
         editor.addEventListener( 'input', inspect ); if ( summary ) { summary.addEventListener( 'input', inspect ); } inspect();
     }
+    function renderAssistantStatus() {
+        if ( !dock ) { return; }
+        var state = 'checking', text = 'Comprobando el modelo…';
+        if ( pending ) { state = 'busy'; text = 'Preparando tu propuesta…'; }
+        else if ( lastHealth ) {
+            if ( lastHealth.generationReady ) {
+                state = 'ready';
+                text = lastHealth.local ? 'Modelo local disponible' : 'Proveedor configurado';
+                if ( !lastHealth.canGenerate ) { text += mw.config.get( 'wgUserName' ) ? ' · sin permiso para generar' : ' · inicia sesión'; }
+            } else { state = 'unavailable'; text = 'IA no disponible · ayuda de uso activa'; }
+        } else if ( !checkingHealth ) { state = 'offline'; text = 'Sin conexión · orientación disponible'; }
+        dock.dataset.state = state; statusLabel.textContent = text;
+    }
+    function refreshAssistantStatus() {
+        if ( checkingHealth || document.hidden ) { return; }
+        checkingHealth = true; lastHealthCheck = Date.now(); renderAssistantStatus();
+        request( { op: 'status' } ).done( function ( data ) { lastHealth = data.guiawiki; } )
+            .fail( function () { lastHealth = null; } )
+            .always( function () { checkingHealth = false; renderAssistantStatus(); } );
+    }
+    function installAssistant() {
+        dock = element( 'aside', 'gw-assistant' ); dock.setAttribute( 'aria-label', 'GuíaIA, asistencia contextual' );
+        var header = element( 'div', 'gw-dock-header' );
+        var launcher = button( '', function () { openPanel( 'help' ); } );
+        launcher.className = 'gw-launcher'; launcher.setAttribute( 'aria-haspopup', 'dialog' );
+        var avatar = element( 'img', 'gw-guide-avatar' ); avatar.alt = ''; avatar.width = 44; avatar.height = 44;
+        avatar.src = ( mw.config.get( 'wgExtensionAssetsPath' ) || '/extensions' ) + '/GuiaWiki/resources/guide.svg';
+        var identity = element( 'span', 'gw-guide-identity' ); identity.append( element( 'strong', '', 'GuíaIA' ) );
+        statusLabel = element( 'span', 'gw-dock-status', 'Comprobando el modelo…' ); statusLabel.id = 'gw-ai-status'; statusLabel.setAttribute( 'role', 'status' );
+        identity.append( statusLabel ); launcher.append( avatar, identity );
+        var content = element( 'div', 'gw-dock-content' ); content.id = 'gw-dock-content';
+        var desktop = window.matchMedia( '(min-width: 1280px)' ), preference = null;
+        try { preference = sessionStorage.getItem( 'gw-assistant-compact' ); } catch ( error ) { /* Almacenamiento opcional. */ }
+        var compact = preference === null ? !desktop.matches : preference === 'true';
+        var toggle = button( compact ? '+' : '−', function () {
+            compact = !compact; setCompact();
+            preference = String( compact );
+            try { sessionStorage.setItem( 'gw-assistant-compact', preference ); } catch ( error ) { /* Mantener la ayuda accesible. */ }
+        }, true );
+        toggle.className = 'gw-dock-toggle'; toggle.setAttribute( 'aria-controls', content.id );
+        function setCompact() {
+            dock.classList.toggle( 'is-collapsed', compact ); toggle.textContent = compact ? '+' : '−';
+            document.body.classList.toggle( 'gw-companion-expanded', !compact );
+            toggle.setAttribute( 'aria-expanded', String( !compact ) ); toggle.setAttribute( 'aria-label', compact ? 'Expandir GuíaIA' : 'Minimizar GuíaIA' );
+            content.hidden = compact;
+        }
+        header.append( launcher, toggle );
+        var editing = !!document.querySelector( '#wpTextbox1' );
+        content.append( element( 'p', 'gw-dock-context', editing ? 'Un buen aporte empieza con un buen borrador.' : '¿Qué te gustaría descubrir hoy?' ) );
+        var actions = element( 'div', 'gw-dock-actions' );
+        actions.append( button( 'Buscar', function () { openPanel( 'search' ); }, true ), button( editing ? 'Mi borrador' : 'Esta página', function () { openPanel( 'article' ); }, true ), button( 'Cómo usar', function () { openPanel( 'help' ); }, true ) );
+        content.append( actions, element( 'p', 'gw-dock-note', 'Búsqueda y orientación por reglas. La IA genera sólo cuando tú lo pides.' ) );
+        dock.append( header, content ); document.body.append( dock ); setCompact();
+        desktop.addEventListener( 'change', function () { if ( preference === null ) { compact = !desktop.matches; setCompact(); } } );
+        refreshAssistantStatus();
+        window.setInterval( refreshAssistantStatus, 60000 );
+        document.addEventListener( 'visibilitychange', function () { if ( !document.hidden && Date.now() - lastHealthCheck > 60000 ) { refreshAssistantStatus(); } } );
+    }
+    function installDiscovery() {
+        var hero = document.querySelector( '.gw-hero[data-gw-scene]' );
+        document.querySelectorAll( '[data-gw-scene-choice]' ).forEach( function ( control ) {
+            control.addEventListener( 'click', function () {
+                if ( !hero ) { return; }
+                hero.dataset.gwScene = control.dataset.gwSceneChoice;
+                document.querySelectorAll( '[data-gw-scene-choice]' ).forEach( function ( item ) { item.setAttribute( 'aria-pressed', String( item === control ) ); } );
+            } );
+        } );
+        document.querySelectorAll( '[data-gw-filter]' ).forEach( function ( control ) {
+            control.addEventListener( 'click', function () {
+                var count = 0;
+                document.querySelectorAll( '[data-gw-group]' ).forEach( function ( card ) {
+                    card.hidden = control.dataset.gwFilter !== 'all' && card.dataset.gwGroup !== control.dataset.gwFilter;
+                    if ( !card.hidden ) { count++; }
+                } );
+                document.querySelectorAll( '[data-gw-filter]' ).forEach( function ( item ) { item.setAttribute( 'aria-pressed', String( item === control ) ); } );
+                document.querySelector( '#gw-filter-summary' ).textContent = count + ( count === 1 ? ' tema para explorar' : ' temas para explorar' );
+            } );
+        } );
+        if ( document.body.classList.contains( 'gw-forums' ) && mw.config.get( 'wgAction' ) === 'view' ) {
+            var list = document.querySelector( '#mw-content-text .mw-parser-output > ul' );
+            if ( !list ) { return; }
+            list.classList.add( 'gw-forum-grid' );
+            var topics = Array.from( list.children );
+            topics.forEach( function ( topic, index ) {
+                topic.append( element( 'span', 'gw-topic-meta', 'Conversación ' + String( index + 1 ).padStart( 2, '0' ) + ' · Abrir tema ↗' ) );
+            } );
+            var bar = element( 'div', 'gw-forum-filter' ), input = element( 'input' ), label = element( 'label', '', 'Encuentra tu conversación' );
+            input.id = 'gw-forum-query'; input.type = 'search'; input.placeholder = 'Rutas, flora, equipamiento…'; label.htmlFor = input.id;
+            var count = element( 'span', 'gw-muted' ); count.setAttribute( 'aria-live', 'polite' );
+            function filterTopics() {
+                var query = normalize( input.value.trim() ), visible = 0;
+                topics.forEach( function ( topic ) { topic.hidden = normalize( topic.querySelector( 'a' ).textContent ).indexOf( query ) === -1; if ( !topic.hidden ) { visible++; } } );
+                count.textContent = visible + ( visible === 1 ? ' conversación' : ' conversaciones' );
+            }
+            input.addEventListener( 'input', filterTopics ); bar.append( label, input, count ); list.before( bar ); filterTopics();
+        }
+    }
     function ready() {
-        var launcher = button( 'GuíaIA · necesito ayuda', function () { openPanel( 'help' ); } );
-        launcher.classList.add( 'gw-launcher' ); launcher.setAttribute( 'aria-haspopup', 'dialog' ); document.body.append( launcher );
+        var navigation = document.querySelector( '.gw-explore-nav' ), main = document.querySelector( '.mw-body' );
+        if ( navigation && main ) { main.prepend( navigation ); }
+        installAssistant(); installDiscovery();
         document.querySelectorAll( '[data-gw-action]' ).forEach( function ( node ) { node.addEventListener( 'click', function () { openPanel( node.dataset.gwAction ); } ); } );
         function processPdf( node ) {
             var card = node.closest( 'article' );

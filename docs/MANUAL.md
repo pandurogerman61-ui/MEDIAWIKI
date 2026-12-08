@@ -2,7 +2,7 @@
 
 ## Entrada y cuentas
 
-Ejecuta `Iniciar.cmd` y abre el portal. El menú de MediaWiki permite registrarse, iniciar sesión y cerrar sesión. Esta demostración admite registro de cuentas de guía; en una instalación empresarial se debe decidir el proceso de admisión antes de publicarla.
+Abre `main.py` y pulsa Run en el editor, o ejecuta `Iniciar.cmd`. Se iniciarán los servicios y se abrirá el portal. El menú de MediaWiki permite registrarse, iniciar sesión y cerrar sesión. Esta demostración admite registro de cuentas de guía; en una instalación empresarial se debe decidir el proceso de admisión antes de publicarla.
 
 El administrador y su contraseña aleatoria se conservan en `.env`; los perfiles ficticios y sus contraseñas aleatorias están en `.runtime/demo-credentials.json`. Una captura de esos archivos revelaría accesos. Los perfiles iniciales usan nombres terminados en Demo y se identifican como ficticios.
 
@@ -10,7 +10,9 @@ El administrador y su contraseña aleatoria se conservan en `.env`; los perfiles
 
 Desde Inicio, escribe palabras clave y selecciona Buscar. Los resultados proceden de MediaWiki y se enlazan al artículo real. El enlace de búsqueda completa abre los filtros y la paginación nativos.
 
-El botón **GuíaIA · necesito ayuda** aparece en todas las páginas. Permite llegar al editor, documentos, foros, comunidad y contribuciones. Estas indicaciones son ayuda preparada, disponible sin una API generativa. El diálogo se cierra con Cerrar o Escape y devuelve el foco al elemento de origen.
+La tarjeta **GuíaIA** está visible en las páginas y muestra el estado real del modelo. Usa Buscar, Esta página o Cómo usar; al pulsar su nombre se abren las herramientas. El signo menos permite minimizarla y el signo más volver a expandirla. En móvil comienza compacta para dejar espacio al contenido. Las herramientas permiten llegar al editor, documentos, foros, comunidad y contribuciones. Estas indicaciones son ayuda preparada, disponible sin una API generativa. El panel se cierra con Cerrar o Escape y devuelve el foco al elemento de origen.
+
+En la portada puedes cambiar el paisaje entre Río, Sendero y Dosel y filtrar los temas de rutas, naturaleza o comunidad. Las tarjetas abren categorías reales. En los foros, escribe en Encuentra tu conversación para filtrar los temas existentes. Estas interacciones no son generación de IA.
 
 Con el modelo local Qwen instalado y disponible, los resultados ofrecen Consultar las fuentes con IA. El modelo selecciona un fragmento y el servidor comprueba que exista literalmente en una fuente que puedes leer. Esto comprueba su procedencia, no la exactitud del documento. En un artículo aparecen Resumir y Explicar. Si no hay contexto suficiente o falla el modelo, se muestra un error. Una respuesta no se convierte en un procedimiento oficial. Gemini es una alternativa opcional.
 
