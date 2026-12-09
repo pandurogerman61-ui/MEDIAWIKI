@@ -44,7 +44,7 @@ def configuration():
         if line and not line.lstrip().startswith("#") and "=" in line:
             key, value = line.split("=", 1)
             env[key.strip()] = value.strip()
-    env.update({"DB_HOST": "127.0.0.1:3307", "DB_PORT": "3307", "GUIAIA_URL": "http://127.0.0.1:8091", "AI_BIND": "127.0.0.1", "AI_PORT": "8091", "GUIAWIKI_PRIVATE_DIR": str(RUNTIME/"private"), "CLAMAV_HOST":"127.0.0.1", "CLAMAV_PORT":"3310", "PYTHONPATH":str(RUNTIME/"python-deps")})
+    env.update({"DB_HOST": "127.0.0.1:3307", "DB_PORT": "3307", "GUIAIA_URL": "http://127.0.0.1:8091", "AI_BIND": "127.0.0.1", "AI_PORT": "8091", "GUIAWIKI_PRIVATE_DIR": str(RUNTIME/"private"), "GUIAWIKI_CACHE_DIR":str(RUNTIME/"cache/mediawiki"), "CLAMAV_HOST":"127.0.0.1", "CLAMAV_PORT":"3310", "PYTHONPATH":str(RUNTIME/"python-deps")})
     return env
 
 
@@ -99,14 +99,17 @@ def download():
 def prepare():
     import ui_dependencies
     ui_dependencies.ensure(ROOT, RUNTIME, WIKI)
-    for directory in ("logs", "sessions", "tmp", "uploads", "private"):
-        (RUNTIME / directory).mkdir(exist_ok=True)
+    for directory in ("logs", "sessions", "tmp", "uploads", "private", "cache/mediawiki/l10n"):
+        (RUNTIME / directory).mkdir(parents=True, exist_ok=True)
     ini = ["[PHP]", "extension_dir=" + str(PHP.parent / "ext").replace("\\", "/"),
            "memory_limit=256M", "max_execution_time=110", "upload_max_filesize=10M", "post_max_size=12M",
            "display_errors=Off", "log_errors=On", "error_log=" + str(RUNTIME / "logs/php-error.log").replace("\\", "/"),
            "date.timezone=America/Lima", "session.save_path=" + str(RUNTIME / "sessions").replace("\\", "/"),
            "upload_tmp_dir=" + str(RUNTIME / "tmp").replace("\\", "/"), "sys_temp_dir=" + str(RUNTIME / "tmp").replace("\\", "/")]
     ini += ["extension=" + ext for ext in ("curl", "fileinfo", "gd", "intl", "mbstring", "mysqli", "openssl", "sodium", "zip")]
+    ini += ["zend_extension=php_opcache.dll", "opcache.enable=1", "opcache.enable_cli=1",
+            "opcache.memory_consumption=128", "opcache.interned_strings_buffer=16",
+            "opcache.max_accelerated_files=20000", "opcache.validate_timestamps=1", "opcache.revalidate_freq=0"]
     (PHP.parent / "php.ini").write_text("\n".join(ini) + "\n", encoding="utf-8")
     shutil.copytree(ROOT / "extensions/GuiaWiki", WIKI / "extensions/GuiaWiki", dirs_exist_ok=True)
 

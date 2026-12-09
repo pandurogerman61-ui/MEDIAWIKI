@@ -20,6 +20,10 @@ $wgUpgradeKey = getenv( 'WIKI_UPGRADE_KEY' );
 if ( !$wgSecretKey || !$wgDBpassword ) { throw new RuntimeException( 'Faltan secretos del entorno.' ); }
 $wgMainCacheType = CACHE_NONE;
 $wgSessionCacheType = CACHE_DB;
+// Mensajes y metadatos de interfaz en disco privado; nunca respuestas de usuarios.
+$wgCacheDirectory = getenv( 'GUIAWIKI_CACHE_DIR' ) ?: '/opt/guiawiki/cache';
+$wgLocalisationCacheConf['store'] = 'array';
+$wgLocalisationCacheConf['storeDirectory'] = $wgCacheDirectory . '/l10n';
 $wgPasswordSender = 'no-reply@example.invalid';
 $wgEnableEmail = false;
 $wgEmergencyContact = '';

@@ -66,6 +66,8 @@ La administración de grupos se realiza en las herramientas nativas de MediaWiki
 
 ## Mantenimiento local
 
+El entorno local activa OPcache para reutilizar PHP compilado y guarda los mensajes de interfaz en `.runtime/cache/mediawiki/l10n`, fuera de la raíz pública. Imágenes, fuentes e iconos versionados pueden reutilizarse desde la caché del navegador; los recursos sin versión se validan mediante ETag. La primera visita después de iniciar los servicios o con un navegador sin caché puede tardar más. Usa la recarga normal; Ctrl+F5 fuerza de nuevo la descarga y sólo es necesario cuando debes renovar archivos de una actualización.
+
 `python scripts/local.py status` muestra los servicios locales y sus puertos, incluido Ollama cuando se usa IA local. Los registros técnicos locales están en `.runtime/logs`; no se guardan preguntas ni respuestas de GuíaIA en el backend.
 
 Para volver a sincronizar la extensión y aplicar migraciones/semillas sin sobrescribir páginas, ejecuta `python scripts/local.py setup`. Conserva `.env`, `.runtime/db` y los archivos subidos. Una actualización de las claves de base de datos requiere un procedimiento explícito; editar `.env` por sí solo no cambia contraseñas ya existentes.

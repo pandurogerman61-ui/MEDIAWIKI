@@ -23,8 +23,8 @@ COPY config/LocalSettings.php /var/www/html/LocalSettings.php
 COPY extensions/GuiaWiki /var/www/html/extensions/GuiaWiki
 COPY scripts /opt/guiawiki/scripts
 COPY data /opt/guiawiki/data
-RUN mkdir -p /opt/guiawiki/.runtime /opt/guiawiki/private /var/www/html/images \
-    && chown -R www-data:www-data /var/www/html/images /opt/guiawiki/.runtime /opt/guiawiki/private
+RUN mkdir -p /opt/guiawiki/.runtime /opt/guiawiki/private /opt/guiawiki/cache/l10n /var/www/html/images \
+    && chown -R www-data:www-data /var/www/html/images /opt/guiawiki/.runtime /opt/guiawiki/private /opt/guiawiki/cache
 ENV MW_INSTALL_PATH=/var/www/html
 WORKDIR /var/www/html
 HEALTHCHECK --interval=30s --timeout=10s --start-period=60s CMD curl -fsS 'http://127.0.0.1/api.php?action=query&meta=siteinfo&format=json' >/dev/null || exit 1

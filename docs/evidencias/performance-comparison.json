@@ -1,0 +1,64 @@
+{
+  "environment": "Microsoft Edge 1440x900, MediaWiki 1.43.13 y PHP 8.3.37 local en Windows",
+  "before": [
+    {
+      "name": "inicio-nuevo",
+      "interactive_ms": 8429,
+      "ttfb_ms": 921,
+      "elapsed_including_fonts_ms": 8475
+    },
+    {
+      "name": "recarga",
+      "interactive_ms": 1411,
+      "ttfb_ms": 1297,
+      "elapsed_including_fonts_ms": 2418
+    },
+    {
+      "name": "foros",
+      "interactive_ms": 2002,
+      "ttfb_ms": 1394,
+      "elapsed_including_fonts_ms": 2072
+    }
+  ],
+  "after_server_restart": [
+    {
+      "name": "inicio-nuevo",
+      "interactive_ms": 4860,
+      "ttfb_ms": 1784,
+      "elapsed_including_fonts_ms": 5385
+    },
+    {
+      "name": "recarga",
+      "interactive_ms": 966,
+      "ttfb_ms": 670,
+      "elapsed_including_fonts_ms": 987
+    },
+    {
+      "name": "foros",
+      "interactive_ms": 587,
+      "ttfb_ms": 441,
+      "elapsed_including_fonts_ms": 666
+    }
+  ],
+  "after_server_warmed": [
+    {
+      "name": "inicio-nuevo",
+      "interactive_ms": 3901,
+      "ttfb_ms": 359,
+      "elapsed_including_fonts_ms": 3937
+    },
+    {
+      "name": "recarga",
+      "interactive_ms": 516,
+      "ttfb_ms": 424,
+      "elapsed_including_fonts_ms": 561
+    },
+    {
+      "name": "foros",
+      "interactive_ms": 718,
+      "ttfb_ms": 619,
+      "elapsed_including_fonts_ms": 770
+    }
+  ],
+  "scope": "Muestras puntuales, perfiles de navegador nuevos. Recarga y foros reutilizan la cache del mismo perfil. El primer acceso tras reiniciar incluye preparacion de cache; no es una prueba de carga ni una garantia de tiempos."
+}

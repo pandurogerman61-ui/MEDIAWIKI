@@ -1,0 +1,38 @@
+{
+  "passed": true,
+  "checks": [
+    "Recursos públicos: ETag, fechas, 304, prioridad de ETag y versiones inmutables; HEAD sin cuerpo",
+    "La API y las rutas de archivos de usuarios no reciben la política pública del router",
+    "La recarga reutiliza la fotografía; interfaz, menú y GuíaIA operativos sin errores JavaScript"
+  ],
+  "samples": [
+    {
+      "interactive_ms": 4785,
+      "ttfb_ms": 447,
+      "dom_ready_ms": 1575,
+      "resources": 17,
+      "bytes_transferred": 1437294,
+      "image_from_cache": false,
+      "name": "inicio-nuevo"
+    },
+    {
+      "interactive_ms": 650,
+      "ttfb_ms": 531,
+      "dom_ready_ms": 574,
+      "resources": 23,
+      "bytes_transferred": 0,
+      "image_from_cache": true,
+      "name": "recarga"
+    },
+    {
+      "interactive_ms": 869,
+      "ttfb_ms": 770,
+      "dom_ready_ms": 837,
+      "resources": 23,
+      "bytes_transferred": 600,
+      "image_from_cache": false,
+      "name": "foros"
+    }
+  ],
+  "scope": "Edge local, perfil nuevo y servidor previamente utilizado; caché HTTP normal. Las muestras no son una prueba de carga ni garantizan tiempos universales."
+}
