@@ -1,0 +1,8 @@
+{
+  "Citizen": {
+    "version": "3.25.2",
+    "url": "https://codeload.github.com/StarCitizenTools/mediawiki-skins-Citizen/tar.gz/refs/tags/v3.25.2",
+    "sha256": "a794d1044fc642c40e80d9b40dff052c7945a3af374576c0b4371576c79932e2",
+    "license": "GPL-3.0-or-later"
+  }
+}

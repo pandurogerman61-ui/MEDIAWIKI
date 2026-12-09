@@ -4,6 +4,8 @@ Plataforma académica para **Amazonía Expediciones S.A.C., empresa ficticia**, 
 
 GuíaIA ofrece ayuda dentro de las páginas: búsqueda, orientación, herramientas del editor y moderación previa. Las funciones generativas usan Qwen2.5 1.5B Instruct con Ollama local, sin clave API ni cobro por consulta. Gemini queda como alternativa opcional.
 
+La interfaz utiliza **Citizen 3.25.2** como skin real de MediaWiki y plantillas Mustache para biblioteca, foros, comunidad, documentos y consultas. El panel administrativo adapta componentes de **Tabler 1.8.2**. Navegación adaptable, notificaciones Echo nativas y GuíaIA con espacio propio. Licencias e instalación: [docs/PLANTILLAS.md](docs/PLANTILLAS.md).
+
 ## Abrir en este equipo
 
 Abre **main.py** en tu editor y pulsa **Run / Ejecutar archivo de Python**. También puedes hacer doble clic en **Iniciar.cmd**. Inicia MariaDB, Ollama, el antivirus, el backend y MediaWiki, y abre:

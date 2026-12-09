@@ -94,6 +94,13 @@ class BackendTests(unittest.TestCase):
                 app.generate(self.payload(), {"AI_PROVIDER":"ollama", "AI_MODEL":"test"}, lambda *args:{"message":{"content":content}})
             self.assertEqual(error.exception.code,"unverifiable_response")
 
+    def test_short_verified_quote_keeps_context_separate_from_generation(self):
+        source = "Lago Sandoval. Información de ejemplo sobre un destino académico."
+        result = app.generate(self.payload(sources=[{"title":"Destino", "text":source}]), {"AI_PROVIDER":"ollama", "AI_MODEL":"test"}, lambda *args:{"message":{"content":'{"source":1,"quote":"Lago Sandoval"}'}})
+        self.assertEqual(result["text"], "«Lago Sandoval» [1]")
+        self.assertEqual(result["source_context"], source)
+        self.assertEqual(result["context_source_id"], 1)
+
     def test_ollama_missing_daemon_is_not_reported_ready(self):
         status = app.provider_status({"AI_PROVIDER":"ollama", "AI_MODEL":"test", "OLLAMA_URL":"http://127.0.0.1:1"})
         self.assertTrue(status["configured"])

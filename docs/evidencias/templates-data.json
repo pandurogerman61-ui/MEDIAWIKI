@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "backup": "backups/20261209-102027-591034",
+  "before": {
+    "pages": 95,
+    "users": 10,
+    "revisions": 107,
+    "images": 4,
+    "private_documents": 8
+  },
+  "after": {
+    "pages": 95,
+    "users": 10,
+    "revisions": 107,
+    "images": 4,
+    "private_documents": 8
+  },
+  "scope": "Comparación de contadores persistentes antes y después del cambio de skin y migración nativa de Echo; no se restauraron ni reinicializaron datos."
+}

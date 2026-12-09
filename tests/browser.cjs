@@ -13,6 +13,7 @@ const address = (title, params = {}) => base + '/index.php?' + new URLSearchPara
     const browser = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', headless: true });
     const context = await browser.newContext({ viewport: {width:1440,height:1000}, locale:'es-PE' });
     const page = await context.newPage();
+    page.setDefaultTimeout(45000);
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
     const report = {browser:'Microsoft Edge', checks:[], screenshots:[]};
@@ -38,6 +39,7 @@ const address = (title, params = {}) => base + '/index.php?' + new URLSearchPara
         report.checks.push('Búsqueda con resultados reales y enlaces');
         await page.locator('.gw-launcher').click();
         await page.locator('#gw-dialog').waitFor({state:'visible'});
+        await page.locator('#gw-dialog [data-gw-tool=help]').click();
         await page.getByRole('button',{name:'Crear un artículo',exact:true}).click();
         await page.locator('#gw-new-title').fill('Prueba desde la ayuda contextual');
         await page.locator('#gw-dialog').getByRole('button',{name:'Abrir el editor',exact:true}).waitFor();
@@ -103,7 +105,8 @@ const address = (title, params = {}) => base + '/index.php?' + new URLSearchPara
         report.checks.push('VisualEditor/Parsoid responde con contenido real');
         if (health.ready && health.provider === 'ollama') {
             await page.goto(address('Especial:GuiaWiki'));
-            await page.locator('.gw-launcher').waitFor();
+            await page.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);});
+            await page.waitForFunction(()=>document.body.classList.contains('gw-layout-ready'),null,{polling:100});
             await page.locator('#gw-query').fill('Sandoval');
             await page.locator('#gw-search-form button').click();
             await page.getByRole('button',{name:'Consultar las fuentes con IA',exact:true}).click();

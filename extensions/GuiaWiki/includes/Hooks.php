@@ -10,16 +10,20 @@ class Hooks {
         $out->addBodyClasses( 'gw-theme' );
         $out->addJsConfigVars( 'guiaWikiTerms', Moderation::TERMS );
         $out->addJsConfigVars( 'guiaWikiCanAI', $out->getUser()->isAllowed( 'guiaia' ) );
-        $links = '';
-        foreach ( [ 'Explorar'=>'Especial:GuiaWiki', 'Destinos'=>'Categoría:Rutas turísticas', 'Ecosistema'=>'Categoría:Flora', 'Comunidad'=>'Especial:GuiaWiki/comunidad', 'Foros'=>'GuíaWiki:Foros', 'Biblioteca'=>'Especial:GuiaWiki/documentos' ] as $label=>$name ) {
-            $title = \Title::newFromText( $name );
-            $attrs = [ 'href'=>$title->getLocalURL(), 'class'=>'gw-nav-link' ];
-            if ( $out->getTitle()->equals( $title ) ) { $attrs['aria-current'] = 'page'; }
-            $links .= \Html::element( 'a', $attrs, $label );
+        if ( $skin->getSkinName() === 'citizen' ) {
+            $out->prependHTML( Navigation::sidebar( $out->getUser(), $out->getTitle() ) );
         }
-        $out->prependHTML( '<nav class="gw-explore-nav" aria-label="Navegación de GuíaWiki"><span class="gw-nav-caption">TU GUÍA DE CAMPO</span><div class="gw-nav-links">' . $links . '</div><button type="button" class="gw-nav-assistant" data-gw-action="help">GuíaIA <span aria-hidden="true">↗</span></button></nav>' );
         if ( $out->getTitle()->getNamespace() === NS_PROJECT && $out->getTitle()->getText() === 'Foros' ) {
             $out->addBodyClasses( 'gw-forums' );
+            $out->prependHTML( \Html::rawElement( 'p', [ 'class'=>'gw-notice' ], \Html::element( 'a', [ 'href'=>\SpecialPage::getTitleFor( 'GuiaWiki', 'foros' )->getLocalURL() ], 'Abrir el directorio de conversaciones y actividad' ) ) );
+        }
+        if ( $out->isArticle() && $out->getTitle()->getNamespace() === NS_MAIN && $out->getTitle()->exists() && $out->getRequest()->getVal( 'action', 'view' ) === 'view' ) {
+            $repository = new WikiRepository( $out->getUser() );
+            $out->addHTML( ( new \MediaWiki\Html\TemplateParser( dirname( __DIR__ ) . '/templates' ) )->processTemplate( 'ArticleMeta', [
+                'contributors'=>$repository->contributors( $out->getTitle() ),
+                'related'=>$repository->related( $out->getTitle() ),
+                'history'=>$out->getTitle()->getLocalURL( [ 'action'=>'history' ] )
+            ] ) );
         }
     }
 
@@ -33,19 +37,9 @@ class Hooks {
     }
 
     public static function onSkinBuildSidebar( $skin, &$bar ): void {
-        $items = [
-            'Inicio' => 'Especial:GuiaWiki', 'Rutas y destinos' => 'Categoría:Rutas turísticas',
-            'Comunidad' => 'Especial:GuiaWiki/comunidad', 'Foros' => 'GuíaWiki:Foros',
-            'Documentos' => 'Especial:GuiaWiki/documentos', 'Avisos' => 'Categoría:Avisos',
-            'Documentos privados' => 'Especial:DocumentosPrivados',
-            'GuíaIA · herramientas' => 'Especial:GuiaWiki/ayuda'
-        ];
         $bar['GuíaWiki Amazonía'] = [];
-        foreach ( $items as $text => $title ) {
-            $bar['GuíaWiki Amazonía'][] = [ 'text' => $text, 'href' => \Title::newFromText( $title )->getLocalURL(), 'id' => 'gw-' . md5( $title ), 'active' => false ];
-        }
-        if ( $skin->getUser()->isAllowed( 'guiawiki-admin' ) ) {
-            $bar['GuíaWiki Amazonía'][] = [ 'text' => 'Administración', 'href' => \SpecialPage::getTitleFor( 'GuiaWiki', 'admin' )->getLocalURL(), 'id' => 'gw-admin', 'active' => false ];
+        foreach ( Navigation::items( $skin->getUser() ) as $item ) {
+            $bar['GuíaWiki Amazonía'][] = [ 'text'=>$item['label'], 'href'=>$item['url'], 'id'=>'gw-' . md5( $item['title'] ), 'active'=>false ];
         }
     }
 

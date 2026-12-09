@@ -10,11 +10,13 @@ El administrador y su contraseña aleatoria se conservan en `.env`; los perfiles
 
 Desde Inicio, escribe palabras clave y selecciona Buscar. Los resultados proceden de MediaWiki y se enlazan al artículo real. El enlace de búsqueda completa abre los filtros y la paginación nativos.
 
-La tarjeta **GuíaIA** está visible en las páginas y muestra el estado real del modelo. Usa Buscar, Esta página o Cómo usar; al pulsar su nombre se abren las herramientas. En una ventana amplia, el signo menos permite minimizarla y el signo más volver a expandirla. Si la pantalla es estrecha o baja, se compacta automáticamente y la flecha abre sus herramientas. El contenido y el asistente ocupan zonas separadas. Las herramientas permiten llegar al editor, documentos, foros, comunidad y contribuciones. Estas indicaciones son ayuda preparada, disponible sin una API generativa. El panel se cierra con Cerrar o Escape y devuelve el foco al elemento de origen.
+La tarjeta **GuíaIA** está visible en las páginas y muestra el estado real del modelo. Al pulsar su nombre se abre Consultar IA; las pestañas Buscar, Usar la página y Este artículo dan acceso a búsqueda, instrucciones y herramientas. En una ventana amplia, el signo menos permite minimizarla y el signo más volver a expandirla. Si la pantalla es estrecha o baja, se compacta automáticamente y la flecha abre sus herramientas. El contenido y el asistente ocupan zonas separadas. Las instrucciones de uso son ayuda preparada, disponible sin una API generativa. El panel se cierra con Cerrar o Escape y devuelve el foco al elemento de origen.
 
-La distribución se ajusta al dispositivo y al zoom; no hace falta un panel Apariencia. En móvil, **Explorar secciones** despliega la navegación. La lupa abre el buscador de la cabecera y el botón **Cerrar búsqueda** permite volver. Si una tabla tiene muchas columnas, desplázala dentro de su propio recuadro.
+La distribución se ajusta al dispositivo y al zoom; no hace falta un panel Apariencia. En móvil, **Abrir navegación** despliega el menú; **Cerrar menú** o Escape lo cierra. La lupa abre el buscador nativo de Citizen. Si una tabla tiene muchas columnas, desplázala dentro de su propio recuadro.
 
-En la portada puedes cambiar el paisaje entre Río, Sendero y Dosel y filtrar los temas de rutas, naturaleza o comunidad. Las tarjetas abren categorías reales. En los foros, escribe en Encuentra tu conversación para filtrar los temas existentes. Estas interacciones no son generación de IA.
+La Biblioteca Wiki permite filtrar títulos y categorías. Foros de discusión permite buscar un tema y abrir su discusión real, participar o preparar uno nuevo. Comunidad de guías filtra perfiles públicos por nombre y enlaza sus aportes. Los filtros no son generación de IA. El panel de notificaciones de la cabecera muestra los avisos nativos de Echo para tu cuenta.
+
+La sección GuíaIA ofrece una interfaz de consulta con fuentes. Escribe una pregunta o elige un ejemplo y pulsa Consultar con IA. Cada pregunta busca sus propias fuentes y no presupone memoria de preguntas anteriores. Una propuesta siempre se identifica como generativa y no se publica automáticamente.
 
 Con el modelo local Qwen instalado y disponible, los resultados ofrecen Consultar las fuentes con IA. El modelo selecciona un fragmento y el servidor comprueba que exista literalmente en una fuente que puedes leer. Esto comprueba su procedencia, no la exactitud del documento. En un artículo aparecen Resumir y Explicar. Si no hay contexto suficiente o falla el modelo, se muestra un error. Una respuesta no se convierte en un procedimiento oficial. Gemini es una alternativa opcional.
 
@@ -42,7 +44,7 @@ El directorio muestra las páginas del espacio Usuario. Cada integrante puede ed
 
 ## Documentos privados y PDF
 
-Abre Documentos privados desde el menú. Selecciona un archivo, marca los grupos con quienes deseas compartirlo y confirma que tienes autorización para cargarlo. No seleccionar grupos mantiene el documento para el propietario y administradores. La carga sólo se acepta después del análisis de ClamAV. Si el antivirus no responde o requiere firmas nuevas, el sistema bloquea la operación.
+Abre Documentos y después Documentos privados. Selecciona un archivo, marca los grupos con quienes deseas compartirlo y confirma que tienes autorización para cargarlo. No seleccionar grupos mantiene el documento para el propietario y administradores. La carga sólo se acepta después del análisis de ClamAV. Si el antivirus no responde o requiere firmas nuevas, el sistema bloquea la operación.
 
 Cada tarjeta muestra únicamente archivos que puedes consultar. Descargar comprueba otra vez tus permisos. En Gestionar acceso, el propietario puede cambiar los grupos; retirar un grupo impide nuevas descargas y extracciones para sus integrantes. Los permisos no retiran copias que un destinatario ya descargó anteriormente.
 

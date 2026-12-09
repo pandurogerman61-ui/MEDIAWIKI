@@ -36,7 +36,7 @@ def build_prompt(payload, extractive=False):
     task = payload["task"]
     instruction = TASKS[task]
     if extractive:
-        instruction = 'Elige el pasaje de las FUENTES que mejor corresponda a la CONSULTA. Copia literalmente una o dos frases, sin cambiar palabras ni añadir información. Devuelve JSON con "source" (número de fuente) y "quote" (cita literal).'
+        instruction = 'Elige el pasaje de las FUENTES que mejor corresponda a la CONSULTA. Copia literalmente una o dos oraciones completas del contenido, sin cambiar palabras ni añadir información. No elijas únicamente un título, nombre o encabezado: la cita debe aportar información sobre la consulta. Devuelve JSON con "source" (número de fuente) y "quote" (cita literal).'
     if task == "translate":
         instruction = "Traduce el TEXTO al idioma " + json.dumps(payload["language"], ensure_ascii=False) + ". Devuelve únicamente la traducción en ese idioma."
     sections = [instruction]
@@ -178,6 +178,7 @@ def generate(payload, env=os.environ, transport=request_json):
         truncated = result.get("done_reason") == "length"
     if not isinstance(output, str) or not output.strip():
         raise ServiceError("empty_response", "El proveedor no devolvió texto utilizable.", 502)
+    source_context = ""
     if extractive:
         try:
             selected = json.loads(output)
@@ -190,10 +191,23 @@ def generate(payload, env=os.environ, transport=request_json):
             source = next(s for s in payload["sources"] if s["id"] == source_id)
             if quote not in re.sub(r"\s+", " ", source["text"]):
                 raise ValueError()
+            # Un modelo pequeño puede elegir sólo el nombre del destino. Se conserva
+            # su cita y se ofrece aparte contexto literal, identificado como extracción.
+            if len(quote) < 80:
+                # Presentación del extracto: quitar marcas sin expandir plantillas,
+                # consultar otras páginas ni añadir texto ajeno a la fuente autorizada.
+                source_context = re.sub(r"\{\{[^{}]*\}\}", "", source["text"])
+                source_context = re.sub(r"\[\[(?:[^\]|]+\|)?([^\]]+)\]\]", r"\1", source_context)
+                source_context = re.sub(r"\[https?://[^\s\]]+\s+([^\]]+)\]", r"\1", source_context)
+                source_context = re.sub(r"'{2,}|={2,}|^[*#;:]+\s*", "", source_context, flags=re.M)
+                source_context = re.sub(r"\s+", " ", source_context).strip()[:700]
             output = "«"+quote+"» ["+str(source_id)+"]"
         except (ValueError, KeyError, TypeError, StopIteration):
             raise ServiceError("unverifiable_response", "El modelo no encontró un fragmento verificable. Consulta los resultados del buscador o prueba otras palabras.", 422) from None
-    return {"text": output[:16000], "provider": provider, "generated": True, "extractive":extractive, "truncated": truncated or len(output) > 16000}
+    result = {"text": output[:16000], "provider": provider, "generated": True, "extractive":extractive, "truncated": truncated or len(output) > 16000}
+    if source_context:
+        result.update(source_context=source_context, context_source_id=source_id)
+    return result
 
 
 def provider_status(env=os.environ):

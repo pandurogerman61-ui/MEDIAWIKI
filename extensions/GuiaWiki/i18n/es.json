@@ -11,6 +11,24 @@
   "right-guiaia": "Usar las herramientas generativas de GuíaIA",
   "right-guiawiki-admin": "Consultar el panel de GuíaWiki",
   "right-guiawiki-coordinate": "Publicar avisos y páginas institucionales",
-  "action-guiawiki-admin": "consultar el panel administrativo"
+  "action-guiawiki-admin": "consultar el panel administrativo",
+  "citizen-footer-desc": "Comunidad académica para compartir conocimientos sobre la Amazonía. Amazonía Expediciones S.A.C. es una empresa ficticia.",
+  "citizen-footer-tagline": "El conocimiento nos conecta.",
+  "citizen-page-associated-pages": "Páginas relacionadas",
+  "user-interface-preferences": "Preferencias de interfaz",
+  "citizen-command-palette-label": "Buscar y navegar",
+  "citizen-command-palette-results": "Resultados",
+  "citizen-command-palette-heading-recent": "Recientes",
+  "citizen-command-palette-heading-related": "Relacionados",
+  "citizen-command-palette-keyhint-enter-select": "Seleccionar",
+  "citizen-command-palette-keyhint-enter-open": "Abrir",
+  "citizen-command-palette-keyhint-enter-search": "Buscar",
+  "citizen-command-palette-keyhint-close": "Cerrar",
+  "citizen-command-palette-keyhint-navigate": "Navegar",
+  "citizen-command-palette-command-help-label": "Ayuda",
+  "citizen-command-palette-command-help-description": "Consultar los modos disponibles",
+  "citizen-command-palette-help-placeholder": "Buscar modos",
+  "citizen-command-palette-help-section-description": "Descripción",
+  "citizen-command-palette-help-section-triggers": "Atajos"
 }
 

@@ -97,6 +97,8 @@ def download():
 
 
 def prepare():
+    import ui_dependencies
+    ui_dependencies.ensure(ROOT, RUNTIME, WIKI)
     for directory in ("logs", "sessions", "tmp", "uploads", "private"):
         (RUNTIME / directory).mkdir(exist_ok=True)
     ini = ["[PHP]", "extension_dir=" + str(PHP.parent / "ext").replace("\\", "/"),

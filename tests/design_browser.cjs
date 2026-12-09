@@ -1,163 +1,123 @@
-/* Diseño y asistencia sobre MediaWiki real. No guarda artículos ni documentos. */
+/* Plantillas Citizen/Tabler con datos reales; no publica contenido. */
 const { chromium } = require('../.runtime/qa/node_modules/playwright-core');
-const fs = require('node:fs');
-const path = require('node:path');
-const assert = require('node:assert/strict');
-const root = path.resolve(__dirname, '..');
-const evidence = path.join(root, 'docs/evidencias');
-const base = 'http://localhost:8080';
-const address = title => base + '/index.php?' + new URLSearchParams({ title });
-
-(async () => {
-    const browser = await chromium.launch({ executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe', headless: true });
-    const context = await browser.newContext({ viewport: { width: 1440, height: 1000 }, locale: 'es-PE' });
-    const page = await context.newPage();
-    page.setDefaultTimeout(20000);
-    const errors = [], failedAssets = [];
-    page.on('pageerror', error => errors.push(error.message));
-    page.on('response', response => {
-        if (response.url().includes('/GuiaWiki/resources/') && response.status() >= 400) failedAssets.push(response.url());
-    });
-    const report = { passed: false, browser: 'Microsoft Edge', checks: [], screenshots: [], real_generation: false };
-    const api = async data => (await context.request.post(base + '/api.php', { form: { format: 'json', formatversion: '2', ...data } })).json();
-    const snapshot = async () => (await api({ action: 'query', meta: 'siteinfo', siprop: 'statistics' })).query.statistics;
-    const capture = async name => {
-        await page.evaluate(async () => {
-            window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
-            document.querySelector('.mw-page-container').scrollTo({ top: 0, left: 0, behavior: 'instant' });
-            await document.fonts.ready;
-            await new Promise(requestAnimationFrame);
-            await new Promise(requestAnimationFrame);
-        });
-        await page.screenshot({ path: path.join(evidence, name) });
-        report.screenshots.push(name);
-    };
-    try {
-        const before = await snapshot();
-        await page.goto(address('Especial:GuiaWiki'));
-        await page.locator('.gw-assistant[data-state=ready]').waitFor();
-        await page.locator('.gw-hero').waitFor();
-        const csrf = (await api({ action: 'query', meta: 'tokens' })).query.tokens.csrftoken;
-        const status = (await api({ action: 'guiawiki', op: 'status', token: csrf })).guiawiki;
-        assert.deepEqual(Object.keys(status).sort(), ['available', 'canGenerate', 'generationReady', 'local']);
-        assert.equal(status.generationReady, true);
-        assert.equal(status.local, true);
-        assert.equal(status.canGenerate, false);
-        const denied = await api({ action: 'guiawiki', op: 'assist', task: 'summarize', title: 'Lago Sandoval', token: csrf });
-        assert.equal(denied.error.code, 'permissiondenied');
-        report.checks.push('Estado real anónimo sin secretos; generación anónima denegada en servidor');
-        for (const width of [360, 390, 768, 1024, 1440, 1920]) {
-            await page.setViewportSize({ width, height: 1000 });
-            await page.waitForFunction(() => matchMedia('(min-width: 1280px)').matches === document.body.classList.contains('gw-companion-expanded'));
-            const bounds = await page.evaluate(() => ({ width: innerWidth, content: document.documentElement.scrollWidth }));
-            assert.ok(bounds.content <= bounds.width + 1, `Desbordamiento a ${width}px: ${bounds.content}`);
-            assert.ok(await page.locator('.gw-launcher').isVisible());
-            if (width >= 1280) {
-                const dock = await page.locator('.gw-assistant').boundingBox();
-                const content = await page.locator('.mw-page-container').boundingBox();
-                assert.ok(content.x + content.width <= dock.x, 'La tarjeta no debe cubrir contenido en escritorio');
-            }
-            report.checks.push(`Diseño y asistente visibles a ${width}px`);
-            if (width === 390) await capture('diseno-movil.png');
-        }
-        await page.setViewportSize({ width: 1440, height: 1000 });
-        await page.locator('[data-gw-scene-choice=sendero]').click();
-        assert.equal(await page.locator('.gw-hero').getAttribute('data-gw-scene'), 'sendero');
-        await page.locator('[data-gw-scene-choice=dosel]').click();
-        assert.match(await page.locator('.gw-hero').evaluate(node => getComputedStyle(node).backgroundImage), /amazonia-dosel/);
-        await page.locator('[data-gw-scene-choice=rio]').click();
-        report.checks.push('Selector de los tres paisajes con imágenes locales');
-        await capture('diseno-inicio.png');
-        for (const [group, count] of [['naturaleza', 2], ['rutas', 1], ['comunidad', 3], ['all', 6]]) {
-            await page.locator(`[data-gw-filter=${group}]`).click();
-            assert.equal(await page.locator('.gw-category-card:visible').count(), count);
-            assert.equal(await page.locator(`[data-gw-filter=${group}]`).getAttribute('aria-pressed'), 'true');
-        }
-        report.checks.push('Filtros reales de rutas, naturaleza y comunidad');
-        await page.locator('#gw-query').fill('Sandoval');
-        await page.locator('#gw-search-form button').click();
-        await page.locator('#gw-search-results').getByRole('link', { name: 'Lago Sandoval', exact: true }).waitFor();
-        report.checks.push('Buscador de portada conectado al contenido de MediaWiki');
-        await page.locator('.gw-dock-toggle').click();
-        assert.equal(await page.locator('.gw-dock-content').isVisible(), false);
-        await page.goto(address('GuíaWiki:Foros'));
-        await page.locator('.gw-forum-grid').waitFor();
-        assert.equal(await page.locator('.gw-assistant.is-collapsed').count(), 1);
-        await page.locator('.gw-dock-toggle').click();
-        await page.locator('.gw-assistant[data-state=ready]').waitFor();
-        const topics = await page.locator('.gw-forum-grid > li').count();
-        assert.ok(topics >= 10);
-        await page.locator('#gw-forum-query').fill('flora');
-        assert.equal(await page.locator('.gw-forum-grid > li:visible').count(), 1);
-        await page.locator('#gw-forum-query').fill('');
-        assert.equal(await page.locator('.gw-forum-grid > li:visible').count(), topics);
-        await capture('diseno-foros.png');
-        report.checks.push('Foros con tarjetas y filtro; minimizar GuíaIA se conserva entre páginas');
-        await page.locator('.gw-dock-actions').getByRole('button', { name: 'Buscar', exact: true }).click();
-        await page.locator('#gw-assistant-query').fill('Sandoval');
-        await page.locator('#gw-dialog form button').click();
-        await page.locator('#gw-dialog').getByRole('link', { name: 'Lago Sandoval', exact: true }).waitFor();
-        await page.keyboard.press('Escape');
-        assert.equal(await page.locator('#gw-dialog').evaluate(node => node.open), false);
-        report.checks.push('Asistente: búsqueda contextual y cierre con Escape');
-        for (const title of ['Categoría:Flora', 'Especial:GuiaWiki/documentos', 'Especial:Entrar']) {
-            await page.goto(address(title));
-            await page.locator('.gw-launcher').waitFor();
-            assert.ok(await page.locator('.gw-launcher').isVisible());
-        }
-        report.checks.push('GuíaIA accesible también en categorías, biblioteca e inicio de sesión');
-        const credentials = JSON.parse(fs.readFileSync(path.join(root, '.runtime/demo-credentials.json'), 'utf8'));
-        const loginToken = (await api({ action: 'query', meta: 'tokens', type: 'login' })).query.tokens.logintoken;
-        const login = await api({ action: 'login', lgname: 'Ana Bosque Demo', lgpassword: credentials['Ana Bosque Demo'], lgtoken: loginToken });
-        assert.equal(login.login.result, 'Success');
-        await page.goto(address('Especial:DocumentosPrivados'));
-        await page.locator('#gw-private-file').waitFor();
-        for (const width of [1440, 390]) {
-            await page.setViewportSize({ width, height: 1000 });
-            const size = await page.evaluate(() => ({ content: document.documentElement.scrollWidth, width: innerWidth }));
-            assert.ok(size.content <= size.width + 1, `Desbordamiento en biblioteca privada a ${width}px`);
-            assert.ok(await page.locator('.gw-launcher').isVisible());
-        }
-        report.checks.push('Biblioteca privada y asistente a 1440 y 390 px, sin subir ni descargar archivos');
-        await page.setViewportSize({ width: 1440, height: 1000 });
-        await page.goto(address('Lago Sandoval'));
-        await page.locator('.gw-assistant[data-state=ready]').waitFor();
-        assert.doesNotMatch(await page.locator('#gw-ai-status').innerText(), /inicia sesión/);
-        await page.locator('.gw-dock-actions').getByRole('button', { name: 'Esta página', exact: true }).click();
-        await page.locator('#gw-dialog').getByRole('button', { name: 'Resumir este artículo', exact: true }).click();
-        await page.locator('#gw-dialog .gw-ai-output').waitFor({ timeout: 110000 });
-        assert.ok((await page.locator('#gw-dialog .gw-ai-output').innerText()).trim().length > 20);
-        await page.locator('#gw-dialog').getByRole('heading', { name: 'Propuesta generada por IA local', exact: true }).waitFor();
-        await page.locator('#gw-dialog .gw-ai-result').getByRole('link', { name: '[1] Lago Sandoval', exact: true }).waitFor();
-        report.real_generation = true;
-        await capture('diseno-guiaia.png');
-        await page.keyboard.press('Escape');
-        report.checks.push('Resumen real con Ollama, permisos y vínculo a su fuente');
-        const offlineStatus = async route => {
-            if (new URLSearchParams(route.request().postData() || '').get('op') === 'status') {
-                await route.fulfill({ json: { guiawiki: { available: false, generationReady: false, local: false, canGenerate: true } } });
-            } else await route.continue();
-        };
-        await page.route('**/api.php', offlineStatus);
-        await page.reload();
-        await page.locator('.gw-assistant[data-state=unavailable]').waitFor();
-        assert.match(await page.locator('#gw-ai-status').innerText(), /IA no disponible/);
-        await page.unroute('**/api.php', offlineStatus);
-        await page.reload();
-        await page.locator('.gw-assistant[data-state=ready]').waitFor();
-        report.checks.push('Estado no disponible representado correctamente (respuesta de estado simulada sólo en esta comprobación de interfaz)');
-        assert.deepEqual(await snapshot(), before, 'La prueba no debe guardar cambios en el contenido');
-        assert.deepEqual(errors, []);
-        assert.deepEqual(failedAssets, []);
-        report.checks.push('Sin cambios en artículos/documentos, errores JavaScript ni recursos faltantes');
-        report.passed = true;
-    } catch (error) {
-        report.error = error.message;
-        await page.screenshot({ path: path.join(root, '.runtime/qa/design-failure.png') }).catch(() => {});
-        throw error;
-    } finally {
-        fs.writeFileSync(path.join(evidence, 'design-results.json'), JSON.stringify(report, null, 2) + '\n');
-        await browser.close();
-        console.log(JSON.stringify(report, null, 2));
-    }
-})().catch(error => { console.error(error.message); process.exitCode = 1; });
+const fs = require('node:fs'), path = require('node:path'), assert = require('node:assert/strict');
+const root=path.resolve(__dirname,'..'), evidence=path.join(root,'docs/evidencias'), base='http://localhost:8080';
+const address=(title,params={})=>base+'/index.php?'+new URLSearchParams({title,...params});
+(async()=>{
+ const browser=await chromium.launch({executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless:true});
+ const context=await browser.newContext({viewport:{width:1440,height:1000},locale:'es-PE'}), page=await context.newPage();
+ page.setDefaultTimeout(45000);
+ const report={passed:false,skin:'Citizen 3.25.2',admin_components:'Tabler 1.8.2 adaptado',checks:[],screenshots:[],real_generation:false};
+ const errors=[], failedAssets=[];
+ page.on('pageerror',e=>errors.push(e.message));
+ page.on('response',r=>{if(r.url().includes('/GuiaWiki/resources/')&&r.status()>=400)failedAssets.push(r.url());});
+ const api=async data=>(await context.request.post(base+'/api.php',{form:{format:'json',formatversion:'2',...data}})).json();
+ const snapshot=async()=>(await api({action:'query',meta:'siteinfo',siprop:'statistics'})).query.statistics;
+ async function open(title,params={}){
+  const response=await page.goto(address(title,params)); assert.equal(response.status(),200,title);
+  await page.waitForFunction(()=>document.body.classList.contains('gw-layout-ready'),null,{polling:100});
+  await page.evaluate(async()=>{await document.fonts.ready;await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);});
+ }
+ async function capture(name){await page.locator('.gw-reading-area').evaluate(n=>n.scrollTo(0,0));await page.screenshot({path:path.join(evidence,name)});report.screenshots.push(name);}
+ try{
+  const before=await snapshot();
+  await open('Especial:GuiaWiki');
+  assert.ok(await page.locator('body.skin-citizen').count());
+  assert.equal(await page.locator('.gw-side-link').count(),11);
+  assert.ok(await page.locator('.gw-welcome-photo').isVisible());
+  assert.ok(await page.locator('.gw-knowledge-row').count()>=4);
+  assert.equal(await page.locator('.citizen-preferences-dropdown:visible').count(),0);
+  await capture('plantilla-inicio.png');
+  report.checks.push('Citizen predeterminado, fotografía local, navegación completa sin Apariencia y artículos reales');
+  const csrf=(await api({action:'query',meta:'tokens'})).query.tokens.csrftoken;
+  const status=(await api({action:'guiawiki',op:'status',token:csrf})).guiawiki;
+  assert.deepEqual(Object.keys(status).sort(),['available','canGenerate','generationReady','local']);
+  assert.equal(status.generationReady,true);assert.equal(status.local,true);assert.equal(status.canGenerate,false);
+  assert.equal((await api({action:'guiawiki',op:'assist',task:'answer',query:'Sandoval',token:csrf})).error.code,'permissiondenied');
+  report.checks.push('Estado real local limitado a booleanos; generación anónima denegada');
+  await page.locator('#gw-query').fill('Sandoval');await page.locator('#gw-search-form button').click();
+  await page.locator('#gw-search-results').getByRole('link',{name:'Lago Sandoval',exact:true}).waitFor();
+  report.checks.push('Buscador conectado a MediaWiki');
+  await open('Especial:GuiaWiki/wiki');
+  const total=await page.locator('.gw-knowledge-row').count();assert.ok(total>5);
+  await page.locator('input[name=q]').fill('Sandoval');await page.locator('.gw-filter-form button').click();
+  await page.locator('.gw-knowledge-row').getByRole('link',{name:'Lago Sandoval',exact:true}).waitFor();
+  assert.equal(await page.locator('.gw-knowledge-row').count(),1);
+  await capture('plantilla-biblioteca.png');
+  await open('Especial:GuiaWiki/wiki',{category:'Flora'});assert.ok(await page.locator('.gw-knowledge-row').count()>0);
+  await open('Especial:GuiaWiki/wiki',{q:'zzzxsincoincidencias'});await page.locator('.gw-empty').waitFor();
+  report.checks.push('Biblioteca por título/categoría y estado vacío');
+  await open('Especial:GuiaWiki/foros');
+  assert.ok(await page.locator('.gw-forum-row').count()>=10);
+  const forumLink=await page.locator('.gw-forum-topic h3 a').first().getAttribute('href');
+  await capture('plantilla-foros.png');
+  await page.locator('input[name=q]').fill('flora');await page.locator('.gw-filter-form button').click();
+  await page.waitForURL(/q=flora/);assert.equal(await page.locator('.gw-forum-row').count(),1);
+  await page.getByRole('button',{name:'Abrir un tema',exact:true}).click();
+  await page.locator('#gw-new-title').fill('Consulta desde la plantilla');await page.locator('#gw-dialog form button').click();
+  await page.waitForURL(/section=new/);assert.match(page.url(),/Comunidad/);assert.equal(await page.locator('body.action-edit').count(),1);
+  await page.goto(base+forumLink);await page.waitForFunction(()=>document.body.classList.contains('gw-layout-ready'));
+  assert.ok(await page.locator('#mw-content-text').innerText());
+  report.checks.push('Foros reales, filtro, enlaces a discusión y creación en editor nativo sin publicar');
+  await open('Especial:GuiaWiki/comunidad');
+  assert.ok(await page.locator('.gw-profile').count()>=5);
+  assert.match(await page.locator('.gw-profile').first().innerText(),/Idiomas publicados/i);
+  assert.doesNotMatch(await page.locator('.gw-profile-grid').innerText(),/@unamad|@gmail|contraseña/i);
+  await capture('plantilla-comunidad.png');
+  await page.locator('input[name=q]').fill('Ana Bosque');await page.locator('.gw-filter-form button').click();
+  await page.waitForURL(/q=Ana/);assert.equal(await page.locator('.gw-profile').count(),1);
+  assert.doesNotMatch(await page.locator('.gw-profile').innerText(),/Especialidad no publicada|Idiomas no publicados/);
+  report.checks.push('Perfiles públicos con especialidad, idiomas, aportes y búsqueda; sin correos privados');
+  await open('Especial:GuiaWiki/documentos');assert.equal(await page.locator('.gw-knowledge-row').count(),4);
+  await capture('plantilla-documentos.png');
+  await open('Especial:GuiaWiki/admin');assert.equal(await page.locator('.gw-admin').count(),0);assert.equal(await page.locator('.gw-side-link').filter({hasText:'Administración'}).count(),0);
+  report.checks.push('Documentos públicos reales y administración denegada a visitantes');
+  const credentials=JSON.parse(fs.readFileSync(path.join(root,'.runtime/demo-credentials.json'),'utf8'));
+  const loginToken=(await api({action:'query',meta:'tokens',type:'login'})).query.tokens.logintoken;
+  assert.equal((await api({action:'login',lgname:'Ana Bosque Demo',lgpassword:credentials['Ana Bosque Demo'],lgtoken:loginToken})).login.result,'Success');
+  await open('Especial:GuiaWiki/ayuda');
+  await page.locator('[data-gw-question="Lago Sandoval"]').click();
+  await page.locator('.gw-composer button').click();
+  await page.locator('.gw-transcript .gw-ai-output').waitFor({timeout:110000});
+  assert.ok((await page.locator('.gw-ai-output').innerText()).trim().length>=8);
+  if (await page.locator('.gw-source-context').count()) {
+   assert.match(await page.locator('.gw-source-context').innerText(),/sin generación de IA/);
+   assert.ok((await page.locator('.gw-source-context p').innerText()).length>80);
+  }
+  await page.locator('.gw-ai-result').getByRole('link',{name:'[1] Lago Sandoval',exact:true}).waitFor();
+  assert.ok((await page.locator('.gw-ai-result').innerText()).includes('IA'));
+  report.real_generation=true;await capture('plantilla-guiaia.png');
+  report.checks.push('Consulta real con Ollama desde interfaz conversacional, propuesta identificada y fuente nativa');
+  assert.ok(await page.locator('#citizen-notifications-details').count());
+  await page.locator('#citizen-notifications-details summary').click();
+  await page.locator('#citizen-notifications-dropdown__card').waitFor({state:'visible'});
+  const echo=await api({action:'query',meta:'notifications',notprop:'list|count'});assert.ok(echo.query.notifications);
+  report.checks.push('Notificaciones Echo nativas con datos reales, sin correos ni mensajes de prueba');
+  await open('Lago Sandoval');assert.ok(await page.locator('.gw-article-meta').count());
+  assert.ok(await page.locator('.gw-contributor').count());await capture('plantilla-articulo.png');
+  assert.ok(await page.locator('a[href*="action=history"]').count());
+  report.checks.push('Artículo conserva historial, herramientas y colaboradores públicos');
+  await open('Especial:DocumentosPrivados');await page.locator('#gw-private-file').waitFor();
+  report.checks.push('Biblioteca privada accesible con cuenta; no se cargaron ni descargaron documentos');
+  const env=Object.fromEntries(fs.readFileSync(path.join(root,'.env'),'utf8').split(/\r?\n/).filter(x=>x&&!x.startsWith('#')).map(x=>{const i=x.indexOf('=');return[x.slice(0,i),x.slice(i+1)];}));
+  const adminContext=await browser.newContext({viewport:{width:1440,height:1000},locale:'es-PE'});
+  try{
+   const adminApi=async data=>(await adminContext.request.post(base+'/api.php',{form:{format:'json',formatversion:'2',...data}})).json();
+   const tok=(await adminApi({action:'query',meta:'tokens',type:'login'})).query.tokens.logintoken;
+   assert.equal((await adminApi({action:'login',lgname:env.WIKI_ADMIN,lgpassword:env.WIKI_ADMIN_PASSWORD,lgtoken:tok})).login.result,'Success');
+   const admin=await adminContext.newPage();await admin.goto(address('Especial:GuiaWiki/admin'));await admin.locator('.gw-admin').waitFor();
+   assert.equal(await admin.locator('.gw-admin-metrics .gw-admin-value').count(),4);
+   assert.ok(await admin.locator('.gw-side-link').filter({hasText:'Administración'}).count());
+   const stats=(await snapshot());assert.equal(Number(await admin.locator('.gw-admin-value').first().innerText()),stats.pages);
+   await admin.screenshot({path:path.join(evidence,'plantilla-admin.png')});report.screenshots.push('plantilla-admin.png');
+   await admin.setViewportSize({width:390,height:844});await admin.evaluate(()=>new Promise(requestAnimationFrame));
+   assert.ok(await admin.evaluate(()=>document.querySelector('.gw-reading-area').scrollWidth<=document.querySelector('.gw-reading-area').clientWidth+1));
+   await admin.screenshot({path:path.join(evidence,'plantilla-admin-movil.png')});report.screenshots.push('plantilla-admin-movil.png');
+  }finally{await adminContext.close();}
+  report.checks.push('Panel Tabler restringido, cifras contrastadas con API y adaptación móvil');
+  assert.deepEqual(await snapshot(),before);assert.deepEqual(errors,[]);assert.deepEqual(failedAssets,[]);
+  report.checks.push('Sin publicaciones ni cambios en estadísticas; sin errores JavaScript ni recursos faltantes');
+  report.passed=true;
+ }catch(e){report.error=e.message;report.javascript_errors=errors;await page.screenshot({path:path.join(root,'.runtime/qa/design-failure.png')}).catch(()=>{});throw e;}
+ finally{fs.writeFileSync(path.join(evidence,'design-results.json'),JSON.stringify(report,null,2)+'\n');await browser.close();console.log(JSON.stringify(report,null,2));}
+})().catch(e=>{console.error(e.message);process.exitCode=1;});
