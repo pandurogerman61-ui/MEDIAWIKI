@@ -22,10 +22,14 @@
   "AvailableRights": ["guiaia", "guiawiki-admin", "guiawiki-coordinate", "guiawiki-private-admin"],
   "GroupPermissions": {"user": {"guiaia": true}, "sysop": {"guiawiki-admin": true}},
   "ResourceModules": {
+    "ext.guiawiki.styles": {
+      "styles": ["resources/guiawiki.css", "resources/theme.css", "resources/layout.css", "resources/citizen.css"],
+      "localBasePath": "",
+      "remoteExtPath": "GuiaWiki"
+    },
     "ext.guiawiki": {
       "scripts": ["resources/guiawiki.js"],
-      "styles": ["resources/guiawiki.css", "resources/theme.css", "resources/layout.css", "resources/citizen.css"],
-      "dependencies": ["mediawiki.api", "mediawiki.util", "mediawiki.user"],
+      "dependencies": ["ext.guiawiki.styles", "mediawiki.api", "mediawiki.util", "mediawiki.user"],
       "localBasePath": "",
       "remoteExtPath": "GuiaWiki"
     }

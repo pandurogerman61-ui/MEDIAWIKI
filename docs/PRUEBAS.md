@@ -12,6 +12,7 @@ La verificación utiliza una instalación real de MediaWiki 1.43.13 con MariaDB 
 | Navegador | `evidencias/browser-results.json` | Edge real, ayuda contextual, búsqueda, reemplazo confirmado, herramientas y respuesta de Parsoid |
 | Plantillas Citizen/Tabler y GuíaIA | `evidencias/design-results.json` | Biblioteca, foros, perfiles públicos, documentos, notificaciones Echo, administración con permiso, estado real y consulta con Ollama y fuente; sin guardar contenido |
 | Adaptación de la interfaz | `evidencias/responsive-results.json` | Geometría sin superposición, buscador a 320px, orientación horizontal, texto al 200% y ventanas CSS equivalentes al área de lectura con zoom; no automatiza el zoom nativo del navegador |
+| Carga inicial con diseño | `evidencias/loading-results.json` | Primera carga, navegación y recarga con caché desactivada y scripts retenidos; estilos antes de JavaScript, activación posterior de GuíaIA y presentación móvil sin JavaScript |
 | Persistencia | `evidencias/persistence-results.json` | Reinicio de PHP, backend y MariaDB con comparación de páginas, usuarios, archivo y revisión |
 | Imágenes Docker | `evidencias/docker-images.json` | Existencia de etiquetas y digest en el registro oficial; no acredita un arranque de contenedores |
 | Respaldo y restauración | `evidencias/restore-results.json` | Restauración en otra base y carpetas nuevas; registros, archivos, API, login y descarga comprobados |

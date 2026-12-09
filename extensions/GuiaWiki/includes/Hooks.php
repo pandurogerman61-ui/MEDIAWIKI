@@ -6,7 +6,8 @@ use MediaWiki\MediaWikiServices;
 class Hooks {
     public static function onBeforePageDisplay( $out, $skin ): void {
         $out->addModules( 'ext.guiawiki' );
-        $out->addModuleStyles( 'ext.guiawiki' );
+        // Hoja bloqueante en <head>: disponible antes de pintar, incluso sin JavaScript.
+        $out->addModuleStyles( 'ext.guiawiki.styles' );
         $out->addBodyClasses( 'gw-theme' );
         $out->addJsConfigVars( 'guiaWikiTerms', Moderation::TERMS );
         $out->addJsConfigVars( 'guiaWikiCanAI', $out->getUser()->isAllowed( 'guiaia' ) );
