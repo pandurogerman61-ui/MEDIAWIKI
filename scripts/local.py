@@ -232,7 +232,7 @@ def stop():
     saved = state()
     # Detener primero HTTP y el backend. MariaDB recibe un apagado limpio por su cliente.
     env = configuration()
-    for name in ("mediawiki", "guiaia", "clamav", "restore-web", "ollama"):
+    for name in ("share-tunnel", "share-preview", "mediawiki", "guiaia", "clamav", "restore-web", "ollama"):
         entry = saved.get(name)
         if entry and listen(entry["port"]):
             if os.name == "nt":

@@ -22,6 +22,8 @@ python main.py
 
 La cuenta administradora está indicada por `WIKI_ADMIN` y su contraseña por `WIKI_ADMIN_PASSWORD` en el archivo local `.env`. Los accesos de los ocho perfiles ficticios están en `.runtime/demo-credentials.json`. No compartas estos archivos ni las copias de seguridad. No hay una contraseña pública predeterminada.
 
+Para que un compañero en otra red vea una **vista de sólo lectura**, ejecuta **Compartir.cmd** o abre **compartir.py** y pulsa Run. Obtendrás un enlace HTTPS temporal y gratuito. Se cierra con **Dejar-de-compartir.cmd**. Requiere mantener el equipo encendido; cualquier persona con el enlace puede ver el contenido público. Detalles: [docs/COMPARTIR.md](docs/COMPARTIR.md).
+
 Para detener los servicios propios sin borrar datos, usa **Detener.cmd** o:
 
 ```powershell
@@ -52,9 +54,10 @@ Los binarios se descargan y verifican por SHA256 en `.runtime`. El instalador no
 | Recuperación | Respaldo restaurado en otra base y carpetas nuevas; API, login y descarga comprobados |
 | IA gratuita | Qwen2.5 1.5B Instruct con Ollama; instalación y verificación en docs/IA_LOCAL.md |
 | Docker Compose | Archivos y etiquetas/digest verificados; arranque pendiente por virtualización de Windows |
-| URL pública HTTPS | Configuración Linux preparada; falta servidor y dominio autorizados |
+| Vista temporal HTTPS | Cloudflare Quick Tunnel verificado, sólo lectura y dependiente de la laptop |
+| Alojamiento permanente | Configuración Linux preparada; falta servidor autorizado |
 
-El estado y los límites de las verificaciones están en [PROGRESS.md](PROGRESS.md) y [docs/PRUEBAS.md](docs/PRUEBAS.md). La instalación local y el despliegue público son verificaciones distintas; todavía no hay servidor remoto ni URL pública comprobada.
+El estado y los límites de las verificaciones están en [PROGRESS.md](PROGRESS.md) y [docs/PRUEBAS.md](docs/PRUEBAS.md). La vista HTTPS temporal está comprobada y requiere la laptop encendida. No hay un servidor remoto permanente.
 
 ## IA gratuita sin clave
 

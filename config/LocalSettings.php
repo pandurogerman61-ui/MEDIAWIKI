@@ -110,3 +110,9 @@ $wgRateLimits['createaccount']['ip'] = [ 3, 3600 ];
 $wgRateLimits['guiaia']['user'] = [ 10, 60 ];
 $wgJobRunRate = 0;
 
+if ( getenv( 'GUIAWIKI_PUBLIC_PREVIEW_ORIGIN' ) ) {
+    $wgReadOnly = 'Vista temporal de sólo lectura. La edición está disponible en la instalación local.';
+    $wgGroupPermissions['*']['createaccount'] = false;
+    $wgParserCacheType = CACHE_NONE;
+}
+

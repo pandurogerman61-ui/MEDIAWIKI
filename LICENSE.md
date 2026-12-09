@@ -4,6 +4,8 @@ El código original de la extensión GuiaWiki, el backend y los scripts de este 
 
 MediaWiki y sus extensiones conservan sus propias licencias, avisos y autoría. Los paquetes descargados no forman parte del código original del equipo. PHP, MariaDB, Python, Caddy y las herramientas de prueba conservan igualmente sus licencias respectivas.
 
+El ejecutable opcional cloudflared 2026.12.0 conserva la [licencia Apache-2.0 de Cloudflare](https://github.com/cloudflare/cloudflared/blob/2026.12.0/LICENSE). Se descarga de su publicación oficial, se verifica su SHA256 y permanece fuera del repositorio.
+
 Citizen 3.25.2 se distribuye bajo GPL-3.0-or-later y conserva su licencia y los avisos OFL de sus fuentes dentro del paquete instalado. Los componentes administrativos adaptados de Tabler 1.8.2 conservan el aviso MIT completo en [docs/licenses/Tabler-LICENSE.txt](docs/licenses/Tabler-LICENSE.txt). No quedan relicenciados como código original GPL-2.0. Versiones, fuentes y alcance: [docs/PLANTILLAS.md](docs/PLANTILLAS.md).
 
 El contenido académico inicial, el PDF y los SVG originales del proyecto se ofrecen bajo [Creative Commons Atribución-CompartirIgual 4.0](https://creativecommons.org/licenses/by-sa/4.0/deed.es). Las aportaciones posteriores se publican con el aviso de licencia configurado en la wiki. Las fuentes externas enlazadas conservan sus derechos y no se han incorporado como contenido propio.

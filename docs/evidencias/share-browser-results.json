@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "checks": [
+    "Portada, scripts, estilos y búsqueda reales por HTTPS, usuario anónimo y origen público correcto",
+    "Navegación móvil a Foros y GuíaIA visible sin superposición"
+  ],
+  "scope": "Edge por HTTPS mediante el túnel público; perfil vacío, sin credenciales locales, sin generación ni escrituras."
+}

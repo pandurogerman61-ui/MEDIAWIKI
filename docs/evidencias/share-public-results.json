@@ -1,0 +1,26 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "path": "/index.php?title=Especial:GuiaWiki",
+      "status": 200
+    },
+    {
+      "path": "/index.php?title=Especial:GuiaWiki/foros",
+      "status": 200
+    },
+    {
+      "path": "/index.php?title=Especial:DocumentosPrivados",
+      "status": 403
+    },
+    {
+      "path": "/LocalSettings.php",
+      "status": 404
+    },
+    {
+      "path": "/api.php?action=query&meta=siteinfo&siprop=general&format=json",
+      "status": 200
+    }
+  ],
+  "scope": "Solicitudes HTTPS reales por el tunel publico, sin enviar sesiones ni credenciales locales. No acredita funcionamiento en todos los equipos o redes."
+}
