@@ -14,7 +14,8 @@ const address = (title, params = {}) => base + '/index.php?' + new URLSearchPara
     const context = await browser.newContext({ viewport: {width:1440,height:1000}, locale:'es-PE' });
     const page = await context.newPage();
     page.setDefaultTimeout(45000);
-    const errors = [];
+    const errors = [], consoleErrors = [];
+    page.on('console',message=>{if(message.type()==='error')consoleErrors.push(message.text());});
     page.on('pageerror', error => errors.push(error.message));
     const report = {browser:'Microsoft Edge', checks:[], screenshots:[]};
     try {
@@ -123,6 +124,8 @@ const address = (title, params = {}) => base + '/index.php?' + new URLSearchPara
     } catch(error) {
         report.passed = false;
         report.error = error.message;
+        report.console_errors = consoleErrors;
+        report.modules = await page.evaluate(()=>window.mw?Object.fromEntries(['ext.guiawiki','ext.guiawiki.styles','mediawiki.api','mediawiki.util','mediawiki.user'].map(name=>[name,mw.loader.getState(name)])):{}).catch(()=>({}));
         await page.screenshot({path:path.join(evidence,'error-qa.png'),fullPage:true}).catch(()=>{});
         throw error;
     } finally {

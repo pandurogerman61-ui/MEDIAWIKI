@@ -67,8 +67,30 @@ class ApiGuiaWiki extends \ApiBase {
                 if ( $source ) { $sources[] = $source; }
             } elseif ( $task === 'answer' ) {
                 $sources = $this->search( $params['query'], true );
+            } elseif ( $task === 'consult' ) {
+                $followup = $params['previousquery'] !== '' && preg_match( '/^\s*(?:y\b|además\b|también\b|eso\b|esa\b|ese\b|sus\b|su\b|dame más|puedes ampliar|continúa)/iu', $params['query'] );
+                $add = static function ( $source ) use ( &$sources ): void {
+                    if ( $source && count( $sources ) < 4 && !in_array( $source['title'], array_column( $sources, 'title' ), true ) ) { $sources[] = $source; }
+                };
+                if ( preg_match( '/este artículo|esta página|esto|aquí|resum|explica/iu', $params['query'] ) ) {
+                    $add( $this->source( \Title::newFromText( $params['title'] ) ) );
+                }
+                if ( $followup ) {
+                    foreach ( array_slice( explode( "\n", $params['contexttitles'] ), 0, 3 ) as $name ) { $add( $this->source( \Title::newFromText( $name ) ) ); }
+                }
+                foreach ( $this->search( $params['query'], true ) as $source ) { $add( $source ); }
+                // Cada referencia del navegador se vuelve a leer con los permisos actuales.
+                if ( !$sources ) { $add( $this->source( \Title::newFromText( $params['title'] ) ) ); }
+                if ( !$sources ) { $add( $this->source( \Title::newFromText( 'Ayuda:Publicar conocimientos' ) ) ); }
+                foreach ( $sources as &$source ) {
+                    $text = preg_replace( '/\{\{[^{}]*\}\}/u', ' ', $source['text'] );
+                    $text = preg_replace( '/\[\[(?:[^\]|]+\|)?([^\]]+)\]\]/u', '$1', $text );
+                    $text = preg_replace( '/\[https?:\/\/[^\s\]]+\s+([^\]]+)\]/u', '$1', $text );
+                    $source['text'] = trim( preg_replace( "/'{2,}|={2,}/u", '', $text ) );
+                }
+                unset( $source );
             }
-            $payload = [ 'task' => $task, 'text' => $params['text'], 'query' => $params['query'], 'language' => $params['language'], 'sources' => $sources, 'user_id' => (string)$user->getId() ];
+            $payload = [ 'task' => $task, 'text' => $params['text'], 'query' => $params['query'], 'previousquery'=>!empty( $followup ) ? $params['previousquery'] : '', 'language' => $params['language'], 'sources' => $sources, 'user_id' => (string)$user->getId() ];
             $services = MediaWikiServices::getInstance();
             $request = $services->getHttpRequestFactory()->create(
                 rtrim( $this->getConfig()->get( 'GuiaWikiAIUrl' ), '/' ) . '/assist',
@@ -108,6 +130,15 @@ class ApiGuiaWiki extends \ApiBase {
         $engine->setLimitOffset( $withText ? 4 : 12, 0 );
         $engine->setNamespaces( [ NS_MAIN, NS_TALK, NS_PROJECT, NS_PROJECT_TALK, NS_FILE, NS_CATEGORY, NS_USER ] );
         $set = $engine->searchText( $query );
+        if ( !$set || $set->numRows() === 0 ) {
+            preg_match_all( '/[\p{L}\p{N}]+/u', mb_strtolower( $query ), $matches );
+            $stop = explode( ' ', 'que cual cuales como donde cuando por porque para me puedes podrias quiero necesito saber explica explicame dime resume acerca sobre del las los de el la un una unos unas es son en y o a al su sus este esta estos estas ese esa eso lo mas gracias hola contiene dice significa trata informacion articulo pagina ficha conocer puedo hay tambien dar dame detalles favor' );
+            $words = array_values( array_filter( $matches[0], static function ( $word ) use ( $stop ) {
+                $folded = preg_replace( '/\p{Mn}/u', '', \Normalizer::normalize( $word, \Normalizer::FORM_D ) );
+                return mb_strlen( $word ) >= 3 && !in_array( $folded, $stop, true );
+            } ) );
+            if ( $words ) { $set = $engine->searchText( implode( ' ', array_slice( $words, 0, 8 ) ) ); }
+        }
         if ( !$set ) { return []; }
         $items = [];
         foreach ( $set as $row ) {
@@ -130,9 +161,11 @@ class ApiGuiaWiki extends \ApiBase {
             'document' => [ self::PARAM_TYPE=>'integer', self::PARAM_DFLT=>0, self::PARAM_MIN=>0 ],
             'pdfmode' => [ self::PARAM_TYPE=>[ 'extract', 'summarize' ], self::PARAM_DFLT=>'extract' ],
             'externalok' => [ self::PARAM_TYPE=>'boolean', self::PARAM_DFLT=>false ],
-            'task' => [ self::PARAM_TYPE => [ 'answer', 'summarize', 'explain', 'rewrite', 'translate', 'moderate' ], self::PARAM_DFLT => 'answer' ],
+            'task' => [ self::PARAM_TYPE => [ 'answer', 'consult', 'summarize', 'explain', 'rewrite', 'translate', 'moderate' ], self::PARAM_DFLT => 'answer' ],
             'text' => [ self::PARAM_TYPE => 'string', self::PARAM_DFLT => '', self::PARAM_MAX_BYTES => 48000 ],
             'query' => [ self::PARAM_TYPE => 'string', self::PARAM_DFLT => '', self::PARAM_MAX_BYTES => 4000 ],
+            'previousquery' => [ self::PARAM_TYPE => 'string', self::PARAM_DFLT => '', self::PARAM_MAX_BYTES => 4000 ],
+            'contexttitles' => [ self::PARAM_TYPE => 'string', self::PARAM_DFLT => '', self::PARAM_MAX_BYTES => 4000 ],
             'title' => [ self::PARAM_TYPE => 'string', self::PARAM_DFLT => '', self::PARAM_MAX_BYTES => 1000 ],
             'language' => [ self::PARAM_TYPE => 'string', self::PARAM_DFLT => 'inglés', self::PARAM_MAX_BYTES => 320 ]
         ];

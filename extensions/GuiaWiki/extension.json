@@ -28,7 +28,7 @@
       "remoteExtPath": "GuiaWiki"
     },
     "ext.guiawiki": {
-      "scripts": ["resources/guiawiki.js"],
+      "scripts": ["resources/guide-context.js", "resources/guide-assistant.js", "resources/guiawiki.js"],
       "dependencies": ["ext.guiawiki.styles", "mediawiki.api", "mediawiki.util", "mediawiki.user"],
       "localBasePath": "",
       "remoteExtPath": "GuiaWiki"

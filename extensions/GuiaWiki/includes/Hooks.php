@@ -11,6 +11,7 @@ class Hooks {
         $out->addBodyClasses( 'gw-theme' );
         $out->addJsConfigVars( 'guiaWikiTerms', Moderation::TERMS );
         $out->addJsConfigVars( 'guiaWikiCanAI', $out->getUser()->isAllowed( 'guiaia' ) );
+        $out->addJsConfigVars( 'guiaWikiReadOnlyPreview', (bool)getenv( 'GUIAWIKI_PUBLIC_PREVIEW_ORIGIN' ) );
         if ( $skin->getSkinName() === 'citizen' ) {
             $out->prependHTML( Navigation::sidebar( $out->getUser(), $out->getTitle() ) );
         }

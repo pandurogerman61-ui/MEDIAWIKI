@@ -77,15 +77,11 @@ const address=(title,params={})=>base+'/index.php?'+new URLSearchParams({title,.
   assert.equal((await api({action:'login',lgname:'Ana Bosque Demo',lgpassword:credentials['Ana Bosque Demo'],lgtoken:loginToken})).login.result,'Success');
   await open('Especial:GuiaWiki/ayuda');
   await page.locator('[data-gw-question="Lago Sandoval"]').click();
-  await page.locator('.gw-composer button').click();
-  await page.locator('.gw-transcript .gw-ai-output').waitFor({timeout:110000});
-  assert.ok((await page.locator('.gw-ai-output').innerText()).trim().length>=8);
-  if (await page.locator('.gw-source-context').count()) {
-   assert.match(await page.locator('.gw-source-context').innerText(),/sin generación de IA/);
-   assert.ok((await page.locator('.gw-source-context p').innerText()).length>80);
-  }
-  await page.locator('.gw-ai-result').getByRole('link',{name:'[1] Lago Sandoval',exact:true}).waitFor();
-  assert.ok((await page.locator('.gw-ai-result').innerText()).includes('IA'));
+  await page.locator('[data-gw-conversation] .gw-composer button').click();
+  await page.locator('[data-gw-conversation] .gw-transcript .gw-ai-output').waitFor({timeout:110000});
+  assert.ok((await page.locator('[data-gw-conversation] .gw-ai-output').innerText()).trim().length>=30);
+  await page.locator('[data-gw-conversation] .gw-ai-result').getByRole('link',{name:'[1] Lago Sandoval',exact:true}).waitFor();
+  assert.ok((await page.locator('[data-gw-conversation] .gw-ai-result').innerText()).includes('IA'));
   report.real_generation=true;await capture('plantilla-guiaia.png');
   report.checks.push('Consulta real con Ollama desde interfaz conversacional, propuesta identificada y fuente nativa');
   assert.ok(await page.locator('#citizen-notifications-details').count());

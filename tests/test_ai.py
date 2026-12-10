@@ -101,6 +101,33 @@ class BackendTests(unittest.TestCase):
         self.assertEqual(result["source_context"], source)
         self.assertEqual(result["context_source_id"], 1)
 
+    def test_conversation_requires_sources_and_bounded_followup(self):
+        for fields in ({"sources":[]},{"previousquery":"x"*1001}):
+            with self.subTest(fields=list(fields)), self.assertRaises(app.ServiceError):
+                self.payload(task="consult",**fields)
+
+    def test_conversation_returns_generated_answer_and_verified_evidence(self):
+        observed={}
+        def transport(url,data,headers,timeout):
+            observed.update(data=data)
+            return {"message":{"content":'{"answer":"Antes de publicar, revisa la vista previa del artículo.","source":1,"quote":"Revisa la vista previa."}'}}
+        payload=self.payload(task="consult",previousquery="¿Cómo publico un artículo?")
+        result=app.generate(payload,{"AI_PROVIDER":"ollama","AI_MODEL":"test"},transport)
+        self.assertTrue(result["generated"])
+        self.assertFalse(result["extractive"])
+        self.assertIn("[1]",result["text"])
+        self.assertEqual(result["quote"],"Revisa la vista previa.")
+        self.assertIn("PREGUNTA ANTERIOR",observed["data"]["messages"][1]["content"])
+        self.assertEqual(observed["data"]["options"]["num_predict"],600)
+
+    def test_conversation_rejects_unverifiable_or_invalid_references(self):
+        import json
+        for extra in ({"quote":"Un texto ajeno a la fuente."},{"source":99},{"answer":"Una respuesta que inventa la referencia [99] y no se puede aceptar."},{"answer":"Sólo título"}):
+            selected={"answer":"Revisa la vista previa antes de publicar el artículo.","source":1,"quote":"Revisa la vista previa.",**extra}
+            with self.subTest(extra=extra),self.assertRaises(app.ServiceError) as error:
+                app.generate(self.payload(task="consult"),{"AI_PROVIDER":"ollama","AI_MODEL":"test"},lambda *args:{"message":{"content":json.dumps(selected)}})
+            self.assertEqual(error.exception.code,"unverifiable_response")
+
     def test_ollama_missing_daemon_is_not_reported_ready(self):
         status = app.provider_status({"AI_PROVIDER":"ollama", "AI_MODEL":"test", "OLLAMA_URL":"http://127.0.0.1:1"})
         self.assertTrue(status["configured"])
