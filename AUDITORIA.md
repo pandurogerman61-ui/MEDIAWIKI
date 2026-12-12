@@ -4,9 +4,11 @@
 
 ## Dictamen
 
-**No está cumplido todo el resultado final solicitado.** Existe una plataforma funcional sobre MediaWiki real, comprobada localmente: wiki colaborativa, historial, foros con DiscussionTools, comunidad, permisos, archivos y asistencia generativa local. No es una maqueta que simule estas operaciones.
+**La versión local está lista para presentar y demostrar las funciones comprobadas.** El usuario aclaró que el docente considera suficiente la ejecución local. La entrega académica se centra en Wikis, Foros y Comunidades utilizando MediaWiki real, aplicado a la empresa ficticia de turismo amazónico. No exige un servidor cloud ni disponibilidad con la laptop apagada.
 
-La clasificación final es **17 requisitos implementados y verificados en el alcance local, dos implementados parcialmente y uno bloqueado**. No hay una instalación cloud independiente verificada. El propietario confirmó que todavía no dispone de servidor. La web local y un eventual túnel de la laptop dejan de estar disponibles al apagarla; no satisfacen ese requisito.
+La matriz conserva la evaluación técnica del listado original: **17 requisitos verificados localmente, dos parciales y uno bloqueado para el alcance remoto anterior**. Ese recuento no representa un porcentaje de cumplimiento de la entrega local. La creación y edición colaborativa, el historial, los foros nativos, la comunidad, los permisos, los documentos, la IA local y el respaldo y recuperación locales tienen evidencias de funcionamiento. Docker, la publicación cloud y la operación de copias externas quedan como ampliaciones futuras y no bloquean la presentación local aceptada.
+
+No se afirma una aprobación académica ni ausencia absoluta de fallos. Los límites de las pruebas y el carácter ficticio de los datos se conservan en este informe.
 
 ## Alcance y método
 
@@ -37,9 +39,9 @@ La configuración satisface los mínimos de PHP y MariaDB de la [rama MediaWiki 
 
 No se modificó el código interno del motor. Las correcciones se realizaron en configuración, scripts, pruebas y la extensión propia mediante hooks y APIs.
 
-## Matriz de los 20 requisitos
+## Matriz de los 20 requisitos del alcance original
 
-La expresión «implementado y verificado» se refiere a las comprobaciones ejecutadas y al alcance indicado; no convierte una prueba local en una prueba cloud.
+La expresión «implementado y verificado» se refiere a las comprobaciones ejecutadas y al alcance indicado; no convierte una prueba local en una prueba cloud. Las clasificaciones de los puntos 3, 18 y 19 incluyen objetivos de despliegue y operación externos que ya no condicionan la entrega académica local.
 
 | N.º | Requisito | Clasificación | Evidencia y alcance |
 | --- | --- | --- | --- |
@@ -60,8 +62,8 @@ La expresión «implementado y verificado» se refiere a las comprobaciones ejec
 | 15 | Credenciales y claves protegidas | **Implementado y verificado** | [Escaneo del historial](docs/evidencias/auditoria-2026-12-12/secretos.json): 362 blobs y 14 valores secretos conocidos, sin coincidencias; archivos protegidos fuera de Git. HTML público sin esos secretos. El despliegue genera claves nuevas, sin reutilizar las locales. |
 | 16 | Adaptación móvil | **Implementado y verificado** | [42 estados de pantalla y ampliación](docs/evidencias/auditoria-2026-12-12/responsive-results.json), conversación y documentos a 390 px. Son pruebas de navegador y emulación de área disponible, no pruebas físicas de todos los teléfonos o navegadores. |
 | 17 | Panel administrativo con indicadores reales | **Implementado y verificado** | Cifras contrastadas con `siteinfo`, actividad de revisiones y estado real de backend, modelo y antivirus; acceso denegado sin permiso. No se usan métricas empresariales inventadas. |
-| 18 | Cloud independiente y acceso con laptop apagada | **Bloqueado** | No hay servidor, IP, acceso SSH ni HTTPS remoto verificados. El propietario confirmó que aún no tiene servidor. Un túnel de la laptop no satisface el requisito. |
-| 19 | Copias de seguridad y recuperación | **Implementado parcialmente** | [Restauración local real](docs/evidencias/auditoria-2026-12-12/restore-results.json) con API, login y archivos; nuevas huellas y prevalidación probadas. Falta programar y comprobar copias externas, retención y recuperación en el servidor definitivo. Las copias en la misma laptop no cubren su pérdida. |
+| 18 | Cloud independiente y acceso con laptop apagada | **Bloqueado para alcance remoto; no requerido para entrega local** | No hay servidor, IP, acceso SSH ni HTTPS remoto verificados. Se conserva como ampliación futura, según la aclaración del docente transmitida por el usuario. |
+| 19 | Copias de seguridad y recuperación | **Implementado parcialmente en alcance externo; verificado en local** | [Restauración local real](docs/evidencias/auditoria-2026-12-12/restore-results.json) con API, login y archivos; nuevas huellas y prevalidación probadas. La parte local está comprobada. Programar copias externas y recuperación en un servidor definitivo queda como mejora futura. |
 | 20 | Documentación y pruebas funcionales | **Implementado y verificado** | Manuales actualizados, esta auditoría, registro de progreso y [evidencias nuevas fechadas](docs/evidencias/auditoria-2026-12-12/). Se separan pruebas ejecutadas, contratos simulados, omisiones y bloqueos. |
 
 ## Problemas detectados y corregidos
@@ -117,17 +119,19 @@ La persistencia comprobó también la revisión de una página y el SHA256 del P
 
 El corpus contiene fichas y perfiles académicos ficticios, y varias fichas de destinos siguen pendientes de documentación. La IA no convierte esas fichas en información oficial ni puede suplir con certeza los datos que faltan.
 
-## Bloqueos y acciones pendientes
+## Trabajo futuro fuera de la entrega local
 
-| Prioridad | Acción | Condición para darla por cumplida |
+Las acciones siguientes corresponden al objetivo remoto anterior. No son condiciones para presentar la versión local aceptada por el docente. Si más adelante se decide ofrecer disponibilidad independiente o un servicio empresarial en producción, deberán retomarse con sus pruebas reales.
+
+| Etapa futura | Acción | Condición para darla por cumplida |
 | --- | --- | --- |
-| P0 | Obtener un servidor independiente autorizado y gratuito. | Cuenta y VM disponibles, IP y acceso SSH del propietario. No existen actualmente; no se contratará un plan de pago. |
-| P0 | Ejecutar la construcción y el despliegue Linux real. | Motor Docker funcional, instalación y salud de los servicios; medir memoria y latencia con el modelo local. La validación de YAML y manifiestos no acredita este resultado. |
-| P0 | Configurar dominio, HTTPS y migración de los datos que deban conservarse. | DNS real, puertos de red, certificado y comparación de base y archivos tras migrar. El script de despliegue nuevo instala código y semilla; no migra automáticamente los datos locales. |
-| P0 | Probar acceso desde otra red con la laptop apagada. | Wiki, autenticación, foros, archivos e IA funcionando exclusivamente en el servidor; registrar la prueba y su URL real. |
-| P1 | Programar copias externas, retención y recuperación periódica. | Almacenamiento autorizado separado del servidor, protección de los respaldos y ensayo de recuperación con datos comparados. No se configuró un servicio de pago ni se subieron documentos privados a un proveedor. |
-| P1 | Preparar la operación empresarial. | Responsable de altas y moderación, revisión de las fichas publicadas, política de privacidad/retención y prueba de capacidad antes de comprometer disponibilidad a usuarios. |
+| 1 | Obtener un servidor independiente autorizado y gratuito. | Cuenta y VM disponibles, IP y acceso SSH del propietario. No existen actualmente; no se contratará un plan de pago. |
+| 2 | Ejecutar la construcción y el despliegue Linux real. | Motor Docker funcional, instalación y salud de los servicios; medir memoria y latencia con el modelo local. La validación de YAML y manifiestos no acredita este resultado. |
+| 3 | Configurar dominio, HTTPS y migración de los datos que deban conservarse. | DNS real, puertos de red, certificado y comparación de base y archivos tras migrar. El script de despliegue nuevo instala código y semilla; no migra automáticamente los datos locales. |
+| 4 | Probar acceso desde otra red con la laptop apagada. | Wiki, autenticación, foros, archivos e IA funcionando exclusivamente en el servidor; registrar la prueba y su URL real. |
+| 5 | Programar copias externas, retención y recuperación periódica. | Almacenamiento autorizado separado del servidor, protección de los respaldos y ensayo de recuperación con datos comparados. No se configuró un servicio de pago ni se subieron documentos privados a un proveedor. |
+| 6 | Preparar la operación empresarial. | Responsable de altas y moderación, revisión de las fichas publicadas, política de privacidad/retención y prueba de capacidad antes de comprometer disponibilidad a usuarios. |
 
 La opción gratuita preparada debe comprobarse dentro de las [cuotas Always Free oficiales](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm), con capacidad y elegibilidad reales. Esa documentación no constituye una cuenta creada, una reserva de recursos ni una garantía de permanencia. No se activó facturación.
 
-La instalación local queda disponible mediante `main.py`. Los ensayos de restauración y las vistas temporales no constituyen el despliegue independiente pendiente.
+La entrega local se ejecuta mediante `main.py`. Los ensayos de restauración y las vistas temporales no constituyen un despliegue independiente, que queda como ampliación futura fuera del alcance académico confirmado.

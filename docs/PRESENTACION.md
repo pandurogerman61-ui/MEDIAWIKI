@@ -1,5 +1,13 @@
 # Exposición y propuesta comercial
 
+## Preparación de la entrega local
+
+El docente considera suficiente la ejecución local, según lo indicado por el usuario. La exposición se centra en **Wikis, Foros y Comunidades con MediaWiki real**. No requiere servidor cloud, dominio ni funcionamiento con la laptop apagada.
+
+1. Abre `main.py` y pulsa Run; verifica el portal en `http://localhost:8080/index.php?title=Especial:GuiaWiki`.
+2. Prepara las cuentas de guía, coordinador y administrador indicadas en el manual para mostrar colaboración y permisos nativos.
+3. Comprueba antes de la clase que Ollama, el modelo local y el antivirus estén disponibles. Así las descargas o actualizaciones iniciales no interrumpen la demostración.
+
 ## Problema, objetivos y justificación
 
 Amazonía Expediciones S.A.C. es una empresa ficticia creada para una demostración universitaria de Ingeniería Informática y de Sistemas. El escenario plantea que rutas, experiencias y documentos se dispersan entre conversaciones y archivos separados. No se realizaron encuestas ni entrevistas y no se atribuyen estadísticas a una empresa real.
@@ -21,9 +29,9 @@ La solución conserva el conocimiento en páginas versionadas, enlaza discusione
 | 6:30–7:30 | Escribir un término de prueba en un borrador, mostrar la advertencia y preparar el reemplazo por asteriscos. Explicar el control adicional en servidor. |
 | 7:30–8:30 | Abrir GuíaIA, navegar al formulario de creación y usar herramientas junto al artículo. Con Qwen local instalado y probado, mostrar un resumen real con fuentes; comprobar antes la evidencia y disponibilidad del modelo. |
 | 8:30–9:30 | Con una cuenta autorizada, mostrar el panel con datos del sistema y los permisos. Mostrar que un guía no accede al panel por URL directa. |
-| 9:30–10:00 | Mostrar evidencias de reinicio y persistencia. Presentar la nube como completada sólo cuando exista URL HTTPS y prueba externa con laptop apagada. |
+| 9:30–10:00 | Mostrar evidencias de reinicio, persistencia y recuperación local. Cerrar relacionando las funciones demostradas con Wikis, Foros y Comunidades. |
 
-En la instalación actual se debe presentar el despliegue público y la generación real como pendientes, no sustituirlos por capturas o respuestas preparadas.
+La IA local tiene pruebas reales y puede demostrarse con el modelo disponible. La ayuda preparada y la búsqueda se identifican como funciones por reglas. La publicación cloud se presenta únicamente como una posible ampliación, no como una función entregada ni como un requisito pendiente de esta exposición.
 
 ## Explicaciones para el docente
 

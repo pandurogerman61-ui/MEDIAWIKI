@@ -2,6 +2,8 @@
 
 ## Auditoría del 12 de diciembre de 2026
 
+El usuario aclaró después que el docente acepta una entrega local. Los pendientes de publicación cloud y operación externa se mantienen como ampliaciones futuras; no son bloqueos de la presentación local. No se modificaron los resultados de las pruebas para reflejar este cambio de alcance.
+
 El estado vigente de los 20 requisitos está en [AUDITORIA.md](../AUDITORIA.md). Sus [evidencias fechadas](evidencias/auditoria-2026-12-12/) distinguen llamadas reales al modelo local, contratos con transportes simulados y verificaciones bloqueadas. Las escrituras de esta auditoría se realizaron en copias restauradas, no en la base del usuario.
 
 - Backend: 23 pruebas correctas. PDF: seis. Prevalidación de respaldos: seis. Router aislado por HTTP: tres.
