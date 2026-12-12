@@ -80,9 +80,18 @@ class BackendTests(unittest.TestCase):
         self.assertEqual(observed["data"]["options"]["num_gpu"], 0)
 
     def test_ollama_cloud_models_cannot_bypass_external_opt_in(self):
-        with self.assertRaises(app.ServiceError) as error:
-            app.generate(self.payload(), {"AI_PROVIDER":"ollama", "AI_MODEL":"qwen3:cloud"}, lambda *args: self.fail("No debe llamar al modelo de nube"))
-        self.assertEqual(error.exception.code, "cloud_model_disabled")
+        for model in ('test:cloud','test:120b-cloud'):
+            with self.subTest(model=model),self.assertRaises(app.ServiceError) as error:
+                app.generate(self.payload(), {"AI_PROVIDER":"ollama", "AI_MODEL":model}, lambda *args: self.fail("No debe llamar al modelo de nube"))
+            self.assertEqual(error.exception.code, "cloud_model_disabled")
+
+    def test_ollama_cannot_send_content_to_an_external_endpoint(self):
+        for destination in ('https://example.invalid','http://192.0.2.10:11434'):
+            with self.subTest(destination=destination),self.assertRaises(app.ServiceError) as error:
+                app.generate(self.payload(),{'AI_PROVIDER':'ollama','AI_MODEL':'test','OLLAMA_URL':destination},lambda *args:self.fail('No debe enviar contenido fuera del entorno local'))
+            self.assertEqual(error.exception.code,'external_ollama_disabled')
+        for destination in ('http://127.0.0.1:11434','http://[::1]:11434','http://ollama:11434','http://host.docker.internal:11434'):
+            self.assertEqual(app.local_ollama_url({'OLLAMA_URL':destination}),destination)
 
     def test_incomplete_generation_is_identified(self):
         result = app.generate(self.payload(task="rewrite",text="Un borrador",sources=[]), {"AI_PROVIDER":"ollama", "AI_MODEL":"test"}, lambda *args:{"message":{"content":"Traducción parcial"},"done":True,"done_reason":"length"})
@@ -132,6 +141,12 @@ class BackendTests(unittest.TestCase):
         status = app.provider_status({"AI_PROVIDER":"ollama", "AI_MODEL":"test", "OLLAMA_URL":"http://127.0.0.1:1"})
         self.assertTrue(status["configured"])
         self.assertFalse(status["ready"])
+
+    def test_all_knowledge_tools_reject_nonexistent_citations(self):
+        for task in ('summarize','explain','answer'):
+            with self.subTest(task=task), self.assertRaises(app.ServiceError) as error:
+                app.generate(self.payload(task=task),{'AI_PROVIDER':'gemini','AI_MODEL':'test','AI_API_KEY':'mock-only','AI_ALLOW_EXTERNAL':'true'},lambda *args:{'candidates':[{'content':{'parts':[{'text':'Respuesta de contrato que inventa la fuente [99].'}]}}]})
+            self.assertEqual(error.exception.code,'unverifiable_response')
 
     def test_ollama_rejects_credentials_in_endpoint(self):
         with self.assertRaises(app.ServiceError):

@@ -1,0 +1,83 @@
+[
+  {
+    "image": "php:8.3.37-apache",
+    "digest": "sha256:28e8ffe3a7265b554113c252d42f1367edcc7f2d4d925f87c31b8529e1e58fcd",
+    "verified_pin": true,
+    "platforms": [
+      "386",
+      "amd64",
+      "arm",
+      "arm64",
+      "ppc64le",
+      "riscv64",
+      "s390x"
+    ],
+    "layers_downloaded": false
+  },
+  {
+    "image": "python:3.11.18-slim",
+    "digest": "sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34",
+    "verified_pin": true,
+    "platforms": [
+      "386",
+      "amd64",
+      "arm",
+      "arm64",
+      "ppc64le",
+      "riscv64",
+      "s390x"
+    ],
+    "layers_downloaded": false
+  },
+  {
+    "image": "debian:trixie-slim",
+    "digest": "sha256:8aa5a7bf5a1955bddbe7d74fcdd0b91ab30e74362a8b73af672b0481b35b44a0",
+    "verified_pin": true,
+    "platforms": [
+      "386",
+      "amd64",
+      "arm",
+      "arm64",
+      "ppc64le",
+      "riscv64",
+      "s390x"
+    ],
+    "layers_downloaded": false
+  },
+  {
+    "image": "mariadb:11.4.14",
+    "digest": "sha256:221c31c85c2243416cd7067326bc803694243bcf1d1edd3e655bee3e3124a476",
+    "verified_pin": true,
+    "platforms": [
+      "amd64",
+      "arm64",
+      "ppc64le",
+      "s390x"
+    ],
+    "layers_downloaded": false
+  },
+  {
+    "image": "ollama/ollama:0.40.21",
+    "digest": "sha256:8079c3b9ed3c128e1eb2f5f59157f5ad895b7050eb8a9fcd4c06f496b282c3fd",
+    "verified_pin": true,
+    "platforms": [
+      "amd64",
+      "arm64"
+    ],
+    "layers_downloaded": false
+  },
+  {
+    "image": "caddy:2.11.9-alpine",
+    "digest": "sha256:003a97808e781aa9f7e75cc2f43d34d461099031faf5e20faefb9f61126836f0",
+    "verified_pin": true,
+    "platforms": [
+      "amd64",
+      "arm",
+      "arm64",
+      "ppc64le",
+      "riscv64",
+      "s390x"
+    ],
+    "layers_downloaded": false
+  }
+]

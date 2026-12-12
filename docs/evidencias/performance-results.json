@@ -7,27 +7,27 @@
   ],
   "samples": [
     {
-      "interactive_ms": 4785,
-      "ttfb_ms": 447,
-      "dom_ready_ms": 1575,
+      "interactive_ms": 3914,
+      "ttfb_ms": 363,
+      "dom_ready_ms": 1441,
       "resources": 17,
-      "bytes_transferred": 1437294,
+      "bytes_transferred": 1456600,
       "image_from_cache": false,
       "name": "inicio-nuevo"
     },
     {
-      "interactive_ms": 650,
-      "ttfb_ms": 531,
-      "dom_ready_ms": 574,
+      "interactive_ms": 466,
+      "ttfb_ms": 367,
+      "dom_ready_ms": 418,
       "resources": 23,
       "bytes_transferred": 0,
       "image_from_cache": true,
       "name": "recarga"
     },
     {
-      "interactive_ms": 869,
-      "ttfb_ms": 770,
-      "dom_ready_ms": 837,
+      "interactive_ms": 781,
+      "ttfb_ms": 692,
+      "dom_ready_ms": 747,
       "resources": 23,
       "bytes_transferred": 600,
       "image_from_cache": false,

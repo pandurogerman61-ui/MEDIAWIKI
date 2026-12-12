@@ -1,0 +1,14 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "scripts/verify-local-ai.py"
+  ],
+  "start_utc": "2026-12-12T14:50:47.903545+00:00",
+  "end_utc": "2026-12-12T14:51:24.765372+00:00",
+  "returncode": 0,
+  "passed": true,
+  "seconds": 36.86,
+  "log": "local-ai.txt",
+  "test_base_url": "http://localhost:8080"
+}

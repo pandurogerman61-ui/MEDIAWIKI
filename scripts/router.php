@@ -12,7 +12,9 @@ $file = realpath( $root . $path );
 if ( str_starts_with( $path, '/images/' ) && getenv( 'WIKI_UPLOAD_DIR' ) ) {
     $uploadRoot = realpath( getenv( 'WIKI_UPLOAD_DIR' ) );
     $mapped = $uploadRoot ? realpath( $uploadRoot . substr( $path, 7 ) ) : false;
-    if ( $mapped && str_starts_with( $mapped, $uploadRoot . DIRECTORY_SEPARATOR ) ) { $root = $uploadRoot; $file = $mapped; }
+    // Una restauración aislada nunca debe servir archivos de la instalación original.
+    $root = $uploadRoot;
+    $file = $mapped && str_starts_with( $mapped, $uploadRoot . DIRECTORY_SEPARATOR ) ? $mapped : false;
 }
 if ( !$file || !str_starts_with( $file, $root . DIRECTORY_SEPARATOR ) || preg_match( '~/(?:\.|maintenance/|vendor/|includes/|cache/|mw-config/)~i', $path ) ) {
     http_response_code( 404 ); echo 'Recurso no encontrado.'; return true;

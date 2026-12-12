@@ -18,7 +18,7 @@ $wgDBTableOptions = 'ENGINE=InnoDB, DEFAULT CHARSET=binary';
 $wgSecretKey = getenv( 'WIKI_SECRET_KEY' );
 $wgUpgradeKey = getenv( 'WIKI_UPGRADE_KEY' );
 if ( !$wgSecretKey || !$wgDBpassword ) { throw new RuntimeException( 'Faltan secretos del entorno.' ); }
-$wgMainCacheType = CACHE_NONE;
+$wgMainCacheType = CACHE_DB;
 $wgSessionCacheType = CACHE_DB;
 // Mensajes y metadatos de interfaz en disco privado; nunca respuestas de usuarios.
 $wgCacheDirectory = getenv( 'GUIAWIKI_CACHE_DIR' ) ?: '/opt/guiawiki/cache';
@@ -82,7 +82,9 @@ $wgGroupPermissions['*']['edit'] = false;
 $wgGroupPermissions['*']['createpage'] = false;
 $wgGroupPermissions['*']['createtalk'] = false;
 $wgGroupPermissions['*']['upload'] = false;
-$wgGroupPermissions['*']['createaccount'] = true;
+// Las cuentas empresariales las crea el administrador; apertura sólo por decisión explícita.
+$wgGroupPermissions['*']['createaccount'] = getenv( 'GUIAWIKI_ALLOW_REGISTRATION' ) === 'true';
+$wgGroupPermissions['sysop']['createaccount'] = true;
 $wgGroupPermissions['user']['edit'] = true;
 $wgGroupPermissions['user']['createpage'] = true;
 $wgGroupPermissions['user']['createtalk'] = true;
@@ -108,7 +110,8 @@ $wgLogRestrictions['guiawiki-private'] = 'guiawiki-private-admin';
 $wgRateLimits['edit']['user'] = [ 30, 60 ];
 $wgRateLimits['createaccount']['ip'] = [ 3, 3600 ];
 $wgRateLimits['guiaia']['user'] = [ 10, 60 ];
-$wgJobRunRate = 0;
+// En local se procesa la cola nativa; Docker la atiende con el servicio jobs.
+$wgJobRunRate = getenv( 'GUIAWIKI_JOB_RUN_RATE' ) === '0' ? 0 : 1;
 
 if ( getenv( 'GUIAWIKI_PUBLIC_PREVIEW_ORIGIN' ) ) {
     $wgReadOnly = 'Vista temporal de sólo lectura. La edición está disponible en la instalación local.';

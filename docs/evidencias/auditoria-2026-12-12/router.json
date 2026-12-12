@@ -1,0 +1,21 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_router.py",
+    "-v"
+  ],
+  "start_utc": "2026-12-12T15:00:34.997420+00:00",
+  "end_utc": "2026-12-12T15:00:35.785983+00:00",
+  "returncode": 0,
+  "passed": true,
+  "seconds": 0.78,
+  "log": "router.txt",
+  "test_base_url": "http://localhost:8080"
+}

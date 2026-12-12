@@ -1,0 +1,75 @@
+mariadb: ya está escuchando en 3307
+
+ollama: ya está escuchando en 11434
+
+clamav: ya está escuchando en 3310
+
+guiaia: ya está escuchando en 8091
+
+mediawiki: ya está escuchando en 8080
+
+Abre http://localhost:8080/index.php?title=Especial:GuiaWiki
+
+La cuenta de administración y su contraseña están en el archivo local .env. No lo compartas.
+
+Se detuvieron los servicios propios. Los datos se conservan.
+
+mariadb: iniciado en 3307
+
+mariadb: ya está escuchando en 3307
+
+ollama: iniciado en 11434
+
+clamav: iniciado en 3310
+
+guiaia: iniciado en 8091
+
+mediawiki: iniciado en 8080
+
+Abre http://localhost:8080/index.php?title=Especial:GuiaWiki
+
+La cuenta de administración y su contraseña están en el archivo local .env. No lo compartas.
+
+Respaldo creado: C:\Users\LENOVO\Desktop\MEDIAWIKI\backups\20261212-094903-172404
+
+restore-web: iniciado en 8083
+
+{
+
+  "passed": true,
+
+  "target_database": "guiawiki_restore_cd9ac2610f59",
+
+  "live_database_untouched": true,
+
+  "records": {
+
+    "pages": 95,
+
+    "users": 10,
+
+    "revisions": 107,
+
+    "images": 4,
+
+    "private_documents": 8
+
+  },
+
+  "files_verified": {
+
+    "images": 14,
+
+    "private": 8
+
+  },
+
+  "mediawiki_api": true,
+
+  "restored_login": true,
+
+  "restored_pdf_download": true,
+
+  "scope": "Restauración real en base y carpetas nuevas. Conservadas para revisión; no se sustituyó la base activa."
+
+}

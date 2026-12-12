@@ -1,0 +1,51 @@
+Se detuvieron los servicios propios. Los datos se conservan.
+
+mariadb: iniciado en 3307
+
+ollama: iniciado en 11434
+
+clamav: iniciado en 3310
+
+guiaia: iniciado en 8091
+
+mediawiki: iniciado en 8080
+
+Abre http://localhost:8080/index.php?title=Especial:GuiaWiki
+
+La cuenta de administración y su contraseña están en el archivo local .env. No lo compartas.
+
+{
+
+  "passed": true,
+
+  "before": {
+
+    "pages": 95,
+
+    "users": 10,
+
+    "images": 4,
+
+    "sample_revision": 16,
+
+    "pdf_sha256": "4b88cf9d35b156e9e9859290657d21af43056ada81cb5cc0c40de3b60c082066"
+
+  },
+
+  "after": {
+
+    "pages": 95,
+
+    "users": 10,
+
+    "images": 4,
+
+    "sample_revision": 16,
+
+    "pdf_sha256": "4b88cf9d35b156e9e9859290657d21af43056ada81cb5cc0c40de3b60c082066"
+
+  },
+
+  "scope": "Reinicio real de MediaWiki, MariaDB y backend local; no es una prueba con laptop apagada ni de despliegue público."
+
+}

@@ -17,8 +17,8 @@
       "operation": "summarize",
       "provider": "ollama",
       "generated": true,
-      "seconds": 12.67,
-      "text": "Amazonía Expediciones S.A.C. es una demostración académica de una plataforma de guías contextual. La demostración muestra cómo organizar conocimientos de guías, incluyendo la descripción y ubicación del destino, sin aportar tarifas, horarios, coordenadas o condiciones de acceso. La demostración se basa en la información proporcionada por la fuente [1] y se orienta hacia instituciones de la región.",
+      "seconds": 10.97,
+      "text": "Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Documenta la descripción y la ubicación del Lago Sandoval, incluyendo fuentes verificables. Utiliza la página de discusión para proponer información y conserva las referencias del aporte. Consulta y verifica la información, orientándote a la página del Servicio Nacional de Áreas Naturales Protegidas por el Estado y la página del Ministerio de Comercio Exterior y Turismo.",
       "sources": [
         {
           "title": "Lago Sandoval",
@@ -31,8 +31,8 @@
       "operation": "answer",
       "provider": "ollama",
       "generated": true,
-      "seconds": 5.05,
-      "text": "«Lago Sandoval» [1]",
+      "seconds": 5.23,
+      "text": "«Documenta la descripción y la ubicación con fuentes verificables. No añadas tarifas, horarios, coordenadas, restricciones o condiciones de acceso sin comprobarlas.» [1]",
       "sources": [
         {
           "title": "Lago Sandoval",
@@ -45,8 +45,8 @@
       "operation": "rewrite",
       "provider": "ollama",
       "generated": true,
-      "seconds": 3.86,
-      "text": "Esta es una demostración académica. Queremos compartir conocimientos respetuosamente antes de publicar.",
+      "seconds": 3.19,
+      "text": "Esta es una demostración académica. Queremos compartir conocimientos con respeto y revisar antes de publicar.",
       "sources": [],
       "extractive": false
     },
@@ -54,7 +54,7 @@
       "operation": "translate",
       "provider": "ollama",
       "generated": true,
-      "seconds": 3.56,
+      "seconds": 2.86,
       "text": "Welcome to our community of guides. This content is an academic demonstration.",
       "sources": [],
       "extractive": false
@@ -63,8 +63,8 @@
       "operation": "pdf",
       "provider": "ollama",
       "generated": true,
-      "seconds": 8.38,
-      "text": "Guía de demostración para nuevos integrantes de GuíaWiki Amazonía. Empresa ficticia: Amazonia Expediciones S.A.C. Uso exclusivo académico. Inicia sesión en MediaWiki, revisa fuentes y historial, propone cambios, utiliza discusión para preguntar y compartir experiencias, redacta con respeto y revisa previsualización, confirma publicación para crear nueva revision. GuíaIA ofrece ayuda contextual y búsqueda en plataforma. Herramientas generativas requieren configuración. No compartas datos personales ni documentos no autorizados.",
+      "seconds": 5.41,
+      "text": "Guía de demostración para nuevos integrantes de GuíaWiki Amazonía. Este documento proporciona instrucciones para iniciar sesión, revisar fuentes y historial, solicitar ayuda, redactar y confirmar cambios en la plataforma. GuíaIA ofrece asistencia contextual y búsqueda, pero no se considera un procedimiento oficial.",
       "sources": [
         {
           "title": "Guia-de-bienvenida-demo.pdf",

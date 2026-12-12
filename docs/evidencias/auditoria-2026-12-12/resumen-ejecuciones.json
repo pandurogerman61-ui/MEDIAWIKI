@@ -1,0 +1,210 @@
+{
+  "date": "2026-12-12",
+  "checks": [
+    {
+      "file": "ai-unit.json",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_ai.py",
+        "-v"
+      ],
+      "passed": true
+    },
+    {
+      "file": "assistant-browser.json",
+      "command": [
+        "node",
+        "tests/assistant_browser.cjs"
+      ],
+      "passed": true
+    },
+    {
+      "file": "backup-unit.json",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_backup.py",
+        "-v"
+      ],
+      "passed": true
+    },
+    {
+      "file": "browser.json",
+      "command": [
+        "node",
+        "tests/browser.cjs"
+      ],
+      "passed": true
+    },
+    {
+      "file": "design-browser.json",
+      "command": [
+        "node",
+        "tests/design_browser.cjs"
+      ],
+      "passed": true
+    },
+    {
+      "file": "documents-browser.json",
+      "command": [
+        "node",
+        "tests/documents_browser.cjs"
+      ],
+      "passed": true
+    },
+    {
+      "file": "documents.json",
+      "command": [
+        "python",
+        "-B",
+        "tests/documents_integration.py"
+      ],
+      "passed": true
+    },
+    {
+      "file": "image-registry.json",
+      "command": [
+        "python",
+        "-B",
+        "scripts/check-images.py"
+      ],
+      "passed": true
+    },
+    {
+      "file": "integration.json",
+      "command": [
+        "python",
+        "-B",
+        "tests/integration.py"
+      ],
+      "passed": true
+    },
+    {
+      "file": "loading-browser.json",
+      "command": [
+        "node",
+        "tests/loading_browser.cjs"
+      ],
+      "passed": true
+    },
+    {
+      "file": "local-ai.json",
+      "command": [
+        "python",
+        "-B",
+        "scripts/verify-local-ai.py"
+      ],
+      "passed": true
+    },
+    {
+      "file": "moderation-titles.json",
+      "command": [
+        "python",
+        "-B",
+        "tests/integration.py",
+        "IntegrationTests.test_03_guide_can_publish_and_history_is_real",
+        "IntegrationTests.test_22_titles_and_page_moves_are_moderated_before_publication"
+      ],
+      "passed": true
+    },
+    {
+      "file": "native-forum.json",
+      "command": [
+        "node",
+        "tests/native_forum_browser.cjs"
+      ],
+      "passed": true
+    },
+    {
+      "file": "pdf-unit.json",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_documents.py",
+        "-v"
+      ],
+      "passed": true
+    },
+    {
+      "file": "performance-browser.json",
+      "command": [
+        "node",
+        "tests/performance_browser.cjs"
+      ],
+      "passed": true
+    },
+    {
+      "file": "persistence.json",
+      "command": [
+        "python",
+        "-B",
+        "tests/persistence.py"
+      ],
+      "passed": true
+    },
+    {
+      "file": "responsive-browser.json",
+      "command": [
+        "node",
+        "tests/responsive_browser.cjs"
+      ],
+      "passed": true
+    },
+    {
+      "file": "restore.json",
+      "command": [
+        "python",
+        "-B",
+        "scripts/restore-drill.py"
+      ],
+      "passed": true
+    },
+    {
+      "file": "router.json",
+      "command": [
+        "python",
+        "-B",
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-p",
+        "test_router.py",
+        "-v"
+      ],
+      "passed": true
+    },
+    {
+      "file": "share-preview.json",
+      "command": [
+        "python",
+        "-B",
+        "tests/share_preview.py"
+      ],
+      "passed": true
+    }
+  ],
+  "all_final_runs_passed": true,
+  "cloud_deployed": false,
+  "docker_containers_executed": false
+}

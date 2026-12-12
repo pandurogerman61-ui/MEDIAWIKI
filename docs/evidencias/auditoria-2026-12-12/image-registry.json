@@ -1,0 +1,14 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "scripts/check-images.py"
+  ],
+  "start_utc": "2026-12-12T14:54:11.991644+00:00",
+  "end_utc": "2026-12-12T14:54:17.599950+00:00",
+  "returncode": 0,
+  "passed": true,
+  "seconds": 5.61,
+  "log": "image-registry.txt",
+  "test_base_url": "http://localhost:8080"
+}

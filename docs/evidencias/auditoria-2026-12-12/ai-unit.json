@@ -1,0 +1,21 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_ai.py",
+    "-v"
+  ],
+  "start_utc": "2026-12-12T15:18:56.524729+00:00",
+  "end_utc": "2026-12-12T15:18:59.415145+00:00",
+  "returncode": 0,
+  "passed": true,
+  "seconds": 2.89,
+  "log": "ai-unit.txt",
+  "test_base_url": "http://localhost:8080"
+}

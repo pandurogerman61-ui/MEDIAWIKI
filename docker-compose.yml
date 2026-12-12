@@ -33,6 +33,8 @@ services:
       GUIAIA_URL: http://guiaia:8000
       GUIAIA_SHARED_TOKEN: ${GUIAIA_SHARED_TOKEN:?Configura GUIAIA_SHARED_TOKEN}
       GUIAWIKI_PRIVATE_DIR: /opt/guiawiki/private
+      GUIAWIKI_ALLOW_REGISTRATION: ${GUIAWIKI_ALLOW_REGISTRATION:-false}
+      GUIAWIKI_JOB_RUN_RATE: "0"
     volumes:
       - uploads:/var/www/html/images
       - private_state:/opt/guiawiki/.runtime
@@ -50,7 +52,7 @@ services:
       AI_MODEL: ${AI_MODEL:-}
       AI_API_KEY: ${AI_API_KEY:-}
       AI_ALLOW_EXTERNAL: ${AI_ALLOW_EXTERNAL:-false}
-      OLLAMA_URL: ${OLLAMA_URL:-http://host.docker.internal:11434}
+      OLLAMA_URL: ${OLLAMA_DOCKER_URL:-http://host.docker.internal:11434}
       OLLAMA_NUM_GPU: ${OLLAMA_NUM_GPU:-0}
       AI_TIMEOUT: ${AI_TIMEOUT:-85}
       AI_RATE_LIMIT: ${AI_RATE_LIMIT:-10}
@@ -72,7 +74,6 @@ services:
   jobs:
     build: .
     restart: unless-stopped
-    profiles: [jobs]
     environment:
       WIKI_SERVER: ${WIKI_SERVER:-http://localhost:8080}
       DB_HOST: db
@@ -81,6 +82,7 @@ services:
       DB_PASSWORD: ${DB_PASSWORD}
       WIKI_SECRET_KEY: ${WIKI_SECRET_KEY}
       WIKI_UPGRADE_KEY: ${WIKI_UPGRADE_KEY}
+      GUIAWIKI_JOB_RUN_RATE: "0"
     command: ["sh", "-c", "while true; do php maintenance/run.php runJobs --maxjobs=100; sleep 30; done"]
     volumes: ["uploads:/var/www/html/images"]
     depends_on:

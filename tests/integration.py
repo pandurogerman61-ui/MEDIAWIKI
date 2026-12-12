@@ -14,7 +14,10 @@ import unittest
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 import local
-BASE = "http://localhost:8080"
+BASE = os.getenv("GUIAWIKI_TEST_BASE_URL", "http://localhost:8080").rstrip("/")
+_address = urllib.parse.urlparse(BASE)
+if _address.scheme != "http" or _address.hostname not in ("localhost", "127.0.0.1") or _address.port not in (8080,8083) or _address.username or _address.password or _address.path or _address.query or _address.fragment:
+    raise RuntimeError("Las pruebas con credenciales sólo admiten las instalaciones loopback 8080 y 8083.")
 
 
 class Client:
@@ -78,7 +81,8 @@ class IntegrationTests(unittest.TestCase):
         with urllib.request.urlopen(BASE + "/index.php?title=Especial:GuiaWiki") as response:
             html = response.read().decode()
             self.assertEqual(response.status, 200)
-            self.assertIn("El conocimiento de la Amazonía", html)
+            self.assertIn("El conocimiento", html)
+            self.assertIn("gw-professional", html)
             self.assertIn("ext.guiawiki", html)
         stats = self.anon.api(action="query", meta="siteinfo", siprop="statistics")["query"]["statistics"]
         self.assertGreaterEqual(stats["pages"], 75)
@@ -140,9 +144,9 @@ class IntegrationTests(unittest.TestCase):
         address = BASE + "/index.php?title=Especial:GuiaWiki/admin"
         with self.guide.http.open(address) as response:
             html = response.read().decode()
-            self.assertNotIn("Indicadores obtenidos de MediaWiki", html)
+            self.assertNotIn('class="gw-admin"', html)
         with self.admin.http.open(address) as response:
-            self.assertIn("Indicadores obtenidos de MediaWiki", response.read().decode())
+            self.assertIn('class="gw-admin"', response.read().decode())
 
     def test_12_private_backend_rejects_direct_calls(self):
         request = urllib.request.Request("http://127.0.0.1:8091/assist", data=b'{}', headers={"Content-Type": "application/json"})
@@ -181,7 +185,7 @@ class IntegrationTests(unittest.TestCase):
         self.assertTrue("errors" in rejected or "error" in rejected,rejected)
 
     def test_17_discussion_with_signatures_and_different_authors(self):
-        title = "Discusión:Prueba académica " + str(int(time.time()))
+        title = "Discusión:Comunidad/Auditoría académica " + str(int(time.time()))
         first = self.guide.edit(title,"== Consulta académica de prueba ==\n¿Cómo podemos mejorar esta ficha? --~~~~")
         self.assertEqual(first.get("edit",{}).get("result"),"Success",first)
         response = self.coordinator.api(action="edit",title=title,appendtext="\n: Propongo revisar las fuentes. --~~~~",token=self.coordinator.csrf(),summary="Respuesta académica de prueba")
@@ -191,6 +195,8 @@ class IntegrationTests(unittest.TestCase):
         text = page["revisions"][0]["slots"]["main"]["content"]
         self.assertNotIn("~~~~",text)
         self.assertIn("Ana Bosque Demo",text)
+        with self.guide.http.open(BASE+"/index.php?title=Especial:GuiaWiki/foros") as response:
+            self.assertIn("Auditoría académica",response.read().decode())
 
     def test_18_restore_creates_new_revision(self):
         page = self.guide.api(action="query",prop="revisions",titles=self.title,rvprop="ids",rvlimit=2)["query"]["pages"][0]
@@ -198,6 +204,38 @@ class IntegrationTests(unittest.TestCase):
         result = self.guide.api(action="edit",title=self.title,undo=latest,undoafter=previous,token=self.guide.csrf(),summary="Restauración académica de prueba")
         self.assertEqual(result.get("edit",{}).get("result"),"Success",result)
         self.assertGreater(result["edit"]["newrevid"],latest)
+
+    def test_19_native_compare_and_contributions(self):
+        revisions=self.guide.api(action="query",prop="revisions",titles=self.title,rvprop="ids",rvlimit=3)["query"]["pages"][0]["revisions"]
+        diff=self.guide.api(action="compare",fromrev=revisions[-1]["revid"],torev=revisions[-2]["revid"],prop="diff")["compare"]["body"]
+        self.assertIn("primera",diff)
+        self.assertIn("segunda",diff)
+        contributions=self.guide.api(action="query",list="usercontribs",ucuser="Ana Bosque Demo",ucprop="ids|title",uclimit=20)["query"]["usercontribs"]
+        self.assertTrue(any(item["title"]==self.title for item in contributions))
+
+    def test_20_registration_is_managed_by_administrator(self):
+        anon=self.anon.api(action="query",meta="userinfo",uiprop="rights")["query"]["userinfo"]["rights"]
+        admin=self.admin.api(action="query",meta="userinfo",uiprop="rights")["query"]["userinfo"]["rights"]
+        self.assertNotIn("createaccount",anon)
+        self.assertIn("createaccount",admin)
+
+    def test_21_two_authors_collaborate_on_the_same_article(self):
+        result=self.coordinator.api(action="edit",title=self.title,appendtext="\nAporte académico del coordinador con referencia al historial.",summary="Colaboración académica autorizada",token=self.coordinator.csrf())
+        self.assertEqual(result.get("edit",{}).get("result"),"Success",result)
+        revisions=self.guide.api(action="query",prop="revisions",titles=self.title,rvprop="user",rvlimit=5)["query"]["pages"][0]["revisions"]
+        self.assertTrue({'Ana Bosque Demo','Carlos Collpa Demo'}.issubset({item['user'] for item in revisions}))
+
+    def test_22_titles_and_page_moves_are_moderated_before_publication(self):
+        bad='Prueba de título idiota '+str(int(time.time()))
+        result=self.guide.edit(bad,'Contenido académico de prueba, sin lenguaje prohibido en el cuerpo.')
+        self.assertIn('error',result)
+        self.assertRegex(result['error']['info'],r'lenguaje (?:no permitido|prohibido)')
+        self.assertTrue(self.guide.api(action='query',titles=bad)['query']['pages'][0].get('missing'))
+        for title,reason in ((bad,'Traslado académico'),('Prueba de traslado académico '+str(int(time.time())),'eres un idiota')):
+            result=self.guide.api(action='move',**{'from':self.title,'to':title,'reason':reason,'token':self.guide.csrf()})
+            self.assertIn('error',result)
+            self.assertRegex(result['error']['info'],r'lenguaje (?:no permitido|prohibido)')
+            self.assertTrue(self.guide.api(action='query',titles=title)['query']['pages'][0].get('missing'))
 
 
 if __name__ == "__main__":

@@ -1,0 +1,13 @@
+{
+  "command": [
+    "node",
+    "tests/assistant_browser.cjs"
+  ],
+  "start_utc": "2026-12-12T15:08:25.889082+00:00",
+  "end_utc": "2026-12-12T15:08:56.934268+00:00",
+  "returncode": 0,
+  "passed": true,
+  "seconds": 31.05,
+  "log": "assistant-browser.txt",
+  "test_base_url": "http://localhost:8080"
+}

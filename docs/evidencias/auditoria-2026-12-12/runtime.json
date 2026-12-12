@@ -1,0 +1,124 @@
+{
+  "generator": "MediaWiki 1.43.13",
+  "php": "8.3.37",
+  "mariadb": "11.4.14-MariaDB",
+  "python": "3.11.9",
+  "citizen": "3.25.2",
+  "citizen_requires": {
+    "MediaWiki": ">= 1.43.0"
+  },
+  "extensions": [
+    {
+      "name": "Vector",
+      "version": "1.0.0"
+    },
+    {
+      "name": "Citizen",
+      "version": "3.25.2"
+    },
+    {
+      "name": "Cite",
+      "version": null
+    },
+    {
+      "name": "ParserFunctions",
+      "version": "1.6.1"
+    },
+    {
+      "name": "VisualEditor",
+      "version": null
+    },
+    {
+      "name": "Linter",
+      "version": null
+    },
+    {
+      "name": "Echo",
+      "version": null
+    },
+    {
+      "name": "DiscussionTools",
+      "version": "0.0.0"
+    },
+    {
+      "name": "GuiaWiki",
+      "version": "0.2.0"
+    }
+  ],
+  "skins": [
+    {
+      "code": "vector-2022",
+      "name": "Vector (2022)"
+    },
+    {
+      "code": "vector",
+      "name": "Versión heredada de Vector (2010)"
+    },
+    {
+      "code": "citizen",
+      "name": "Citizen",
+      "default": true
+    },
+    {
+      "code": "fallback",
+      "name": "Fallback",
+      "unusable": true
+    },
+    {
+      "code": "apioutput",
+      "name": "ApiOutput",
+      "unusable": true
+    },
+    {
+      "code": "authentication-popup",
+      "name": "Authentication popup",
+      "unusable": true
+    },
+    {
+      "code": "json",
+      "name": "SkinJSON",
+      "unusable": true
+    }
+  ],
+  "php_required_modules": [
+    "ctype",
+    "dom",
+    "fileinfo",
+    "gd",
+    "iconv",
+    "intl",
+    "json",
+    "mbstring",
+    "mysqli",
+    "openssl",
+    "xml",
+    "zip"
+  ],
+  "records": {
+    "pages": 95,
+    "users": 10,
+    "revisions": 107,
+    "images": 4,
+    "private_documents": 8,
+    "queued_jobs": 0
+  },
+  "api_statistics": {
+    "pages": 95,
+    "articles": 4,
+    "edits": 107,
+    "images": 4,
+    "users": 10,
+    "activeusers": 10,
+    "admins": 1,
+    "jobs": 0
+  },
+  "backend": {
+    "available": true,
+    "ready": true,
+    "provider": "ollama",
+    "external_enabled": false,
+    "antivirus_available": true
+  },
+  "public_html_contains_known_secrets": false,
+  "scope": "Instalacion original. Lectura de API, versiones y contadores; sin publicar contenido."
+}

@@ -1,0 +1,16 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "tests/integration.py",
+    "IntegrationTests.test_03_guide_can_publish_and_history_is_real",
+    "IntegrationTests.test_22_titles_and_page_moves_are_moderated_before_publication"
+  ],
+  "start_utc": "2026-12-12T15:09:29.951497+00:00",
+  "end_utc": "2026-12-12T15:10:05.442822+00:00",
+  "returncode": 0,
+  "passed": true,
+  "seconds": 35.48,
+  "log": "moderation-titles.txt",
+  "test_base_url": "http://localhost:8083"
+}

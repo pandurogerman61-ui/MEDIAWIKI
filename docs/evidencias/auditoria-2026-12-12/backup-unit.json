@@ -1,0 +1,21 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_backup.py",
+    "-v"
+  ],
+  "start_utc": "2026-12-12T14:58:05.252349+00:00",
+  "end_utc": "2026-12-12T14:58:05.636802+00:00",
+  "returncode": 0,
+  "passed": true,
+  "seconds": 0.39,
+  "log": "backup-unit.txt",
+  "test_base_url": "http://localhost:8080"
+}

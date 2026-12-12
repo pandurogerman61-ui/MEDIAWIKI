@@ -20,9 +20,15 @@ $taskArchive = (& python scripts/package-source.py).Trim()
 if ($LASTEXITCODE -ne 0) { throw 'No se pudo crear el paquete de código.' }
 $taskDomain = 'guiawiki.' + $ServerIp + '.sslip.io'
 $taskConfig = Join-Path $taskRoot '.runtime\production.env'
-$taskValues = [ordered]@{}
-Get-Content -LiteralPath (Join-Path $taskRoot '.env') -Encoding UTF8 | ForEach-Object {
-    if ($_ -match '^([A-Z_][A-Z0-9_]*)=(.*)$') { $taskValues[$matches[1]] = $matches[2] }
+function New-GuiaWikiSecret {
+    $taskRandomBytes = New-Object byte[] 32
+    $taskRandom = [System.Security.Cryptography.RandomNumberGenerator]::Create()
+    try { $taskRandom.GetBytes($taskRandomBytes) } finally { $taskRandom.Dispose() }
+    return [BitConverter]::ToString($taskRandomBytes).Replace('-','').ToLowerInvariant()
+}
+$taskValues = [ordered]@{ DB_NAME='guiawiki'; DB_USER='guiawiki'; WIKI_ADMIN='Administrador'; GUIAWIKI_ALLOW_REGISTRATION='false' }
+foreach ($taskSecretName in @('DB_PASSWORD','DB_ROOT_PASSWORD','WIKI_SECRET_KEY','WIKI_UPGRADE_KEY','WIKI_ADMIN_PASSWORD','GUIAIA_SHARED_TOKEN')) {
+    $taskValues[$taskSecretName] = New-GuiaWikiSecret
 }
 $taskValues['WIKI_SERVER'] = 'https://' + $taskDomain
 $taskValues['WIKI_DOMAIN'] = $taskDomain
@@ -44,6 +50,7 @@ try {
     & ssh @taskSsh $taskHost 'chmod 600 "$HOME/guiawiki/.env" && cd "$HOME/guiawiki" && tar -xzf source.tar.gz && bash deploy/bootstrap-free.sh'
     if ($LASTEXITCODE -ne 0) { throw 'El despliegue no terminó. Conserva los datos y revisa los registros del servidor.' }
     Write-Output ('Servidor iniciado. Verifica desde otra red: https://' + $taskDomain)
+    Write-Output 'Las credenciales nuevas se conservan en ~/guiawiki/.env del servidor; no se reutilizaron las claves del equipo local.'
 } finally {
     if (Test-Path -LiteralPath $taskConfig) { Remove-Item -LiteralPath $taskConfig }
 }

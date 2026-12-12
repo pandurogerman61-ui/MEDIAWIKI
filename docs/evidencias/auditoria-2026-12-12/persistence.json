@@ -1,0 +1,14 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "tests/persistence.py"
+  ],
+  "start_utc": "2026-12-12T14:57:54.264990+00:00",
+  "end_utc": "2026-12-12T14:58:30.978823+00:00",
+  "returncode": 0,
+  "passed": true,
+  "seconds": 36.72,
+  "log": "persistence.txt",
+  "test_base_url": "http://localhost:8080"
+}

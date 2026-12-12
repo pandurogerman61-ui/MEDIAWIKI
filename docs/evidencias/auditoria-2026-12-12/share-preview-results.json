@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "checks": [
+    "Portada pública y recursos de MediaWiki accesibles en la vista aislada",
+    "Ni siquiera una cookie administradora local inicia sesión en la vista compartida",
+    "Documentos privados y descarga rechazados aun presentando una sesión local",
+    "Búsqueda y estado reales disponibles; generación no autorizada para visitantes",
+    "Edición, registro, login, generación y PDF bloqueados antes de llegar a sus operaciones",
+    "Configuración no expuesta, origen fijado y redirección HTTPS",
+    "URL compartida correcta, instalación local intacta y estadísticas sin cambios"
+  ],
+  "scope": "Loopback, vista de sólo lectura; sin túnel público, sin generación de IA, sin publicaciones ni cargas."
+}

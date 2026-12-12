@@ -1,0 +1,21 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "-m",
+    "unittest",
+    "discover",
+    "-s",
+    "tests",
+    "-p",
+    "test_documents.py",
+    "-v"
+  ],
+  "start_utc": "2026-12-12T14:30:41.909377+00:00",
+  "end_utc": "2026-12-12T14:30:44.296503+00:00",
+  "returncode": 0,
+  "passed": true,
+  "seconds": 2.39,
+  "log": "pdf-unit.txt",
+  "test_base_url": "http://localhost:8080"
+}

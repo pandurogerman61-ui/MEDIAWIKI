@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import collections
 import hmac
+import ipaddress
 import json
 import os
 import re
@@ -129,6 +130,20 @@ def request_json(url, data, headers, timeout):
         raise ServiceError("provider_unavailable", "El proveedor no respondió correctamente. Inténtalo más tarde.", 503) from None
 
 
+def local_ollama_url(env):
+    base = env.get("OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")
+    parsed = urllib.parse.urlparse(base)
+    if parsed.scheme not in ("http", "https") or not parsed.hostname or parsed.username or parsed.password or parsed.query or parsed.fragment or parsed.path not in ("", "/"):
+        raise ServiceError("invalid_ollama_url", "URL de Ollama no válida.", 503)
+    try:
+        loopback = ipaddress.ip_address(parsed.hostname).is_loopback
+    except ValueError:
+        loopback = False
+    if not loopback and parsed.hostname.lower() not in ("localhost", "ollama", "host.docker.internal"):
+        raise ServiceError("external_ollama_disabled", "Ollama debe ejecutarse en este equipo o en el servicio interno configurado. Los destinos remotos están deshabilitados.", 503)
+    return base
+
+
 def generate(payload, env=os.environ, transport=request_json):
     provider = env.get("AI_PROVIDER", "none")
     if provider not in ("gemini", "ollama", "openai"):
@@ -162,11 +177,8 @@ def generate(payload, env=os.environ, transport=request_json):
         truncated = bool(choices and choices[0].get("finish_reason") == "length")
         output = choices[0].get("message", {}).get("content", "") if choices else ""
     else:
-        base = env.get("OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")
-        parsed = urllib.parse.urlparse(base)
-        if parsed.scheme not in ("http", "https") or not parsed.hostname or parsed.username or parsed.password or parsed.query or parsed.fragment or parsed.path not in ("", "/"):
-            raise ServiceError("invalid_ollama_url", "URL de Ollama no válida.", 503)
-        if model.endswith(":cloud"):
+        base = local_ollama_url(env)
+        if model.endswith((":cloud", "-cloud")):
             raise ServiceError("cloud_model_disabled", "Selecciona un modelo descargado localmente; los modelos de nube están deshabilitados.", 503)
         options = {"num_predict": 600 if payload["task"] == "consult" else 1200, "num_ctx": 16384, "temperature": 0.2}
         if env.get("OLLAMA_NUM_GPU", "") != "":
@@ -243,6 +255,10 @@ def generate(payload, env=os.environ, transport=request_json):
             evidence = {"quote":quote,"quote_source_id":source_id}
         except (ValueError,KeyError,TypeError,StopIteration):
             raise ServiceError("unverifiable_response", "No pude preparar una respuesta con un fragmento verificable. Prueba una pregunta más concreta o abre los artículos del buscador.", 422) from None
+    if payload["task"] in ("answer", "consult", "summarize", "explain"):
+        source_ids = {source["id"] for source in payload["sources"]}
+        if any(int(number) not in source_ids for number in re.findall(r"\[(\d+)\]",output)):
+            raise ServiceError("unverifiable_response", "La respuesta citó una fuente inexistente. Consulta las fuentes disponibles o repite la pregunta.", 422)
     result = {"text": output[:16000], "provider": provider, "generated": True, "extractive":extractive, "truncated": truncated or len(output) > 16000}
     if evidence:
         result.update(evidence)
@@ -258,10 +274,10 @@ def provider_status(env=os.environ):
     if configured and provider == "ollama":
         try:
             opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
-            with opener.open(env.get("OLLAMA_URL", "http://127.0.0.1:11434").rstrip("/")+"/api/tags", timeout=2) as response:
+            with opener.open(local_ollama_url(env)+"/api/tags", timeout=2) as response:
                 models = json.loads(response.read(1024000)).get("models", [])
-            ready = any(model.get("name") == env["AI_MODEL"] for model in models) and not env["AI_MODEL"].endswith(":cloud")
-        except (OSError, ValueError, KeyError):
+            ready = any(model.get("name") == env["AI_MODEL"] for model in models) and not env["AI_MODEL"].endswith((":cloud", "-cloud"))
+        except (OSError, ValueError, KeyError, ServiceError):
             ready = False
     return {"configured": configured, "ready": ready, "provider": provider}
 

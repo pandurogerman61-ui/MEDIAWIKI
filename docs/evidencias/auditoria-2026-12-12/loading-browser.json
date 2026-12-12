@@ -1,0 +1,13 @@
+{
+  "command": [
+    "node",
+    "tests/loading_browser.cjs"
+  ],
+  "start_utc": "2026-12-12T14:42:27.678889+00:00",
+  "end_utc": "2026-12-12T14:42:38.091450+00:00",
+  "returncode": 0,
+  "passed": true,
+  "seconds": 10.42,
+  "log": "loading-browser.txt",
+  "test_base_url": "http://localhost:8080"
+}

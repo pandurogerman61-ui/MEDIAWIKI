@@ -1,0 +1,15 @@
+{
+  "passed": true,
+  "checks": [
+    "Primera carga: diseño aplicado antes de JavaScript, con caché desactivada",
+    "Cambio de sección: diseño aplicado antes de JavaScript, con caché desactivada",
+    "Recarga: diseño aplicado antes de JavaScript, con caché desactivada",
+    "GuíaIA y navegación se activan al finalizar la carga del script",
+    "Presentación con estilos también sin JavaScript en móvil"
+  ],
+  "screenshots": [
+    "carga-antes-javascript.png",
+    "carga-sin-javascript-movil.png"
+  ],
+  "scope": "Estilos de la respuesta inicial; scripts retrasados deliberadamente para detectar contenido sin diseño. Sin generación de IA ni escrituras."
+}

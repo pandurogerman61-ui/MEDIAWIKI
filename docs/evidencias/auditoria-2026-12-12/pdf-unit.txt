@@ -1,0 +1,21 @@
+test_antivirus_unavailable_blocks_processing (test_documents.PdfTests.test_antivirus_unavailable_blocks_processing) ... ok
+
+test_blank_pdf_no_fake_summary (test_documents.PdfTests.test_blank_pdf_no_fake_summary) ... ok
+
+test_encrypted_pdf_not_silently_read (test_documents.PdfTests.test_encrypted_pdf_not_silently_read) ... ok
+
+test_page_limit_is_reported (test_documents.PdfTests.test_page_limit_is_reported) ... ok
+
+test_real_text_without_generation (test_documents.PdfTests.test_real_text_without_generation) ... ok
+
+test_reject_non_pdf (test_documents.PdfTests.test_reject_non_pdf) ... ok
+
+
+
+----------------------------------------------------------------------
+
+Ran 6 tests in 1.764s
+
+
+
+OK

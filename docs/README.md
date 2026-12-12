@@ -20,6 +20,7 @@ Para ejecutar el proyecto, abre `main.py` en la raíz y pulsa Run. Las alternati
 
 ## Verificación y despliegue
 
+- [Auditoría técnica y funcional completa](../AUDITORIA.md).
 - [Pruebas y límites comprobados](PRUEBAS.md), con sus [evidencias](evidencias/).
 - [Despliegue y recuperación](DESPLIEGUE.md).
 - [Alojamiento gratuito y requisitos pendientes](ALOJAMIENTO_GRATUITO.md).

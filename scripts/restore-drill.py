@@ -9,7 +9,10 @@ import tarfile
 import time
 import urllib.request
 import local
+from backup_validation import validate_backup
 
+if local.listen(8083):
+    raise SystemExit('El puerto del ensayo ya está ocupado. Conserva o detén esa instancia antes de crear otra.')
 local.start()
 before=set(local.ROOT.glob('backups/*/manifest.json'))
 subprocess.run([__import__('sys').executable,str(local.ROOT/'scripts/backup.py'),'create'],check=True)
@@ -17,6 +20,7 @@ new=set(local.ROOT.glob('backups/*/manifest.json'))-before
 if len(new)!=1:
     raise SystemExit('No se pudo identificar una copia nueva para el ensayo.')
 backup=new.pop().parent
+validate_backup(backup)
 env=local.configuration()
 name='guiawiki_restore_'+secrets.token_hex(6)
 assert re.fullmatch(r'guiawiki_restore_[a-f0-9]{12}',name) and name!=env['DB_NAME']

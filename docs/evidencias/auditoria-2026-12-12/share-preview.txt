@@ -1,0 +1,29 @@
+share-preview: iniciado en 8082
+
+Enlace externo detenido. La instalación local y sus datos se conservan.
+
+{
+
+  "passed": true,
+
+  "checks": [
+
+    "Portada p\u00fablica y recursos de MediaWiki accesibles en la vista aislada",
+
+    "Ni siquiera una cookie administradora local inicia sesi\u00f3n en la vista compartida",
+
+    "Documentos privados y descarga rechazados aun presentando una sesi\u00f3n local",
+
+    "B\u00fasqueda y estado reales disponibles; generaci\u00f3n no autorizada para visitantes",
+
+    "Edici\u00f3n, registro, login, generaci\u00f3n y PDF bloqueados antes de llegar a sus operaciones",
+
+    "Configuraci\u00f3n no expuesta, origen fijado y redirecci\u00f3n HTTPS",
+
+    "URL compartida correcta, instalaci\u00f3n local intacta y estad\u00edsticas sin cambios"
+
+  ],
+
+  "scope": "Loopback, vista de s\u00f3lo lectura; sin t\u00fanel p\u00fablico, sin generaci\u00f3n de IA, sin publicaciones ni cargas."
+
+}

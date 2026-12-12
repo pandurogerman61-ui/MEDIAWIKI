@@ -12,6 +12,7 @@ class Hooks {
         $out->addJsConfigVars( 'guiaWikiTerms', Moderation::TERMS );
         $out->addJsConfigVars( 'guiaWikiCanAI', $out->getUser()->isAllowed( 'guiaia' ) );
         $out->addJsConfigVars( 'guiaWikiReadOnlyPreview', (bool)getenv( 'GUIAWIKI_PUBLIC_PREVIEW_ORIGIN' ) );
+        $out->addJsConfigVars( 'guiaWikiPublicRegistration', (bool)( $out->getConfig()->get( 'GroupPermissions' )['*']['createaccount'] ?? false ) );
         if ( $skin->getSkinName() === 'citizen' ) {
             $out->prependHTML( Navigation::sidebar( $out->getUser(), $out->getTitle() ) );
         }
@@ -30,8 +31,17 @@ class Hooks {
     }
 
     public static function onEditFilterMergedContent( $context, $content, $status, $summary, $user, $minoredit ): bool {
-        $text = $content->serialize();
+        $title = $context->getTitle();
+        $text = ( $title ? $title->getPrefixedText() : '' ) . "\n" . $content->serialize();
         if ( Moderation::check( $text . "\n" . $summary )['blocked'] ) {
+            $status->fatal( 'guiawiki-language-blocked' );
+            return false;
+        }
+        return true;
+    }
+
+    public static function onMovePageCheckPermissions( $oldTitle, $newTitle, $user, $reason, $status ): bool {
+        if ( Moderation::check( $newTitle->getPrefixedText() . "\n" . (string)$reason )['blocked'] ) {
             $status->fatal( 'guiawiki-language-blocked' );
             return false;
         }

@@ -1,0 +1,27 @@
+{
+  "configurations": [
+    {
+      "configuration": "base",
+      "returncode": 0,
+      "valid": true,
+      "output": "WARNING: Error loading config file: open C:\\Users\\LENOVO\\.docker\\config.json: Access is denied.\nWARNING: Error loading config file: open C:\\Users\\LENOVO\\.docker\\config.json: Access is denied."
+    },
+    {
+      "configuration": "production",
+      "returncode": 0,
+      "valid": true,
+      "output": "WARNING: Error loading config file: open C:\\Users\\LENOVO\\.docker\\config.json: Access is denied.\nWARNING: Error loading config file: open C:\\Users\\LENOVO\\.docker\\config.json: Access is denied."
+    },
+    {
+      "configuration": "production-local-ai",
+      "returncode": 0,
+      "valid": true,
+      "output": "WARNING: Error loading config file: open C:\\Users\\LENOVO\\.docker\\config.json: Access is denied.\nWARNING: Error loading config file: open C:\\Users\\LENOVO\\.docker\\config.json: Access is denied."
+    }
+  ],
+  "secrets_not_exported": true,
+  "backend_uses_docker_host": true,
+  "jobs_enabled_by_default": true,
+  "internal_services_not_published": true,
+  "containers_executed": false
+}

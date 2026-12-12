@@ -1,17 +1,17 @@
 {
   "passed": true,
-  "target_database": "guiawiki_restore_249cb8ec282f",
+  "target_database": "guiawiki_restore_cd9ac2610f59",
   "live_database_untouched": true,
   "records": {
-    "pages": 87,
+    "pages": 95,
     "users": 10,
-    "revisions": 93,
-    "images": 2,
-    "private_documents": 1
+    "revisions": 107,
+    "images": 4,
+    "private_documents": 8
   },
   "files_verified": {
-    "images": 8,
-    "private": 1
+    "images": 14,
+    "private": 8
   },
   "mediawiki_api": true,
   "restored_login": true,

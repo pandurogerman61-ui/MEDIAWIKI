@@ -1,0 +1,23 @@
+test_01_clamav_actual_clean_and_eicar (__main__.DocumentTests.test_01_clamav_actual_clean_and_eicar) ... ok
+
+test_02_public_pdf_extraction_real (__main__.DocumentTests.test_02_public_pdf_extraction_real) ... ok
+
+test_03_private_upload_and_visibility (__main__.DocumentTests.test_03_private_upload_and_visibility) ... ok
+
+test_04_private_direct_download_and_ai_enforce_acl (__main__.DocumentTests.test_04_private_direct_download_and_ai_enforce_acl) ... ok
+
+test_05_no_public_index_or_direct_storage_leak (__main__.DocumentTests.test_05_no_public_index_or_direct_storage_leak) ... ok
+
+test_06_change_acl_only_owner_and_revocation (__main__.DocumentTests.test_06_change_acl_only_owner_and_revocation) ... ok
+
+test_07_csrf_and_confirmation_required (__main__.DocumentTests.test_07_csrf_and_confirmation_required) ... ok
+
+
+
+----------------------------------------------------------------------
+
+Ran 7 tests in 79.486s
+
+
+
+OK

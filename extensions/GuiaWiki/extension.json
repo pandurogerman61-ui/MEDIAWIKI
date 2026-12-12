@@ -12,6 +12,7 @@
   "Hooks": {
     "BeforePageDisplay": "GuiaWiki\\Hooks::onBeforePageDisplay",
     "EditFilterMergedContent": "GuiaWiki\\Hooks::onEditFilterMergedContent",
+    "MovePageCheckPermissions": "GuiaWiki\\Hooks::onMovePageCheckPermissions",
     "UploadVerifyUpload": "GuiaWiki\\Hooks::onUploadVerifyUpload",
     "UploadVerifyFile": "GuiaWiki\\Hooks::onUploadVerifyFile",
     "LoadExtensionSchemaUpdates": "GuiaWiki\\Hooks::onLoadExtensionSchemaUpdates",

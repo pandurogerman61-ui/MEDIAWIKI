@@ -6,6 +6,7 @@ from pathlib import Path
 import subprocess
 import tarfile
 import local
+from backup_validation import sha256, validate_backup
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("command",choices=("create","restore"))
@@ -23,6 +24,7 @@ def client_config():
             raise SystemExit("Credenciales de formato no válido.")
     password = env["DB_PASSWORD"].replace("\\","\\\\").replace('"','\\"')
     target.write_text('[client]\nhost=127.0.0.1\nport=3307\nskip-ssl=1\nuser='+env['DB_USER']+'\npassword="'+password+'"\n',encoding="utf-8")
+    target.chmod(0o600)
     return target
 
 
@@ -37,6 +39,8 @@ def create():
             time.sleep(.25)
         else:
             raise SystemExit("No se pudo confirmar el apagado antes del respaldo.")
+        local.database(env)
+    elif not local.listen(3307):
         local.database(env)
     target = local.ROOT / "backups" / datetime.now().strftime("%Y%m%d-%H%M%S-%f")
     target.mkdir(parents=True,exist_ok=False)
@@ -53,7 +57,8 @@ def create():
                 bundle.add(private,arcname='private')
         snapshot = subprocess.check_output([str(local.MDB/'mariadb.exe'),'--defaults-extra-file='+str(config),'-N','-B',env['DB_NAME'],'-e',"SELECT JSON_OBJECT('pages',(SELECT COUNT(*) FROM page),'users',(SELECT COUNT(*) FROM user),'revisions',(SELECT COUNT(*) FROM revision),'images',(SELECT COUNT(*) FROM image),'private_documents',(SELECT COUNT(*) FROM guiawiki_document))"])
         (target/'snapshot.json').write_bytes(snapshot)
-        (target/"manifest.json").write_text(json.dumps({"database":env["DB_NAME"],"mediawiki":"1.43.13","note":"No contiene .env. Conserva sus claves por separado y mantén el wiki sin escrituras durante el respaldo."},ensure_ascii=False,indent=2),encoding="utf-8")
+        checksums = {name:sha256(target/name) for name in ('database.sql','images.tar.gz','private.tar.gz') if (target/name).is_file()}
+        (target/"manifest.json").write_text(json.dumps({"database":env["DB_NAME"],"mediawiki":"1.43.13","files_sha256":checksums,"note":"No contiene .env. Conserva sus claves por separado y mantén el wiki sin escrituras durante el respaldo."},ensure_ascii=False,indent=2),encoding="utf-8")
     finally:
         config.unlink(missing_ok=True)
         if was_running:
@@ -69,6 +74,10 @@ else:
         raise SystemExit("La restauración reemplaza información. Requiere --source y --confirm-restore después de revisar el respaldo.")
     if not args.source or not (args.source/"database.sql").is_file() or not (args.source/"images.tar.gz").is_file():
         raise SystemExit("El respaldo seleccionado está incompleto.")
+    try:
+        validate_backup(args.source)
+    except (ValueError,OSError,tarfile.TarError) as error:
+        raise SystemExit('No se modificó la base: '+str(error)) from None
     if local.listen(8080):
         raise SystemExit("Detén MediaWiki antes de restaurar y mantén MariaDB disponible.")
     create()  # Respaldo previo obligatorio, incluso con confirmación.

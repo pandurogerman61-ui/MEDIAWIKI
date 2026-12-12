@@ -1,6 +1,7 @@
 const { chromium } = require('../.runtime/qa/node_modules/playwright-core');
 const fs=require('node:fs'), path=require('node:path'), assert=require('node:assert/strict');
-const root=path.resolve(__dirname,'..'), base='http://localhost:8080';
+const root=path.resolve(__dirname,'..'), base=process.env.GUIAWIKI_TEST_BASE_URL||'http://localhost:8080';
+if(!/^http:\/\/(?:localhost|127\.0\.0\.1):(?:8080|8083)$/.test(base))throw new Error('Las pruebas con credenciales sólo admiten la instalación loopback.');
 (async()=>{
   const browser=await chromium.launch({executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless:true});
   const context=await browser.newContext({viewport:{width:1440,height:1000},locale:'es-PE'});

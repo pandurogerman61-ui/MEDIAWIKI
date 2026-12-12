@@ -1,0 +1,29 @@
+{
+  "browser": "Microsoft Edge",
+  "checks": [
+    "Inicio sin desbordamiento a 360px",
+    "Inicio sin desbordamiento a 390px",
+    "Inicio sin desbordamiento a 768px",
+    "Inicio sin desbordamiento a 1024px",
+    "Inicio sin desbordamiento a 1440px",
+    "Inicio sin desbordamiento a 1920px",
+    "Búsqueda con resultados reales y enlaces",
+    "Ayuda contextual, formulario de creación y cierre con teclado",
+    "Filtro durante la escritura y reemplazo confirmado por asteriscos",
+    "Modelo local real mejora un borrador desde la interfaz",
+    "La propuesta sólo cambia el borrador tras confirmación; no se publica",
+    "Herramientas de resumen y explicación junto al artículo",
+    "VisualEditor/Parsoid responde con contenido real",
+    "Consulta real con fragmento seleccionado por IA y cotejado con su fuente",
+    "Sin excepciones JavaScript en los recorridos comprobados"
+  ],
+  "screenshots": [
+    "inicio-escritorio.png",
+    "inicio-movil.png",
+    "ayuda-contextual.png",
+    "moderacion-editor.png",
+    "ia-local-editor.png",
+    "ia-local-fuentes.png"
+  ],
+  "passed": true
+}

@@ -1,0 +1,11 @@
+summarize: respuesta real en 10.97 s
+
+answer: respuesta real en 5.23 s
+
+rewrite: respuesta real en 3.19 s
+
+translate: respuesta real en 2.86 s
+
+pdf: respuesta real en 5.41 s
+
+Cinco operaciones reales verificadas. Evidencia: docs/evidencias/local-ai-results.json

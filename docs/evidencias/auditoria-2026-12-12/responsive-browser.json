@@ -1,0 +1,13 @@
+{
+  "command": [
+    "node",
+    "tests/responsive_browser.cjs"
+  ],
+  "start_utc": "2026-12-12T14:39:33.936054+00:00",
+  "end_utc": "2026-12-12T14:39:47.191890+00:00",
+  "returncode": 0,
+  "passed": true,
+  "seconds": 13.25,
+  "log": "responsive-browser.txt",
+  "test_base_url": "http://localhost:8080"
+}

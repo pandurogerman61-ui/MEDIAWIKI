@@ -24,6 +24,7 @@ const address=(title,params={})=>base+'/index.php?'+new URLSearchParams({title,.
   report.checks.push('Saludo y conversación directa en el panel; sin generación automática ni simulada');
   await question('¿Qué puedo hacer aquí?');await page.locator('.gw-assistant .gw-conversation-turn').last().getByText('Estás en GuíaWiki.',{exact:false}).waitFor();
   await question('¿Cómo publico un artículo?');await page.locator('.gw-assistant .gw-conversation-turn').last().getByText('Mostrar previsualización',{exact:false}).waitFor();
+  await question('¿Cómo me registro?');await page.locator('.gw-assistant .gw-conversation-turn').last().getByText('Las cuentas las habilita un administrador',{exact:false}).waitFor();
   assert.equal(calls.filter(p=>p.get('op')==='assist').length,0);
   await page.screenshot({path:path.join(evidence,'asistente-saludo.png')});
   report.checks.push('Preguntas de uso y publicación respondidas por reglas con pasos y confirmación nativa');

@@ -1,0 +1,14 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "tests/share_preview.py"
+  ],
+  "start_utc": "2026-12-12T15:00:52.818877+00:00",
+  "end_utc": "2026-12-12T15:01:08.057843+00:00",
+  "returncode": 0,
+  "passed": true,
+  "seconds": 15.25,
+  "log": "share-preview.txt",
+  "test_base_url": "http://localhost:8080"
+}

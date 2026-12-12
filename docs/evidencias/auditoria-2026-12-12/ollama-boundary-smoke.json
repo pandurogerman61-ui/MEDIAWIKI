@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "real_generation": true,
+  "provider": "ollama",
+  "extractive": true,
+  "native_sources": [
+    {
+      "title": "Lago Sandoval",
+      "url": "/index.php?title=Lago_Sandoval"
+    }
+  ],
+  "text": "«Documenta la descripción y la ubicación con fuentes verificables. No añadas tarifas, horarios, coordenadas, restricciones o condiciones de acceso sin comprobarlas.» [1]",
+  "scope": "Backend final: respuesta real local tras restringir destinos y modelos de nube; sin API externa."
+}

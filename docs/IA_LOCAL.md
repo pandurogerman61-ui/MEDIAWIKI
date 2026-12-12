@@ -21,6 +21,8 @@ OLLAMA_NUM_GPU=0
 
 `AI_API_KEY` no es necesario. Reinicia con **accesos/Detener.cmd** e **accesos/Iniciar.cmd** si la aplicación estaba abierta. El arranque inicia el proceso local oculto de Ollama y el apagado detiene los servicios propios. La API del modelo escucha únicamente en la interfaz local. `OLLAMA_NO_CLOUD=1` deshabilita los modelos alojados por Ollama; el backend también rechaza nombres terminados en `:cloud`. No existe cambio automático a una API de pago.
 
+El backend sólo admite Ollama en loopback, `ollama` o `host.docker.internal`; no envía contenido a una URL remota bajo la etiqueta de IA local. Rechaza también los nombres terminados en `-cloud`. Las APIs externas opcionales requieren su habilitación expresa y permanecen desactivadas en esta instalación.
+
 Se utiliza el modelo oficial con su plantilla de instrucciones, sin alias ni cambios en sus pesos. Qwen3 4B fue evaluado y descartado; su modelo y los fragmentos duplicados se retiraron en la limpieza autorizada. La opción seleccionada es más ligera y no utiliza modo de razonamiento. Se usa `OLLAMA_NUM_GPU=0` para ejecutar en CPU; no se modificaron los controladores. Cualquier cambio de modelo o GPU requiere una nueva prueba real.
 
 Inicia sesión en GuíaWiki y utiliza:

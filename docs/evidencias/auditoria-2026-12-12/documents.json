@@ -1,0 +1,14 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "tests/documents_integration.py"
+  ],
+  "start_utc": "2026-12-12T14:32:58.650861+00:00",
+  "end_utc": "2026-12-12T14:34:18.439697+00:00",
+  "returncode": 0,
+  "passed": true,
+  "seconds": 79.78,
+  "log": "documents.txt",
+  "test_base_url": "http://localhost:8083"
+}

@@ -22,6 +22,8 @@ python main.py
 
 La cuenta administradora está indicada por `WIKI_ADMIN` y su contraseña por `WIKI_ADMIN_PASSWORD` en el archivo local `.env`. Los accesos de los ocho perfiles ficticios están en `.runtime/demo-credentials.json`. No compartas estos archivos ni las copias de seguridad. No hay una contraseña pública predeterminada.
 
+El administrador crea las cuentas y asigna los grupos mediante MediaWiki. El registro público está cerrado por defecto (`GUIAWIKI_ALLOW_REGISTRATION=false`); puede habilitarse de forma expresa para una comunidad abierta.
+
 Para que un compañero en otra red vea una **vista de sólo lectura**, ejecuta `python main.py share` o **accesos/Compartir.cmd**. Obtendrás un enlace HTTPS temporal y gratuito. Se cierra con `python main.py unshare` o **accesos/Dejar-de-compartir.cmd**. Requiere mantener el equipo encendido; cualquier persona con el enlace puede ver el contenido público. Detalles: [docs/COMPARTIR.md](docs/COMPARTIR.md).
 
 Para detener los servicios propios sin borrar datos, usa **accesos/Detener.cmd** o:
@@ -115,16 +117,20 @@ El ensayo `python scripts/restore-drill.py` crea un respaldo nuevo, lo restaura 
 
 Docker Compose es la arquitectura objetivo. En este equipo WSL 2 informó que la virtualización no está habilitada; por eso la demostración usa PHP y MariaDB portátiles con los mismos componentes y configuración funcional.
 
-Con Docker Desktop y su motor Linux funcionando, detén antes el entorno portátil para liberar el puerto 8080. Los comandos siguientes preparan la web; para incluir IA local en los contenedores combina también `-f deploy/compose.ollama.yml` y descarga el modelo como se explica en [IA_LOCAL.md](docs/IA_LOCAL.md):
+Con Docker Desktop y su motor Linux funcionando, detén antes el entorno portátil para liberar el puerto 8080. Esta secuencia usa IA local en su propio contenedor y conserva los volúmenes:
 
 ```powershell
-docker compose build
-docker compose up -d db guiaia
-docker compose run --rm wiki php /opt/guiawiki/scripts/install-docker.php
-docker compose --profile jobs up -d
+docker compose -f docker-compose.yml -f deploy/compose.ollama.yml build
+docker compose -f docker-compose.yml -f deploy/compose.ollama.yml up -d --wait db antivirus ollama
+docker compose -f docker-compose.yml -f deploy/compose.ollama.yml exec ollama ollama pull qwen2.5:1.5b
+docker compose -f docker-compose.yml -f deploy/compose.ollama.yml up -d guiaia
+docker compose -f docker-compose.yml -f deploy/compose.ollama.yml run --rm wiki php /opt/guiawiki/scripts/install-docker.php
+docker compose -f docker-compose.yml -f deploy/compose.ollama.yml up -d
 ```
 
 Los volúmenes Docker son una instalación separada de `.runtime`: el cambio de entorno no migra automáticamente los datos. No uses `docker compose down -v` si deseas conservarlos.
+
+El servicio nativo `jobs` se inicia por defecto en Compose. En Windows portátil se utiliza el procesamiento nativo de trabajos por petición. La configuración base usa `OLLAMA_DOCKER_URL` para acceder a un motor en el anfitrión; el archivo `compose.ollama.yml` lo sustituye por `http://ollama:11434`. `OLLAMA_URL` de la instalación portátil no se reutiliza dentro del contenedor.
 
 Consulta [docs/DESPLIEGUE.md](docs/DESPLIEGUE.md) para HTTPS, dominio, servidor independiente, respaldos y actualización. Un alojamiento estático o Cloudflare Workers no ejecuta este conjunto PHP/MariaDB; la configuración usa un servidor Linux con Docker.
 
@@ -175,6 +181,7 @@ node tests/documents_browser.cjs
 
 ## Documentación
 
+- [Auditoría técnica y funcional de los 20 requisitos](AUDITORIA.md).
 - [Subir el código a GitHub y clonarlo en otro equipo](docs/GITHUB.md).
 - [Proyecto completo actualizado](docs/PROYECTO.md) y [nuevo módulo de GuíaIA](docs/MODULO_GUIAIA.md).
 - [Arquitectura y decisiones técnicas](docs/ARQUITECTURA.md).

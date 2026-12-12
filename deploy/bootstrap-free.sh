@@ -32,6 +32,6 @@ if [ "$guia_provider" = ollama ]; then
 fi
 "${compose[@]}" up -d db antivirus guiaia
 "${compose[@]}" run --rm wiki php /opt/guiawiki/scripts/install-docker.php
-"${compose[@]}" --profile jobs up -d
+"${compose[@]}" up -d
 "${compose[@]}" ps
 

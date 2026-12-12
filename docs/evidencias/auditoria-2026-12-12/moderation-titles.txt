@@ -1,0 +1,13 @@
+test_03_guide_can_publish_and_history_is_real (__main__.IntegrationTests.test_03_guide_can_publish_and_history_is_real) ... ok
+
+test_22_titles_and_page_moves_are_moderated_before_publication (__main__.IntegrationTests.test_22_titles_and_page_moves_are_moderated_before_publication) ... ok
+
+
+
+----------------------------------------------------------------------
+
+Ran 2 tests in 35.153s
+
+
+
+OK

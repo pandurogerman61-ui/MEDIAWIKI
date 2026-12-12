@@ -1,5 +1,17 @@
 # Pruebas y matriz de trazabilidad
 
+## Auditoría del 12 de diciembre de 2026
+
+El estado vigente de los 20 requisitos está en [AUDITORIA.md](../AUDITORIA.md). Sus [evidencias fechadas](evidencias/auditoria-2026-12-12/) distinguen llamadas reales al modelo local, contratos con transportes simulados y verificaciones bloqueadas. Las escrituras de esta auditoría se realizaron en copias restauradas, no en la base del usuario.
+
+- Backend: 23 pruebas correctas. PDF: seis. Prevalidación de respaldos: seis. Router aislado por HTTP: tres.
+- Integración: 21 casos, con 20 correctos y uno omitido porque el escenario de proveedor desactivado no corresponde a Ollama configurado. El caso nuevo de títulos y traslados y su control de edición se ejecutaron además por separado, con dos resultados correctos.
+- Documentos: siete pruebas reales; navegador privado: cinco comprobaciones. Foro: publicación y respuesta reales desde DiscussionTools con dos autores.
+- Asistente: nueve grupos; diseño/administración: trece; editor/Parsoid: quince. Adaptación: 42 estados; carga inicial: cinco comprobaciones; caché/rendimiento: tres grupos.
+- Reinicio de persistencia, recuperación en otra base y cinco operaciones reales de IA local comprobados. La vista compartida pasó siete grupos en loopback, sin abrir un túnel público.
+
+La sintaxis Compose y los manifiestos de las seis imágenes están comprobados; no se ejecutaron contenedores. El motor no responde y Windows no expone las capacidades requeridas en este entorno. No hay servidor cloud independiente. Los apartados siguientes conservan las evidencias históricas y su alcance, sin convertirlas en verificaciones nuevas.
+
 ## Evidencia disponible
 
 La verificación utiliza una instalación real de MediaWiki 1.43.13 con MariaDB 11.4.14 y PHP 8.3.37. Las pruebas de integración iniciales se ejecutaron el 6 de diciembre de 2026 y las de IA local el 7. Los recorridos de plantillas Citizen y adaptación corresponden al 9 de diciembre. Los archivos de evidencia conservan los resultados observados; el estado más reciente se registra en PROGRESS.md.
@@ -22,7 +34,7 @@ La verificación utiliza una instalación real de MediaWiki 1.43.13 con MariaDB 
 | Límites PDF | `evidencias/pdf-unit-results.txt` | Seis casos con texto real, cifrado, PDF sin texto, límite de páginas y antivirus no disponible |
 | Interfaz privada | `evidencias/documents-browser-results.json` | Carga privada, extracción, otra sesión sin acceso y diseño a 390 px |
 
-El informe de integración inicial contiene 18 pruebas aprobadas, incluido el historial de discusiones y la restauración nativa de revisiones; no se volvió a ejecutar esa prueba de escritura por un cambio de presentación. El backend tiene 18 pruebas de contrato, incluida la separación del contexto literal frente a la cita seleccionada por IA; el extractor conserva seis pruebas adicionales. Las siete pruebas iniciales de documentos y antivirus emplearon ClamAV y MediaWiki reales. Los contratos con transporte simulado no acreditan generación real: ésta se comprueba por separado en la interfaz y en scripts/verify-local-ai.py. Una cita verificada no demuestra exactitud universal de sus fuentes.
+El informe de integración inicial conserva las 18 pruebas aprobadas en aquella fecha, incluido el historial de discusiones y la restauración nativa de revisiones. Los recuentos vigentes son los de la auditoría anterior. Las pruebas de documentos y antivirus emplean ClamAV y MediaWiki reales. Los contratos con transporte simulado no acreditan generación real: ésta se comprueba por separado en la interfaz y en scripts/verify-local-ai.py. Una cita verificada no demuestra exactitud universal de sus fuentes.
 
 ## Matriz
 

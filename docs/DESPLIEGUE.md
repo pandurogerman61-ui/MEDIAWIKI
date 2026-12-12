@@ -36,7 +36,7 @@ docker compose -f docker-compose.yml -f deploy/compose.production.yml config --q
 docker compose -f docker-compose.yml -f deploy/compose.production.yml build
 docker compose -f docker-compose.yml -f deploy/compose.production.yml up -d db guiaia
 docker compose -f docker-compose.yml -f deploy/compose.production.yml run --rm wiki php /opt/guiawiki/scripts/install-docker.php
-docker compose -f docker-compose.yml -f deploy/compose.production.yml --profile jobs up -d
+docker compose -f docker-compose.yml -f deploy/compose.production.yml up -d
 ```
 
 El instalador comprueba si hay tablas existentes y no vuelve a crearlas. Las semillas conservan las páginas ya publicadas. Caddy obtiene certificados si DNS, dominio y conectividad cumplen los requisitos de ACME. El puerto 8080 de MediaWiki permanece enlazado sólo al loopback del servidor; el acceso exterior se hace por el proxy HTTPS.
@@ -51,7 +51,7 @@ Para el entorno Windows:
 python scripts/backup.py create
 ```
 
-El script usa una instancia MariaDB propia en loopback, detiene temporalmente el servicio web y restaura el arranque al terminar. Guarda `database.sql`, `images.tar.gz` y un manifiesto en una carpeta nueva dentro de `backups`. El cliente local usa TCP sólo en 127.0.0.1; la opción que omite TLS en ese enlace no es una configuración para bases expuestas a internet.
+El script usa una instancia MariaDB propia en loopback, detiene temporalmente el servicio web y restaura el arranque al terminar. Guarda `database.sql`, `images.tar.gz`, `private.tar.gz` cuando hay documentos privados y un manifiesto con sus SHA256 en una carpeta nueva dentro de `backups`. El cliente local usa TCP sólo en 127.0.0.1; la opción que omite TLS en ese enlace no es una configuración para bases expuestas a internet.
 
 El volcado contiene contenido, cuentas y hashes de contraseñas. Debe guardarse con permisos restringidos y una copia externa cifrada. `.env` y las claves de configuración se conservan por separado de forma segura; no se incluyen en el respaldo ni en Git.
 
@@ -69,7 +69,7 @@ python scripts/backup.py restore --source backups\CARPETA-ELEGIDA --confirm-rest
 python scripts/local.py start
 ```
 
-Las rutas del archivo comprimido se validan antes de extraer y no se borran directorios. La importación sobre un entorno que ya tiene archivos adicionales no los elimina; para una recuperación exacta utiliza una instalación vacía separada y verifica el inventario. Se ejecutó `scripts/restore-drill.py`: restauró MariaDB, imágenes y documentos privados en una base y carpetas nuevas y comprobó registros, hashes, API de MediaWiki, inicio de sesión y descarga del PDF. La base activa no se reemplazó. Evidencia en `evidencias/restore-results.json`.
+Antes de importar SQL se comprueban las rutas, tipos de archivos y huellas del respaldo. Los volcados que seleccionen otras bases se rechazan; esto no convierte un SQL ajeno en seguro: utiliza exclusivamente respaldos propios y confiables. Los respaldos antiguos sin huellas conservan compatibilidad, pero no ofrecen esa comprobación adicional de integridad. No se borran directorios. La importación sobre un entorno que ya tiene archivos adicionales no los elimina; para una recuperación exacta utiliza una instalación vacía separada y verifica el inventario. `scripts/restore-drill.py` restaura en una base y carpetas nuevas y comprueba registros, hashes, API de MediaWiki, inicio de sesión y descarga del PDF. La base activa no se reemplaza. Evidencia en `evidencias/restore-results.json`.
 
 ## Actualización
 

@@ -1,0 +1,13 @@
+{
+  "command": [
+    "node",
+    "tests/design_browser.cjs"
+  ],
+  "start_utc": "2026-12-12T14:38:09.098528+00:00",
+  "end_utc": "2026-12-12T14:38:35.658481+00:00",
+  "returncode": 0,
+  "passed": true,
+  "seconds": 26.56,
+  "log": "design-browser.txt",
+  "test_base_url": "http://localhost:8080"
+}

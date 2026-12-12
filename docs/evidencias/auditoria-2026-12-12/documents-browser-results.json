@@ -1,0 +1,10 @@
+{
+  "passed": true,
+  "checks": [
+    "Carga privada con grupos y confirmación mediante el formulario real",
+    "Extracción real visible junto al documento sin usar un proveedor externo",
+    "Formulario y biblioteca privada sin desbordamiento a 390 px",
+    "Descarga privada rechazada desde otra sesión anónima",
+    "Sin excepciones JavaScript en la biblioteca privada"
+  ]
+}

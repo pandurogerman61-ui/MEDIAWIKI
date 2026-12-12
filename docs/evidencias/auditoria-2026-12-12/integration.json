@@ -1,0 +1,14 @@
+{
+  "command": [
+    "python",
+    "-B",
+    "tests/integration.py"
+  ],
+  "start_utc": "2026-12-12T14:51:47.534785+00:00",
+  "end_utc": "2026-12-12T14:53:56.343447+00:00",
+  "returncode": 0,
+  "passed": true,
+  "seconds": 128.81,
+  "log": "integration.txt",
+  "test_base_url": "http://localhost:8083"
+}

@@ -1,0 +1,6 @@
+{
+  "FirmwareVirtualization": false,
+  "SecondLevelAddressTranslation": false,
+  "HypervisorPresent": true,
+  "EngineResponds": false
+}

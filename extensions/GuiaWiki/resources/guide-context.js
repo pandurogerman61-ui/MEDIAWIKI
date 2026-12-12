@@ -59,7 +59,10 @@
         if ( /(?:donde|como).*(?:veo|ver|consulto|consultar).*(?:historial|versiones|cambios)/.test( text ) ) {
             return { text:'En el artículo abre «Historial». Allí puedes consultar autores, fechas y comparar revisiones. Revisar una versión no cambia el artículo; cualquier restauración requiere permisos y confirmación en MediaWiki.', actions:current.actions };
         }
-        if ( /como.*(?:inicio sesion|iniciar sesion|me registro|accedo)/.test( text ) ) {
+        if ( /como.*(?:me registro|crear (?:una )?cuenta|creo (?:una )?cuenta)/.test( text ) ) {
+            return mw.config.get( 'guiaWikiPublicRegistration' ) ? { text:'Puedes crear una cuenta en el formulario de MediaWiki y después entrar con «Acceder». No escribas contraseñas en el asistente.', actions:[ link( 'Crear cuenta', 'Special:CreateAccount' ) ] } : { text:'Las cuentas las habilita un administrador de GuíaWiki. Solicita una cuenta y entra con «Acceder». No envíes tu contraseña al asistente.', actions:[ link( 'Acceder con mi cuenta', 'Especial:Entrar' ) ] };
+        }
+        if ( /como.*(?:inicio sesion|iniciar sesion|accedo)/.test( text ) ) {
             return { text:mw.config.get( 'guiaWikiReadOnlyPreview' ) ? 'Este enlace es una vista de sólo lectura. Aquí puedo orientarte y buscar; el inicio de sesión y la generación se usan en la instalación local.' : 'Abre «Acceder» en el menú de usuario e introduce tu cuenta de MediaWiki. Para generar respuestas necesitas una cuenta con permiso; no me envíes tu contraseña.', actions:mw.config.get( 'guiaWikiReadOnlyPreview' ) ? [] : [ link( 'Iniciar sesión', 'Especial:Entrar' ) ] };
         }
         return null;
