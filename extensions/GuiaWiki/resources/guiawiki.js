@@ -35,6 +35,7 @@
         request( { op: 'search', query: query } ).done( function ( data ) {
             target.replaceChildren();
             var items = data.guiawiki.items || [];
+            guide.searchResult( items );
             if ( !items.length ) { message( target, 'No hay resultados. Prueba con palabras más generales o usa el buscador completo.' ); }
             var list = element( 'ul', 'gw-page-list' );
             items.forEach( function ( item ) {
@@ -81,7 +82,7 @@
         panel.querySelectorAll( '[data-gw-tool]' ).forEach( function ( tab ) { tab.setAttribute( 'aria-pressed', String( tab.dataset.gwTool === mode ) ); } );
         var body = panel.querySelector( '#gw-tool-body' ); body.replaceChildren();
         if ( mode === 'ask' ) {
-            body.append( element( 'h3', '', 'Hola, ¿en qué puedo ayudarte?' ), element( 'p', 'gw-muted', mw.guiaWikiGuide.context().message ) );
+            body.append( element( 'h3', '', '¿En qué puedo ayudarte?' ) );
             installConversation( body );
         } else if ( mode === 'search' ) {
             body.append( element( 'h3', '', 'Encuentra conocimientos' ), element( 'p', '', 'Busca artículos, discusiones, documentos y perfiles publicados en la comunidad.' ) );
@@ -130,6 +131,7 @@
             [ 'Inicia sesión y abre o crea el artículo.', 'Redacta y añade fuentes. GuíaWiki advertirá sobre términos prohibidos.', 'Selecciona «Mostrar previsualización» y revisa los cambios.', 'Confirma «Guardar cambios». La revisión quedará en el historial de MediaWiki.' ].forEach( function ( text ) { steps.append( element( 'li', '', text ) ); } );
             body.append( steps );
         }
+        guide.tool( mode ); guide.mountHint( body );
     }
     function assist( task, target, language, query, context ) {
         if ( pending ) { return; }
@@ -267,7 +269,7 @@
             return window.innerWidth >= ( document.body.classList.contains( 'skin-citizen' ) ? 96 : 80 ) * unit && window.innerHeight >= 38 * unit;
         }
         var toggle = button( '+', function () {
-            if ( !hasRoom() ) { openPanel( 'help' ); return; }
+            if ( !hasRoom() ) { openPanel( 'ask' ); return; }
             preference = String( !compact ); setCompact();
             try { sessionStorage.setItem( 'gw-assistant-compact', preference ); } catch ( error ) { /* Mantener la ayuda accesible. */ }
         }, true );
@@ -285,10 +287,10 @@
         var editing = !!document.querySelector( '#wpTextbox1' );
         var actions = element( 'div', 'gw-dock-actions' );
         actions.append( button( 'Buscar', function () { openPanel( 'search' ); }, true ), button( editing ? 'Mi borrador' : 'Esta página', function () { openPanel( 'article' ); }, true ), button( 'Cómo usar', function () { openPanel( 'help' ); }, true ) );
-        var teaser = element( 'p', 'gw-dock-teaser' );
+        var teaser = element( 'button', 'gw-dock-teaser' ); teaser.type = 'button'; teaser.setAttribute( 'aria-haspopup', 'dialog' );
         dock.append( header, teaser, content ); document.body.append( dock );
         guide.mountDock( content, teaser );
-        content.append( actions, element( 'p', 'gw-dock-note', 'La orientación es preparada; las respuestas del modelo se marcan como IA. La conversación se conserva sólo mientras esta página esté abierta.' ) );
+        content.append( actions, element( 'p', 'gw-dock-note', 'Los consejos de uso son preparados. El modelo local responde cuando preguntas e inicias sesión, con fuentes para revisar. Conversación sólo en esta página.' ) );
         var nativeHeader = document.querySelector( '.vector-header-container, .citizen-header' ), readingArea = document.querySelector( '.mw-page-container, .citizen-page-container' );
         if ( nativeHeader && readingArea ) { document.body.classList.add( 'gw-layout-ready' ); }
         setCompact();

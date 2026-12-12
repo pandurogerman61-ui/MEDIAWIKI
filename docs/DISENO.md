@@ -27,6 +27,12 @@ Que la tarjeta permanezca visible no provoca generación continua. La búsqueda,
 
 La comprobación de disponibilidad no garantiza la exactitud de una respuesta. Si el modelo no está disponible, la tarjeta lo indica y mantiene accesible la orientación preparada. El funcionamiento local requiere los servicios iniciados en el equipo.
 
+La interacción contextual se reforzó el 12 de diciembre de 2026: los mensajes se presentan en una tarjeta con el paso actual, enlaces útiles, aviso de nuevo consejo y hasta tres indicaciones anteriores en memoria. Se actualizan al buscar, filtrar, seleccionar un archivo, entrar al editor, preparar un tema y consultar el historial o las diferencias. Cuando la búsqueda real no tiene resultados se ofrece quitar filtros o probar otras palabras, sin inventar coincidencias.
+
+Cada evento de foco se aconseja una sola vez por página. Se pueden ocultar los mensajes o pausar su aparición; la preferencia de pausa se conserva en la sesión del navegador. Las preguntas y los consejos anteriores no se guardan en ese almacenamiento. Un nuevo consejo desplaza únicamente el panel de ayuda hasta su comienzo, sin mover la lectura ni quitar el foco del campo de trabajo. La animación breve respeta movimiento reducido.
+
+En pantallas pequeñas, la barra compacta muestra el mensaje y abre el asistente con el mismo contexto. En ventanas muy bajas se conserva el acceso por su cabecera, dejando espacio de lectura. No se abren ventanas de ayuda espontáneamente ni se realizan llamadas generativas al navegar. La generación sigue requiriendo una pregunta explícita, sesión y permisos.
+
 ## Referencias y fotografías
 
 Citizen y Tabler son las bases actuales; GitBook, Discourse y Perplexity se consultaron como referencias de lectura, conversaciones y consultas con fuentes. No se copiaron sus servicios ni sus interfaces propietarias. La segunda imagen proporcionada por el usuario orientó el uso de naturaleza y aventura. La referencia anterior Places de uiCookies no se instaló.

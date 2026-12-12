@@ -6,6 +6,8 @@ Plataforma académica para **Amazonía Expediciones S.A.C., empresa ficticia**, 
 
 GuíaIA saluda, orienta según la página y la acción, permite preguntar directamente y conserva herramientas del editor y moderación previa. Los consejos y la búsqueda son funciones por reglas; las respuestas generadas y sus preguntas de seguimiento usan Qwen2.5 1.5B Instruct con Ollama local, con sesión y fuentes autorizadas. No requiere clave API ni cobro por consulta. Gemini queda como alternativa opcional. La conversación permanece sólo en memoria de la página abierta.
 
+Los consejos aparecen al buscar, filtrar, editar y preparar un tema, con un aviso de **Nuevo consejo** y opciones para continuar. En móvil, pulsa el mensaje de la barra de GuíaIA para abrirlo con su contexto. Puedes ocultar un consejo o pausarlos; repetir el foco en un campo no repite el mismo aviso. No se generan respuestas ni se publican cambios automáticamente.
+
 La interfaz utiliza **Citizen 3.25.2** como skin real de MediaWiki y plantillas Mustache para biblioteca, foros, comunidad, documentos y consultas. El panel administrativo adapta componentes de **Tabler 1.8.2**. Navegación adaptable, notificaciones Echo nativas y GuíaIA con espacio propio. Licencias e instalación: [docs/PLANTILLAS.md](docs/PLANTILLAS.md).
 
 ## Abrir en este equipo

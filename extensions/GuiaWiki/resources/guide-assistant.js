@@ -2,8 +2,9 @@
 ( function () {
     'use strict';
     mw.guiaWikiAssistant = { create:function ( ui ) {
-        var turns = [], views = [], nextId = 0, tipText, tipActions, teaser, lastTip = '';
-        var hints = true;
+        var turns = [], views = [], tipViews = [], nextId = 0, teaser, dock, badge, lastTip = '';
+        var hints = true, dismissed = false, unread = false, seen = new Set(), recent = [];
+        var currentTip = { text:'', actions:[], label:'' };
         try { hints = sessionStorage.getItem( 'gw-guide-hints' ) !== 'false'; } catch ( e ) { /* Preferencia opcional. */ }
         var rules = mw.guiaWikiGuide, e = ui.element;
         function actions( target, items ) {
@@ -13,12 +14,74 @@
                 else if ( item.href ) { var a = ui.safeLink( item.label, item.href ); a.className = 'gw-guide-link'; target.append( a ); }
             } );
         }
-        function setTip( text, items, automatic ) {
+        function renderHints() {
+            tipViews = tipViews.filter( function ( view ) { return view.card.isConnected; } );
+            tipViews.forEach( function ( view ) {
+                view.card.hidden = dismissed;
+                view.card.dataset.tip = currentTip.key || '';
+                view.label.textContent = currentTip.label || 'Para continuar';
+                if ( view.text.textContent !== currentTip.text ) { view.text.replaceChildren( e( 'span', '', currentTip.text ) ); }
+                actions( view.links, currentTip.actions );
+                view.pause.textContent = hints ? 'Pausar consejos' : 'Activar consejos';
+                view.pause.setAttribute( 'aria-pressed', String( hints ) );
+                view.history.hidden = recent.length === 0;
+                view.list.replaceChildren();
+                recent.forEach( function ( item ) { view.list.append( e( 'li', '', item ) ); } );
+            } );
+            if ( teaser ) {
+                teaser.textContent = dismissed ? '¿Necesitas ayuda? Pregúntame o continúa con tu tarea.' : currentTip.text;
+                teaser.setAttribute( 'aria-label', 'Abrir GuíaIA: ' + teaser.textContent );
+            }
+            if ( badge ) { badge.hidden = !unread || dismissed; }
+            if ( dock ) { dock.classList.toggle( 'has-new-tip', unread && !dismissed ); }
+        }
+        function setTip( text, items, automatic, key, label ) {
             if ( automatic && !hints ) { return; }
-            if ( text === lastTip ) { return; }
+            if ( text === lastTip || ( key && seen.has( key ) ) ) { return; }
+            if ( key ) { seen.add( key ); }
+            if ( lastTip ) { recent.unshift( lastTip ); recent = recent.slice( 0, 3 ); }
             lastTip = text;
-            if ( tipText ) { tipText.textContent = text; actions( tipActions, items ); }
-            if ( teaser ) { teaser.textContent = text; }
+            currentTip = { text:text, actions:items || [], label:label || 'Para continuar', key:key };
+            dismissed = false; unread = !!automatic; renderHints();
+            // Desplaza sólo la ayuda: el nuevo consejo sigue visible sin mover la lectura ni el foco.
+            if ( automatic && dock && !dock.classList.contains( 'is-collapsed' ) ) { dock.scrollTop = 0; }
+        }
+        function mountHint( container ) {
+            var card = e( 'section', 'gw-guide-tip' ), heading = e( 'div', 'gw-tip-heading' );
+            var label = e( 'strong' ), text = e( 'p', 'gw-tip-message' ), links = e( 'div', 'gw-guide-links' );
+            var hide = ui.button( '×', function () {
+                dismissed = true; unread = false; renderHints();
+                var next = container.querySelector( '.gw-composer textarea:not(:disabled)' ) || document.querySelector( '#gw-dialog[open] .gw-dialog-header button' ) || dock.querySelector( '.gw-launcher' );
+                if ( next ) { next.focus(); }
+            }, true );
+            hide.className = 'gw-tip-dismiss'; hide.setAttribute( 'aria-label', 'Ocultar este consejo' );
+            heading.append( label, hide );
+            // Sólo la tarjeta visible anuncia el consejo; la copia en el dock queda inerte al abrir un diálogo.
+            text.setAttribute( 'role', 'status' ); text.setAttribute( 'aria-atomic', 'true' );
+            var pause = ui.button( '', function () {
+                hints = !hints;
+                try { sessionStorage.setItem( 'gw-guide-hints', String( hints ) ); } catch ( error ) { /* Preferencia opcional. */ }
+                renderHints();
+            }, true ); pause.className += ' gw-guide-pause';
+            var history = e( 'details', 'gw-tip-history' ), list = e( 'ul' );
+            history.append( e( 'summary', '', 'Consejos anteriores' ), list );
+            card.append( heading, text, links, e( 'small', 'gw-reply-kind', 'Guía de uso · consejo preparado' ), history, pause );
+            container.prepend( card );
+            tipViews.push( { card:card, label:label, text:text, links:links, pause:pause, history:history, list:list } );
+            renderHints();
+        }
+        function tool( mode ) {
+            var tips = {
+                search:[ 'Al buscar', 'Cuéntame qué necesitas encontrar. Buscar consulta los artículos publicados; después puedes abrir una fuente o pedir una respuesta con IA.', [] ],
+                create:[ 'Vamos a preparar tu artículo', 'Elige un título claro. Abrir el editor todavía no publica nada: después debes redactar, previsualizar y confirmar.', [] ],
+                topic:[ 'Vamos a abrir un tema', 'Resume tu pregunta en el título y revisa si ya existe una conversación parecida. El editor te permitirá revisar antes de publicar.', [] ],
+                article:[ 'Te ayudo con este contenido', document.querySelector( '#wpTextbox1' ) ? 'Puedo ayudarte a revisar tu borrador. Elige una herramienta en el editor; cualquier reemplazo requiere tu confirmación y publicar sigue siendo tu decisión.' : 'Puedes pedirme un resumen o una explicación de este artículo. Revisa las fuentes y compara sus revisiones en el historial.', [] ]
+            };
+            if ( tips[ mode ] ) { var tip = tips[ mode ]; setTip( tip[ 1 ], tip[ 2 ], true, 'tool:' + mode, tip[ 0 ] ); }
+            dismissed = false; unread = false; renderHints();
+        }
+        function searchResult( items ) {
+            setTip( items.length ? 'Ya tienes artículos relacionados. Abre una fuente para leerla; si iniciaste sesión, también puedes consultar sus contenidos con IA.' : 'No encontré coincidencias. Prueba menos palabras, el nombre de un destino o un tema como flora y fauna.', items.length ? [ { label:'Abrir «' + items[ 0 ].title + '»', href:items[ 0 ].url } ] : [], true, null, items.length ? 'Encontramos por dónde empezar' : 'Probemos otra búsqueda' );
         }
         function refresh() {
             views = views.filter( function ( view ) { return view.container.isConnected; } );
@@ -86,6 +149,7 @@
                 transcript.replaceChildren(); turns.forEach( function ( turn ) { transcript.append( renderTurn( turn ) ); } );
                 var busy = ui.isPending() || turns.some( function ( turn ) { return turn.kind === 'loading'; } );
                 submit.disabled = busy; reset.disabled = busy; input.disabled = busy;
+                reset.hidden = turns.length === 0;
                 var intro = container.querySelector( '.gw-conversation-intro' ); if ( intro ) { intro.hidden = turns.length > 0; }
                 if ( mode === 'dock' && transcript.lastElementChild ) {
                     transcript.scrollTop += transcript.lastElementChild.getBoundingClientRect().top - transcript.getBoundingClientRect().top;
@@ -97,33 +161,34 @@
         }
         function mountDock( container, preview ) {
             var name = mw.config.get( 'wgUserName' );
+            teaser = preview; dock = container.closest( '.gw-assistant' );
+            badge = e( 'span', 'gw-tip-badge', 'Nuevo consejo' ); badge.hidden = true;
+            dock.querySelector( '.gw-guide-identity' ).append( badge );
+            teaser.addEventListener( 'click', function () { ui.openPanel( 'ask' ); } );
+            var current = rules.context(); setTip( current.message, current.actions, false, 'page', 'Te acompaño en ' + current.name );
+            mountHint( container );
             container.prepend( e( 'p', 'gw-guide-greeting', name ? 'Hola, ' + name + '. ¿Cómo te va?' : 'Hola, ¿cómo te va? Soy GuíaIA.' ) );
-            var tip = e( 'section', 'gw-guide-tip' ); tip.append( e( 'span', 'gw-reply-kind', 'Orientación de esta página' ) );
-            tipText = e( 'p' ); tipText.setAttribute( 'aria-live', 'polite' ); tipActions = e( 'div', 'gw-guide-links' ); tip.append( tipText, tipActions ); container.append( tip );
-            teaser = preview; var current = rules.context(); setTip( current.message, current.actions );
             mount( container, 'dock' );
-            var pause = ui.button( hints ? 'Pausar consejos' : 'Activar consejos', function () {
-                hints = !hints; pause.textContent = hints ? 'Pausar consejos' : 'Activar consejos'; pause.setAttribute( 'aria-pressed', String( hints ) );
-                try { sessionStorage.setItem( 'gw-guide-hints', String( hints ) ); } catch ( e ) { /* Preferencia opcional. */ }
-            }, true ); pause.className += ' gw-guide-pause'; pause.setAttribute( 'aria-pressed', String( hints ) ); container.append( pause );
         }
         function observe() {
             document.addEventListener( 'focusin', function ( event ) {
                 var node = event.target;
-                if ( node.matches( '#wpTextbox1' ) ) { setTip( 'Escribe el borrador con tus propias palabras y añade fuentes. Puedo ayudarte a revisarlo; antes de publicar, mira la previsualización.', [], true ); }
-                else if ( node.matches( '.gw-filter-form input' ) ) { setTip( 'Este campo filtra por el título o nombre. Escribe unas palabras y pulsa Buscar o Aplicar filtros.', [], true ); }
-                else if ( node.matches( '.gw-filter-form select' ) ) { setTip( 'Elige una categoría para acotar los artículos y confirma Aplicar filtros. Puedes volver a Todas las categorías.', [], true ); }
-                else if ( node.matches( 'input[type=file]' ) ) { setTip( 'Antes de seleccionar un archivo, comprueba si debe ser público o privado y quién debe poder consultarlo.', [], true ); }
-                else if ( node.matches( '#gw-query, #searchInput, .citizen-command-palette input' ) ) { setTip( 'Prueba con un nombre, por ejemplo Lago Sandoval, o con un tema. Los enlaces del resultado abren las fuentes de la wiki.', [], true ); }
+                if ( node.matches( '#wpTextbox1' ) ) { setTip( 'Escribe el borrador con tus propias palabras y añade fuentes. Puedo ayudarte a revisarlo; antes de publicar, mira la previsualización.', [ { label:'Revisar mi borrador', mode:'article' } ], true, 'focus:editor', 'Estoy contigo en el editor' ); }
+                else if ( node.matches( '.gw-filter-form input' ) ) { setTip( 'Este campo filtra por el título o nombre. Escribe unas palabras y pulsa Buscar o Aplicar filtros.', [], true, 'focus:filter', 'Vamos a encontrarlo' ); }
+                else if ( node.matches( '.gw-filter-form select' ) ) { setTip( 'Elige una categoría para acotar los artículos y confirma Aplicar filtros. Puedes volver a Todas las categorías.', [], true, 'focus:category', 'Acotemos los resultados' ); }
+                else if ( node.matches( 'input[type=file]' ) ) { setTip( 'Antes de seleccionar un archivo, comprueba si debe ser público o privado y quién debe poder consultarlo.', [ { label:'Documentos privados', href:ui.url( 'Especial:DocumentosPrivados' ) } ], true, 'focus:file', 'Te ayudo a compartir con cuidado' ); }
+                else if ( node.matches( '#gw-query, #searchInput, #gw-assistant-query, .citizen-command-palette input' ) ) { setTip( 'Prueba con un nombre, por ejemplo Lago Sandoval, o con un tema. Los enlaces del resultado abren las fuentes de la wiki.', [], true, 'focus:search', '¿Qué quieres descubrir?' ); }
             } );
             document.addEventListener( 'click', function ( event ) {
                 var node = event.target.closest( '[data-gw-action], #wpPreview, #wpSave, .gw-topic-reply' ); if ( !node ) { return; }
-                if ( node.id === 'wpPreview' ) { setTip( 'La previsualización te permite revisar el resultado sin publicarlo. Comprueba texto, enlaces y fuentes antes de guardar.', [], true ); }
-                else if ( node.id === 'wpSave' ) { setTip( 'MediaWiki comprobará permisos, sesión y lenguaje antes de guardar. Yo no publico cambios por mi cuenta.', [], true ); }
-                else if ( node.dataset.gwAction === 'create' || node.dataset.gwAction === 'topic' ) { setTip( 'Elige un título claro. Abrir el editor todavía no publica nada: después debes previsualizar y confirmar.', [], true ); }
-                else if ( node.classList.contains( 'gw-topic-reply' ) ) { setTip( 'Lee el contexto del tema y redacta una respuesta respetuosa. El editor te permite revisarla antes de publicar.', [], true ); }
+                if ( node.id === 'wpPreview' ) { setTip( 'La previsualización te permite revisar el resultado sin publicarlo. Comprueba texto, enlaces y fuentes antes de guardar.', [], true, 'click:preview', 'Revisemos antes de publicar' ); }
+                else if ( node.id === 'wpSave' ) { setTip( 'MediaWiki comprobará permisos, sesión y lenguaje antes de guardar. Yo no publico cambios por mi cuenta.', [], true, 'click:save', 'Antes de confirmar' ); }
+                else if ( node.classList.contains( 'gw-topic-reply' ) ) { setTip( 'Lee el contexto del tema y redacta una respuesta respetuosa. El editor te permite revisarla antes de publicar.', [], true, 'click:reply', 'Vamos a participar' ); }
+            } );
+            document.addEventListener( 'change', function ( event ) {
+                if ( event.target.matches( 'input[type=file]' ) && event.target.files.length ) { setTip( 'Ya seleccionaste un archivo. Revisa el nombre, la descripción y los permisos antes de confirmar la carga. El sistema todavía debe comprobarlo.', [], true, null, 'Antes de subirlo' ); }
             } );
         }
-        return { mount:mount, mountDock:mountDock, setTip:setTip, observe:observe, refresh:refresh };
+        return { mount:mount, mountDock:mountDock, mountHint:mountHint, tool:tool, searchResult:searchResult, setTip:setTip, observe:observe, refresh:refresh };
     } };
 }() );

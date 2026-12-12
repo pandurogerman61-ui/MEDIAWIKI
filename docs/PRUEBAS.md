@@ -16,6 +16,10 @@ La sintaxis Compose y los manifiestos de las seis imágenes están comprobados; 
 
 ## Evidencia disponible
 
+Tras mejorar la interacción del asistente el 12 de diciembre se ejecutó `node tests/assistant_browser.cjs`: diez grupos correctos. Incluye consejos proactivos, resultados reales, ausencia de inferencia automática, deduplicación del foco, pausa tras recargar, ocultación y reactivación, contexto de temas e historial, conservación del foco, móvil y movimiento reducido. Se comprobaron dos respuestas reales de Ollama con fuentes y seguimiento, y la recuperación ante un fallo de red provocado. Las estadísticas nativas antes y después fueron iguales; no se guardaron artículos ni documentos. Informe: [assistant-results.json](evidencias/assistant-results.json); captura: [asistente-proactivo.png](evidencias/asistente-proactivo.png).
+
+Con los cambios finales también se repitió `node tests/responsive_browser.cjs`: diez grupos y 42 estados correctos, incluyendo ventanas bajas, orientación horizontal, texto al 200% y áreas equivalentes a zoom de 80% a 400%. No se automatizó el zoom nativo. Informe: [responsive-results.json](evidencias/responsive-results.json). La auditoría fechada anterior conserva sus propias evidencias.
+
 La verificación utiliza una instalación real de MediaWiki 1.43.13 con MariaDB 11.4.14 y PHP 8.3.37. Las pruebas de integración iniciales se ejecutaron el 6 de diciembre de 2026 y las de IA local el 7. Los recorridos de plantillas Citizen y adaptación corresponden al 9 de diciembre. Los archivos de evidencia conservan los resultados observados; el estado más reciente se registra en PROGRESS.md.
 
 | Prueba | Evidencia | Alcance |

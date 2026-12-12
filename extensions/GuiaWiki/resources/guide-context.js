@@ -10,6 +10,10 @@
         var result = { name:'la página', message:'Puedo ayudarte a encontrar información, entender esta página o preparar un aporte.', actions:[ action( 'Buscar información', 'search' ), action( 'Cómo usar GuíaWiki', 'help' ) ] };
         if ( document.querySelector( '#wpTextbox1' ) ) {
             result = { name:'el editor', message:'Aquí preparas tu aporte. Escribe, revisa las fuentes y usa «Mostrar previsualización» antes de confirmar «Guardar cambios».', actions:[ action( 'Revisar mi borrador', 'article' ), link( 'Guía de edición', 'Ayuda:Publicar conocimientos' ) ] };
+        } else if ( mw.config.get( 'wgAction' ) === 'history' ) {
+            result = { name:'el historial', message:'Aquí ves quién cambió el artículo y cuándo. Selecciona dos revisiones para compararlas. Consultar una versión no modifica lo publicado.', actions:[ { label:'Leer el artículo actual', href:mw.util.getUrl( title ) } ] };
+        } else if ( document.querySelector( '#mw-diff-ntitle1, .diff' ) ) {
+            result = { name:'la comparación de versiones', message:'Los colores muestran qué se añadió o quitó entre estas revisiones. Revisa el contexto antes de deshacer un cambio; restaurar requiere confirmar en MediaWiki.', actions:[ { label:'Ver historial completo', href:mw.util.getUrl( title, { action:'history' } ) } ] };
         } else if ( body.classList.contains( 'gw-module-foros' ) || /^Comunidad\//.test( mw.config.get( 'wgTitle' ) || '' ) || body.classList.contains( 'gw-forums' ) ) {
             result = { name:'los foros', message:'Aquí puedes leer experiencias, participar en un tema o abrir una conversación. ¿Buscas un tema o quieres compartir una pregunta?', actions:[ action( 'Abrir un tema', 'topic' ), link( 'Ver conversaciones', 'Especial:GuiaWiki/foros' ) ] };
         } else if ( body.classList.contains( 'gw-module-wiki' ) || body.classList.contains( 'gw-module-naturaleza' ) || mw.config.get( 'wgNamespaceNumber' ) === 14 ) {
@@ -30,6 +34,10 @@
             result.message = 'Revisa los títulos y fragmentos de los resultados. Si no encuentras lo que buscas, prueba con el nombre de un destino o un tema más concreto.';
         } else if ( body.classList.contains( 'gw-module-inicio' ) || body.classList.contains( 'gw-module-ayuda' ) ) {
             result = { name:'GuíaWiki', message:'¿Qué buscas en específico? Puedo orientarte por la wiki, encontrar artículos y ayudarte a preparar un aporte.', actions:[ link( 'Explorar la wiki', 'Especial:GuiaWiki/wiki' ), action( 'Compartir un conocimiento', 'create' ) ] };
+        }
+        if ( document.querySelector( '.gw-filter-form' ) && document.querySelector( '.gw-library-results .gw-empty, .gw-profile-grid .gw-empty' ) ) {
+            result.message = 'Esta búsqueda no tiene coincidencias. Prueba menos palabras o quita los filtros para volver a explorar. No necesitas crear una página para cambiar la búsqueda.';
+            result.actions = [ { label:'Quitar filtros', href:mw.util.getUrl( mw.config.get( 'wgPageName' ) ) } ];
         }
         if ( mw.config.get( 'guiaWikiReadOnlyPreview' ) ) {
             result.actions = result.actions.filter( function ( item ) { return !item.mode || [ 'search', 'help', 'article' ].indexOf( item.mode ) !== -1; } );
