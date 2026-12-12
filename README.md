@@ -8,7 +8,7 @@ La interfaz utiliza **Citizen 3.25.2** como skin real de MediaWiki y plantillas 
 
 ## Abrir en este equipo
 
-Abre **main.py** en tu editor y pulsa **Run / Ejecutar archivo de Python**. También puedes hacer doble clic en **Iniciar.cmd**. Inicia MariaDB, Ollama, el antivirus, el backend y MediaWiki, y abre:
+Abre **main.py** en tu editor y pulsa **Run / Ejecutar archivo de Python**. También puedes hacer doble clic en **accesos/Iniciar.cmd**. Inicia MariaDB, Ollama, el antivirus, el backend y MediaWiki, y abre:
 
 <http://localhost:8080/index.php?title=Especial:GuiaWiki>
 
@@ -22,13 +22,26 @@ python main.py
 
 La cuenta administradora está indicada por `WIKI_ADMIN` y su contraseña por `WIKI_ADMIN_PASSWORD` en el archivo local `.env`. Los accesos de los ocho perfiles ficticios están en `.runtime/demo-credentials.json`. No compartas estos archivos ni las copias de seguridad. No hay una contraseña pública predeterminada.
 
-Para que un compañero en otra red vea una **vista de sólo lectura**, ejecuta **Compartir.cmd** o abre **compartir.py** y pulsa Run. Obtendrás un enlace HTTPS temporal y gratuito. Se cierra con **Dejar-de-compartir.cmd**. Requiere mantener el equipo encendido; cualquier persona con el enlace puede ver el contenido público. Detalles: [docs/COMPARTIR.md](docs/COMPARTIR.md).
+Para que un compañero en otra red vea una **vista de sólo lectura**, ejecuta `python main.py share` o **accesos/Compartir.cmd**. Obtendrás un enlace HTTPS temporal y gratuito. Se cierra con `python main.py unshare` o **accesos/Dejar-de-compartir.cmd**. Requiere mantener el equipo encendido; cualquier persona con el enlace puede ver el contenido público. Detalles: [docs/COMPARTIR.md](docs/COMPARTIR.md).
 
-Para detener los servicios propios sin borrar datos, usa **Detener.cmd** o:
+Para detener los servicios propios sin borrar datos, usa **accesos/Detener.cmd** o:
 
 ```powershell
 python main.py stop
 ```
+
+Todas las operaciones se ejecutan desde el mismo archivo:
+
+| Operación | Comando |
+| --- | --- |
+| Iniciar y abrir el portal | `python main.py` |
+| Detener sin borrar datos | `python main.py stop` |
+| Consultar servicios | `python main.py status` |
+| Compartir una vista temporal | `python main.py share` |
+| Cerrar el enlace temporal | `python main.py unshare` |
+| Consultar el enlace | `python main.py share-status` |
+| Instalar la IA local | `python main.py install-ai` |
+| Instalar en un equipo nuevo | `python main.py setup` |
 
 La primera instalación en otro Windows requiere Python 3.11.8 o posterior, acceso a los servidores oficiales y el runtime de Visual C++ compatible con PHP:
 
@@ -61,7 +74,7 @@ El estado y los límites de las verificaciones están en [PROGRESS.md](PROGRESS.
 
 ## IA gratuita sin clave
 
-La opción seleccionada es **Qwen2.5 1.5B Instruct con Ollama local**. Usa **Instalar-IA.cmd** para descargar el motor y el modelo oficiales verificados; después inicia con **Iniciar.cmd**. La instalación conserva las contraseñas existentes y configura `AI_PROVIDER=ollama`, `AI_MODEL=qwen2.5:1.5b` y `AI_ALLOW_EXTERNAL=false`. Se usa CPU en este entorno. No necesitas rellenar `AI_API_KEY`.
+La opción seleccionada es **Qwen2.5 1.5B Instruct con Ollama local**. Usa `python main.py install-ai` o **accesos/Instalar-IA.cmd** para descargar el motor y el modelo oficiales verificados; después inicia con **main.py**. La instalación conserva las contraseñas existentes y configura `AI_PROVIDER=ollama`, `AI_MODEL=qwen2.5:1.5b` y `AI_ALLOW_EXTERNAL=false`. Se usa CPU en este entorno. No necesitas rellenar `AI_API_KEY`.
 
 Consulta [docs/IA_LOCAL.md](docs/IA_LOCAL.md) para recursos, límites y Docker. `python scripts/verify-local-ai.py` prueba cinco operaciones reales a través de MediaWiki y registra la evidencia sólo si todas responden. Las consultas usan el equipo encendido; alojar el proyecto para funcionar sin la laptop requiere un servidor independiente y comprobar sus recursos.
 
@@ -72,7 +85,7 @@ Si prefieres cambiar a una API externa, el adaptador Gemini admite `gemini-3.5-f
 1. Crea o selecciona una clave del proyecto correspondiente en Google AI Studio. Para mantener la prueba sin cargos, comprueba que tu proyecto y modelo usan la cuota gratuita y no habilites facturación de pago sin autorizarla.
 2. Edita **solamente en tu equipo** el archivo `.env` y completa `AI_API_KEY`. No pegues la clave en artículos, capturas, JavaScript ni Git.
 3. Cambia `AI_PROVIDER`, `AI_MODEL` y `AI_ALLOW_EXTERNAL=true` únicamente si eliges esta alternativa. La configuración actual mantiene el envío externo deshabilitado. Usa exclusivamente una clave de un proyecto gratuito. En documentos privados, cada resumen pide además confirmar el procesamiento de su texto.
-4. Reinicia con `Detener.cmd` e `Iniciar.cmd` para cargar las variables.
+4. Reinicia con `python main.py stop` y `python main.py` para cargar las variables.
 5. Inicia sesión, abre un artículo y selecciona **Resumir**. Comprueba una respuesta real, sus fuentes y las limitaciones antes de declarar activada GuíaIA.
 
 Configuración relevante, sin una clave real:
@@ -119,7 +132,22 @@ El presupuesto es **cero**. La ruta preparada utiliza una VM Oracle Always Free 
 
 ## Orden y mantenimiento
 
-El código se organiza en `extensions/GuiaWiki`, `ai-service`, `config`, `antivirus` y `deploy`. Los datos de demostración están en `data`, las herramientas en `scripts`, las pruebas en `tests` y los manuales y evidencias en `docs`. `.runtime` contiene exclusivamente la instalación local y sus datos; `backups` conserva los respaldos. El plan y el estado real están en PLAN.md y PROGRESS.md.
+La raíz conserva `main.py`, la configuración Docker, las reglas, la licencia, el README y el registro de progreso. Los accesos para doble clic están agrupados en `accesos/`; el plan y los manuales se encuentran desde el [índice de documentación](docs/README.md).
+
+| Carpeta | Contenido |
+| --- | --- |
+| `accesos/` | Iniciar, detener, compartir e instalar IA con doble clic |
+| `extensions/GuiaWiki/` | Interfaz y funciones propias de MediaWiki |
+| `ai-service/` y `antivirus/` | Servicios de IA, PDF y análisis de archivos |
+| `config/` y `deploy/` | Configuración y despliegue |
+| `data/` | Datos ficticios iniciales |
+| `scripts/` | Instalación, mantenimiento y respaldos |
+| `tests/` | Comprobaciones automatizadas |
+| `docs/` | Manuales, plan, licencias de terceros y evidencias |
+| `.runtime/` | Instalación local, dependencias y datos persistentes; ignorada por Git |
+| `backups/` | Copias de seguridad privadas; ignoradas por Git |
+
+El plan está en [docs/PLAN.md](docs/PLAN.md) y el estado real en [PROGRESS.md](PROGRESS.md).
 
 `python -B scripts/cleanup.py` muestra cachés, instaladores ya utilizados y auxiliares que se pueden retirar. Con los servicios detenidos, `python -B scripts/cleanup.py --apply` aplica esa limpieza y compara las huellas de los datos antes y después. Conserva base, documentos, credenciales, componentes instalados y respaldos. Los paquetes de código se generan en una única ruta: `.runtime/packages/guiawiki-source.tar.gz`, sin secretos ni datos.
 

@@ -61,7 +61,7 @@ En Linux, programa un respaldo diario de MariaDB y del volumen `uploads` durante
 
 La restauración reemplaza datos. El script exige seleccionar la copia y confirmar expresamente el reemplazo, y crea otra copia antes de importar. Mantén el servicio web detenido y MariaDB disponible.
 
-Después de `Detener.cmd`, inicia únicamente la instancia de base de datos propia:
+Después de `accesos/Detener.cmd`, inicia únicamente la instancia de base de datos propia:
 
 ```powershell
 python -c "import sys; sys.path.insert(0,'scripts'); import local; local.database(local.configuration())"

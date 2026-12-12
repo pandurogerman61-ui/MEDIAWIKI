@@ -1,20 +1,20 @@
 # Compartir una vista temporal por internet
 
-Para que un compañero en otra red vea el proyecto, ejecuta **Compartir.cmd** o abre **compartir.py** y pulsa Run. También puedes ejecutar:
+Para que un compañero en otra red vea el proyecto, ejecuta **accesos/Compartir.cmd** o, desde la raíz del proyecto:
 
 ```powershell
-python compartir.py
+python main.py share
 ```
 
 El lanzador muestra una dirección HTTPS aleatoria de `trycloudflare.com`. Copia esa dirección y envíasela tú a tu compañero. Cualquier persona que tenga el enlace puede consultar el contenido público. La vista permite leer y buscar; no permite iniciar sesión, registrar cuentas, editar, subir archivos ni generar respuestas de IA. GuíaIA conserva la búsqueda y la orientación preparadas para visitantes. Los documentos privados siguen bloqueados.
 
-Mantén la laptop encendida, conectada a internet y con los procesos activos. Cerrar la ventana después de que aparezca el enlace no detiene los servicios. Para cerrar únicamente el acceso externo, ejecuta **Dejar-de-compartir.cmd** o:
+Mantén la laptop encendida, conectada a internet y con los procesos activos. Cerrar la ventana después de que aparezca el enlace no detiene los servicios. Para cerrar únicamente el acceso externo, ejecuta **accesos/Dejar-de-compartir.cmd** o:
 
 ```powershell
-python compartir.py stop
+python main.py unshare
 ```
 
-`python compartir.py status` muestra si sigue activo. **Detener.cmd** / `python main.py stop` también detienen el túnel junto con el resto del sistema. Si vuelves a compartir después de detenerlo, se genera una dirección distinta. No es una publicación permanente ni funciona con el equipo apagado.
+`python main.py share-status` muestra si sigue activo. **accesos/Detener.cmd** / `python main.py stop` también detienen el túnel junto con el resto del sistema. Si vuelves a compartir después de detenerlo, se genera una dirección distinta. No es una publicación permanente ni funciona con el equipo apagado.
 
 ## Servicio y coste
 

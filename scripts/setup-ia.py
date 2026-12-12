@@ -88,7 +88,7 @@ def main():
     next_env = local.ROOT/".env.ai-tmp"
     next_env.write_text("\n".join(lines)+"\n",encoding="utf-8")
     next_env.replace(env_file)
-    print("IA local instalada y configurada. Reinicia GuíaWiki con Detener.cmd e Iniciar.cmd.", flush=True)
+    print("IA local instalada y configurada. Reinicia GuíaWiki con python main.py stop y python main.py.", flush=True)
 
 
 if __name__ == "__main__":

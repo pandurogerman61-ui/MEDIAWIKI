@@ -4,7 +4,7 @@ Gemini es opcional. La opción elegida es **Qwen2.5 1.5B Instruct**, ejecutado m
 
 ## Instalación y uso en Windows
 
-Ejecuta **Instalar-IA.cmd** o `python scripts/setup-ia.py`. Descarga Ollama portátil 0.40.21 (aproximadamente 1,7 GB) y Qwen2.5 1.5B cuantizado (aproximadamente 986 MB). Se verifican el SHA256 oficial del motor y las partes del modelo; todo queda en `.runtime`, fuera de Git. Reserva al menos 10 GB libres para descarga, extracción y modelo. No registra servicios de Windows ni cambia el MySQL existente.
+Ejecuta **accesos/Instalar-IA.cmd** o `python main.py install-ai`. Descarga Ollama portátil 0.40.21 (aproximadamente 1,7 GB) y Qwen2.5 1.5B cuantizado (aproximadamente 986 MB). Se verifican el SHA256 oficial del motor y las partes del modelo; todo queda en `.runtime`, fuera de Git. Reserva al menos 10 GB libres para descarga, extracción y modelo. No registra servicios de Windows ni cambia el MySQL existente.
 
 La descarga del modelo utiliza fragmentos reanudables de 4 MB. Si se interrumpe, vuelve a ejecutar el instalador: conserva los fragmentos y comprueba el SHA256 completo antes de activar el modelo. La selección de IPv4 se limita al proceso de descarga y no cambia la red de Windows.
 
@@ -19,7 +19,7 @@ AI_TIMEOUT=85
 OLLAMA_NUM_GPU=0
 ```
 
-`AI_API_KEY` no es necesario. Reinicia con **Detener.cmd** e **Iniciar.cmd** si la aplicación estaba abierta. El arranque inicia el proceso local oculto de Ollama y el apagado detiene los servicios propios. La API del modelo escucha únicamente en la interfaz local. `OLLAMA_NO_CLOUD=1` deshabilita los modelos alojados por Ollama; el backend también rechaza nombres terminados en `:cloud`. No existe cambio automático a una API de pago.
+`AI_API_KEY` no es necesario. Reinicia con **accesos/Detener.cmd** e **accesos/Iniciar.cmd** si la aplicación estaba abierta. El arranque inicia el proceso local oculto de Ollama y el apagado detiene los servicios propios. La API del modelo escucha únicamente en la interfaz local. `OLLAMA_NO_CLOUD=1` deshabilita los modelos alojados por Ollama; el backend también rechaza nombres terminados en `:cloud`. No existe cambio automático a una API de pago.
 
 Se utiliza el modelo oficial con su plantilla de instrucciones, sin alias ni cambios en sus pesos. Qwen3 4B fue evaluado y descartado; su modelo y los fragmentos duplicados se retiraron en la limpieza autorizada. La opción seleccionada es más ligera y no utiliza modo de razonamiento. Se usa `OLLAMA_NUM_GPU=0` para ejecutar en CPU; no se modificaron los controladores. Cualquier cambio de modelo o GPU requiere una nueva prueba real.
 

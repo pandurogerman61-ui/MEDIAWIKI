@@ -148,7 +148,7 @@ def start():
         STATE.write_text(json.dumps({"origin":origin,"readonly":True,"log":str(log.relative_to(local.ROOT)),"version":"2026.12.0"},indent=2),encoding="utf-8")
         print("Comparte este enlace: " + origin, flush=True)
         print("Cualquier persona con el enlace puede ver el contenido público. Mantén este equipo encendido y conectado.", flush=True)
-        print("Para cerrarlo: python compartir.py stop", flush=True)
+        print("Para cerrarlo: python main.py unshare", flush=True)
         return origin
     except BaseException:
         if process.poll() is None:

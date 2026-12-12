@@ -143,13 +143,13 @@ Antes de comenzar:
 Crear los archivos:
 
 - AGENTS.md
-- PLAN.md
+- docs/PLAN.md
 - PROGRESS.md
 - README.md
 
 AGENTS.md debe conservar las reglas generales del proyecto.
 
-PLAN.md debe contener las etapas de implementación.
+docs/PLAN.md debe contener las etapas de implementación.
 
 PROGRESS.md debe registrar las tareas completadas, pendientes, bloqueadas, resultados y evidencias.
 

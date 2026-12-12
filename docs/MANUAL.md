@@ -2,7 +2,7 @@
 
 ## Entrada y cuentas
 
-Abre `main.py` y pulsa Run en el editor, o ejecuta `Iniciar.cmd`. Se iniciarán los servicios y se abrirá el portal. El menú de MediaWiki permite registrarse, iniciar sesión y cerrar sesión. Esta demostración admite registro de cuentas de guía; en una instalación empresarial se debe decidir el proceso de admisión antes de publicarla.
+Abre `main.py` y pulsa Run en el editor, o ejecuta `accesos/Iniciar.cmd`. Se iniciarán los servicios y se abrirá el portal. El menú de MediaWiki permite registrarse, iniciar sesión y cerrar sesión. Esta demostración admite registro de cuentas de guía; en una instalación empresarial se debe decidir el proceso de admisión antes de publicarla.
 
 El administrador y su contraseña aleatoria se conservan en `.env`; los perfiles ficticios y sus contraseñas aleatorias están en `.runtime/demo-credentials.json`. Una captura de esos archivos revelaría accesos. Los perfiles iniciales usan nombres terminados en Demo y se identifican como ficticios.
 

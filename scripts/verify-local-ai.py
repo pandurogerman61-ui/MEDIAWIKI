@@ -12,7 +12,7 @@ if env.get("AI_PROVIDER") != "ollama" or env.get("AI_ALLOW_EXTERNAL", "false") !
 with urllib.request.urlopen("http://127.0.0.1:8091/health", timeout=5) as response:
     health = json.load(response)
 if not health.get("ready"):
-    raise SystemExit("El modelo local no está disponible. Ejecuta Instalar-IA.cmd e Iniciar.cmd.")
+    raise SystemExit("El modelo local no está disponible. Ejecuta python main.py install-ai y python main.py.")
 sys.path.insert(0, str(local.ROOT/"tests"))
 import integration
 
