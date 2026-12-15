@@ -359,3 +359,11 @@ Se habilitó la lectura, búsqueda y edición anónima de artículos y conversac
 Se retiraron de la barra lateral personalizada los enlaces «Mi perfil» y «Configuración»; no se deshabilitaron las páginas nativas de MediaWiki. La guía y las pruebas describen el alcance local y el valor seguro por defecto para Docker.
 
 Verificación real: `php -l extensions/GuiaWiki/includes/Navigation.php` pasó. Pasaron los casos de integración `test_01`, `test_02`, `test_09` y `test_25`: navegación sin esos enlaces para visitantes y cuentas, lectura/búsqueda pública, edición anónima sin crear una revisión ni publicar páginas, documentos privados inaccesibles, generación anónima denegada y edición de artículos aún restringida para cuentas normales. Se recargó la página real en el navegador y se confirmó la ausencia de ambos enlaces. No se ejecutó la suite completa.
+
+## Preparación y subida solicitada a GitHub — 15 de diciembre de 2026
+
+Se guardaron los cambios pendientes en el commit `4936ce8` y se integró el commit inicial de `origin/main` mediante `143a387`, conservando ambos historiales y el README completo del proyecto, sin forzar la rama remota. El destino es `https://github.com/pandurogerman61-ui/MEDIAWIKI.git`.
+
+Antes del envío se revisaron archivos versionables, exclusiones y formato: no se incluyeron `.env`, estado de ejecución, respaldos ni claves. La revisión de archivos encontró cero coincidencias con seis secretos locales; la revisión de 561 blobs del historial encontró cero coincidencias con 14 valores locales protegidos. No se repitieron pruebas funcionales para esta operación; las evidencias anteriores conservan sus fechas y alcance.
+
+El primer `git push` fue rechazado con HTTP 403: GitHub identifica la credencial activa como `German583-leg`, sin permiso de escritura en el repositorio de `pandurogerman61-ui`. El código está preparado localmente; la publicación sigue pendiente de autenticar una cuenta con acceso. Se inició el acceso oficial mediante Git Credential Manager, sin pedir ni registrar contraseñas o tokens.
