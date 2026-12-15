@@ -4,6 +4,28 @@ namespace GuiaWiki;
 use MediaWiki\MediaWikiServices;
 
 class Hooks {
+    public static function onSetupAfterCache(): void {
+        if ( defined( 'MW_ENTRY_POINT' ) && MW_ENTRY_POINT === 'load' && isset( $GLOBALS['guiaWikiResourceCacheEtag'] ) ) {
+            \MediaWiki\Context\RequestContext::getMain()->setRequest( new ResourceCacheRequest( $GLOBALS['guiaWikiResourceCacheEtag'] ) );
+        }
+    }
+
+    public static function onResourceLoaderRegisterModules( $loader ): void {
+        if ( isset( $GLOBALS['guiaWikiResourceCacheHeaders'] ) ) {
+            header_register_callback( static function (): void {
+                \MediaWiki\Request\HeaderCallback::callback();
+                ( $GLOBALS['guiaWikiResourceCacheHeaders'] )();
+            } );
+        }
+        $modules = \MediaWiki\Registration\ExtensionRegistry::getInstance()->getAttribute( 'ResourceModules' );
+        $definition = $modules['skins.citizen.icons'] ?? null;
+        if ( is_array( $definition ) && ( $definition['class'] ?? '' ) === \MediaWiki\ResourceLoader\OOUIIconPackModule::class ) {
+            // Adaptación mediante hook; no se edita Citizen ni el núcleo de MediaWiki.
+            $definition['class'] = CitizenIconsModule::class;
+            $loader->register( 'skins.citizen.icons', $definition );
+        }
+    }
+
     public static function onBeforePageDisplay( $out, $skin ): void {
         $out->addModules( 'ext.guiawiki' );
         // Hoja bloqueante en <head>: disponible antes de pintar, incluso sin JavaScript.
@@ -11,6 +33,11 @@ class Hooks {
         $out->addBodyClasses( 'gw-theme' );
         $out->addJsConfigVars( 'guiaWikiTerms', Moderation::TERMS );
         $out->addJsConfigVars( 'guiaWikiCanAI', $out->getUser()->isAllowed( 'guiaia' ) );
+        $user = $out->getUser();
+        $canCreateArticles = $user->isAllowed( 'guiawiki-admin' ) ||
+            ( !$user->isRegistered() && getenv( 'GUIAWIKI_ALLOW_ANONYMOUS_EDITS' ) === 'true' );
+        $out->addJsConfigVars( 'guiaWikiCanCreateArticles', $canCreateArticles );
+        $out->addJsConfigVars( 'guiaWikiCanUpload', $out->getUser()->isAllowed( 'upload' ) );
         $out->addJsConfigVars( 'guiaWikiReadOnlyPreview', (bool)getenv( 'GUIAWIKI_PUBLIC_PREVIEW_ORIGIN' ) );
         $out->addJsConfigVars( 'guiaWikiPublicRegistration', (bool)( $out->getConfig()->get( 'GroupPermissions' )['*']['createaccount'] ?? false ) );
         if ( $skin->getSkinName() === 'citizen' ) {
@@ -28,6 +55,20 @@ class Hooks {
                 'history'=>$out->getTitle()->getLocalURL( [ 'action'=>'history' ] )
             ] ) );
         }
+    }
+
+    public static function onGetUserPermissionsErrors( $title, $user, $action, &$result ): bool {
+        if ( !in_array( $action, [ 'create', 'edit' ], true ) || $user->isAllowed( 'guiawiki-admin' ) ) { return true; }
+        $namespace = $title->getNamespace();
+        if ( !$user->isRegistered() && getenv( 'GUIAWIKI_ALLOW_ANONYMOUS_EDITS' ) === 'true' && in_array( $namespace, [ NS_MAIN, NS_TALK ], true ) ) { return true; }
+        if ( $namespace === NS_TALK ) { return true; }
+        if ( $namespace === NS_USER ) {
+            $profile = \Title::makeTitle( NS_USER, $user->getName() );
+            if ( $title->getDBkey() === $profile->getDBkey() ) { return true; }
+        }
+        if ( $namespace === NS_PROJECT && $user->isAllowed( 'guiawiki-coordinate' ) ) { return true; }
+        $result = [ 'guiawiki-admin-edit-only' ];
+        return false;
     }
 
     public static function onEditFilterMergedContent( $context, $content, $status, $summary, $user, $minoredit ): bool {

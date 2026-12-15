@@ -10,7 +10,10 @@
   "AutoloadNamespaces": {"GuiaWiki\\": "includes/"},
   "MessagesDirs": {"GuiaWiki": ["i18n"]},
   "Hooks": {
+    "SetupAfterCache": "GuiaWiki\\Hooks::onSetupAfterCache",
+    "ResourceLoaderRegisterModules": "GuiaWiki\\Hooks::onResourceLoaderRegisterModules",
     "BeforePageDisplay": "GuiaWiki\\Hooks::onBeforePageDisplay",
+    "getUserPermissionsErrors": "GuiaWiki\\Hooks::onGetUserPermissionsErrors",
     "EditFilterMergedContent": "GuiaWiki\\Hooks::onEditFilterMergedContent",
     "MovePageCheckPermissions": "GuiaWiki\\Hooks::onMovePageCheckPermissions",
     "UploadVerifyUpload": "GuiaWiki\\Hooks::onUploadVerifyUpload",

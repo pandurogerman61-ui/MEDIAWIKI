@@ -6,7 +6,7 @@ MediaWiki es el sistema de información y autenticación. La extensión GuiaWiki
 
 ```mermaid
 flowchart LR
-    U[Guía o visitante] --> W[MediaWiki y extensión GuiaWiki]
+    U[Guía autenticada o administrador] --> W[MediaWiki y extensión GuiaWiki]
     W --> D[(MariaDB)]
     W --> F[(Archivos persistentes)]
     W -->|Permisos, CSRF y contexto autorizado| A[Backend privado de GuíaIA]
@@ -82,7 +82,7 @@ Los binarios portátiles están fijados por URL y SHA256 en `scripts/artifacts.j
 
 ## Límites de seguridad
 
-Los artículos y la biblioteca nativa siguen siendo de lectura pública. Para documentos confidenciales se agregó un almacén independiente fuera del directorio web, integrado con los usuarios y grupos de MediaWiki. La tabla de extensión `guiawiki_document` conserva metadatos, propietario, hash y grupos de acceso y se crea por la migración oficial de la extensión. No se crean páginas ni registros públicos de imagen para esos archivos. La lista, descarga, extracción y resumen comprueban el acceso en servidor. La auditoría se restringe a administradores y la respuesta de descarga no se almacena en cachés compartidas. Una página wiki protegida continúa restringiendo edición, no lectura.
+Los artículos y la biblioteca nativa son de lectura pública. La demo local habilita la edición anónima de artículos y foros con `GUIAWIKI_ALLOW_ANONYMOUS_EDITS`; Docker la mantiene desactivada por defecto. Para documentos confidenciales se agregó un almacén independiente fuera del directorio web, integrado con los usuarios y grupos de MediaWiki. La tabla de extensión `guiawiki_document` conserva metadatos, propietario, hash y grupos de acceso y se crea por la migración oficial de la extensión. No se crean páginas ni registros públicos de imagen para esos archivos. La lista, descarga, extracción y resumen comprueban el acceso en servidor. La auditoría se restringe a administradores y la respuesta de descarga no se almacena en cachés compartidas. Una página wiki protegida continúa restringiendo edición, no lectura.
 
 La elección actual del usuario es una IA gratuita sin clave: Qwen2.5 1.5B Instruct con Ollama local. Se mantiene deshabilitado el envío a API externas y las funciones de nube de Ollama. El resumen de un PDF privado solicita confirmación explícita en cada petición antes de procesar su texto. ClamAV analiza tanto las cargas públicas como las privadas y bloquea la operación si no puede comprobar el archivo. La extracción de PDF se ejecuta en un proceso separado con 512 MB de memoria, tiempo limitado y hasta 50 páginas; no recibe claves. El backend comunica si se limita el texto o la generación. El modo oscuro de toda la plataforma, OCR, traducción certificada y mensajería instantánea no se declaran implementados. La instalación y evidencia de generación se documentan en IA_LOCAL.md.
 

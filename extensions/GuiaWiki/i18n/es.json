@@ -8,6 +8,7 @@
   "log-name-guiawiki-private": "Auditoría de documentos privados",
   "log-description-guiawiki-private": "Registro restringido de cargas y cambios de acceso a documentos privados.",
   "guiawiki-language-blocked": "Tu publicación contiene lenguaje no permitido. Revisa el texto con la ayuda de GuíaWiki y vuelve a guardarlo. No se ha publicado ni registrado una revisión con ese contenido.",
+  "guiawiki-admin-edit-only": "Tu cuenta puede editar foros y su propio perfil. Solo la administración puede editar artículos y documentos.",
   "right-guiaia": "Usar las herramientas generativas de GuíaIA",
   "right-guiawiki-admin": "Consultar el panel de GuíaWiki",
   "right-guiawiki-coordinate": "Publicar avisos y páginas institucionales",

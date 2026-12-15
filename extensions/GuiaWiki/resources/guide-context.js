@@ -4,6 +4,7 @@
     function fold( value ) { return value.toLowerCase().normalize( 'NFD' ).replace( /[\u0300-\u036f]/g, '' ).replace( /[¿?¡!,.]/g, ' ' ).replace( /\s+/g, ' ' ).trim(); }
     function link( label, title ) { return { label:label, href:mw.util.getUrl( title ) }; }
     function action( label, mode ) { return { label:label, mode:mode }; }
+    function canCreateArticles() { return !!mw.config.get( 'guiaWikiCanCreateArticles' ); }
     function context() {
         var body = document.body, special = mw.config.get( 'wgCanonicalSpecialPageName' ) || '';
         var title = ( mw.config.get( 'wgPageName' ) || '' ).replace( /_/g, ' ' );
@@ -17,7 +18,8 @@
         } else if ( body.classList.contains( 'gw-module-foros' ) || /^Comunidad\//.test( mw.config.get( 'wgTitle' ) || '' ) || body.classList.contains( 'gw-forums' ) ) {
             result = { name:'los foros', message:'Aquí puedes leer experiencias, participar en un tema o abrir una conversación. ¿Buscas un tema o quieres compartir una pregunta?', actions:[ action( 'Abrir un tema', 'topic' ), link( 'Ver conversaciones', 'Especial:GuiaWiki/foros' ) ] };
         } else if ( body.classList.contains( 'gw-module-wiki' ) || body.classList.contains( 'gw-module-naturaleza' ) || mw.config.get( 'wgNamespaceNumber' ) === 14 ) {
-            result = { name:'la biblioteca', message:'Aquí encuentras los artículos por título y categoría. Abre uno para leerlo, consultar sus fuentes o pedirme una explicación.', actions:[ link( 'Explorar artículos', 'Especial:GuiaWiki/wiki' ), action( 'Crear un artículo', 'create' ) ] };
+            result = { name:'la biblioteca', message:'Aquí encuentras los artículos por título y categoría. Abre uno para leerlo, consultar sus fuentes o pedirme una explicación.', actions:[ link( 'Explorar artículos', 'Especial:GuiaWiki/wiki' ) ] };
+            if ( canCreateArticles() ) { result.actions.push( action( 'Crear un artículo', 'create' ) ); }
         } else if ( body.classList.contains( 'gw-module-comunidad' ) || mw.config.get( 'wgNamespaceNumber' ) === 2 ) {
             result = { name:'la comunidad', message:'Puedes buscar guías por nombre, ver las especialidades que publicaron y consultar sus aportes. Los perfiles de demostración están identificados como ficticios.', actions:[ link( 'Ver comunidad', 'Especial:GuiaWiki/comunidad' ), link( 'Mis aportes', mw.config.get( 'wgUserName' ) ? 'Especial:Contribuciones/' + mw.config.get( 'wgUserName' ) : 'Especial:Entrar' ) ] };
         } else if ( special === 'DocumentosPrivados' ) {
@@ -33,7 +35,8 @@
         } else if ( special === 'Search' ) {
             result.message = 'Revisa los títulos y fragmentos de los resultados. Si no encuentras lo que buscas, prueba con el nombre de un destino o un tema más concreto.';
         } else if ( body.classList.contains( 'gw-module-inicio' ) || body.classList.contains( 'gw-module-ayuda' ) ) {
-            result = { name:'GuíaWiki', message:'¿Qué buscas en específico? Puedo orientarte por la wiki, encontrar artículos y ayudarte a preparar un aporte.', actions:[ link( 'Explorar la wiki', 'Especial:GuiaWiki/wiki' ), action( 'Compartir un conocimiento', 'create' ) ] };
+            result = { name:'GuíaWiki', message:'¿Qué buscas en específico? Puedo orientarte por la wiki, encontrar artículos y ayudarte a preparar un aporte.', actions:[ link( 'Explorar la wiki', 'Especial:GuiaWiki/wiki' ) ] };
+            if ( canCreateArticles() ) { result.actions.push( action( 'Compartir un conocimiento', 'create' ) ); }
         }
         if ( document.querySelector( '.gw-filter-form' ) && document.querySelector( '.gw-library-results .gw-empty, .gw-profile-grid .gw-empty' ) ) {
             result.message = 'Esta búsqueda no tiene coincidencias. Prueba menos palabras o quita los filtros para volver a explorar. No necesitas crear una página para cambiar la búsqueda.';
@@ -56,12 +59,19 @@
             return { text:'Estás en ' + current.name + '. ' + current.message, actions:current.actions };
         }
         if ( /como.*(?:creo|crear|publico|publicar|escribo|editar|edito).*(?:articulo|pagina|aporte)|como.*(?:guardo|guardar)/.test( text ) ) {
-            return { text:'Para publicar: inicia sesión, elige «Crear un artículo» o abre la edición de uno existente, redacta y añade fuentes. Revisa «Mostrar previsualización» y confirma «Guardar cambios». Yo puedo ayudarte con el borrador, pero no lo publico por ti.', actions:[ action( 'Crear un artículo', 'create' ), link( 'Aprender a editar', 'Ayuda:Publicar conocimientos' ) ] };
+            if ( !canCreateArticles() ) {
+                return { text:'Las cuentas normales pueden leer, buscar, participar en foros y actualizar su propio perfil. La edición de artículos corresponde a administración. Para proponer un cambio, compártelo en los foros.', actions:[ link( 'Abrir los foros', 'Especial:GuiaWiki/foros' ), action( 'Preparar un tema', 'topic' ) ] };
+            }
+            var publishHelp = mw.config.get( 'wgUserName' ) === null ? 'En esta demostración puedes editar y publicar sin iniciar sesión.' : 'Abre o crea un artículo para editarlo.';
+            return { text:publishHelp + ' Añade fuentes, revisa «Mostrar previsualización» y confirma «Guardar cambios». Yo puedo ayudarte con el borrador, pero no lo publico por ti.', actions:[ action( 'Crear un artículo', 'create' ), link( 'Aprender a editar', 'Ayuda:Publicar conocimientos' ) ] };
         }
         if ( /como.*(?:respondo|responder|participo|participar|abro un tema)|como.*(?:funciona|uso).*(?:foro|conversacion)/.test( text ) ) {
             return { text:'Abre Foros de discusión y elige una conversación. Usa «Participar» para preparar una intervención o «Responder» cuando aparezca en un comentario firmado. Para una pregunta nueva, selecciona «Abrir un tema». Revisa y confirma la publicación en el editor.', actions:[ link( 'Abrir los foros', 'Especial:GuiaWiki/foros' ), action( 'Preparar un tema', 'topic' ) ] };
         }
         if ( /como.*(?:subo|subir|cargo|cargar|adjunto).*(?:archivo|documento|pdf)/.test( text ) ) {
+            if ( !mw.config.get( 'guiaWikiCanUpload' ) ) {
+                return { text:'Las cuentas normales pueden consultar los documentos publicados. Las cargas y modificaciones de documentos corresponden a administración.', actions:[ link( 'Consultar documentos', 'Especial:GuiaWiki/documentos' ) ] };
+            }
             return { text:'En Documentos puedes abrir «Subir un documento» para material público autorizado. Si contiene información restringida, usa Documentos privados y revisa los grupos de acceso. Necesitas sesión; el antivirus comprueba el archivo antes de aceptarlo.', actions:[ link( 'Ir a documentos', 'Especial:GuiaWiki/documentos' ), link( 'Documentos privados', 'Especial:DocumentosPrivados' ) ] };
         }
         if ( /(?:donde|como).*(?:veo|ver|consulto|consultar).*(?:historial|versiones|cambios)/.test( text ) ) {

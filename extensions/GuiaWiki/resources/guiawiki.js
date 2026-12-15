@@ -108,7 +108,7 @@
             } );
             titleInput.addEventListener( 'input', function () { titleInput.setCustomValidity( '' ); } );
             body.append( createForm );
-            if ( mw.config.get( 'wgUserName' ) === null ) { body.append( safeLink( 'Inicia sesión para publicar', url( 'Especial:Entrar' ) ) ); }
+            if ( mw.config.get( 'wgUserName' ) === null && !mw.config.get( 'guiaWikiCanCreateArticles' ) ) { body.append( safeLink( 'Inicia sesión para publicar', url( 'Especial:Entrar' ) ) ); }
             titleInput.focus();
         } else if ( mode === 'article' ) {
             var title = ( mw.config.get( 'wgPageName' ) || '' ).replace( /_/g, ' ' );
@@ -116,20 +116,27 @@
             if ( mw.config.get( 'wgNamespaceNumber' ) >= 0 && mw.config.get( 'wgArticleId' ) ) {
                 body.append( button( 'Resumir este artículo', function () { assist( 'summarize', body ); } ), button( 'Explicar de forma sencilla', function () { assist( 'explain', body ); }, true ) );
                 var links = element( 'div', 'gw-actions' );
-                links.append( safeLink( 'Consultar historial', url( title, { action: 'history' } ) ), safeLink( 'Editar con código wiki', url( title, { action: 'edit' } ) ) );
+                links.append( safeLink( 'Consultar historial', url( title, { action: 'history' } ) ) );
+                if ( mw.config.get( 'guiaWikiCanCreateArticles' ) ) { links.append( safeLink( 'Editar con código wiki', url( title, { action: 'edit' } ) ) ); }
                 body.append( links );
             } else { body.append( element( 'p', 'gw-notice', 'Abre un artículo de la wiki para usar estas herramientas.' ) ); }
         } else {
             body.append( element( 'h3', '', '¿Qué necesitas hacer?' ), element( 'p', '', 'Estas indicaciones de uso están preparadas para la plataforma. No son respuestas generadas por IA.' ) );
             var actions = element( 'div', 'gw-quick-actions' );
-            actions.append( button( 'Encontrar información', function () { showTools( 'search' ); } ), button( 'Crear un artículo', function () { showTools( 'create' ); }, true ) );
-            [ [ 'Subir un documento', 'Especial:SubirArchivo' ], [ 'Participar en los foros', 'Especial:GuiaWiki/foros' ], [ 'Encontrar a un guía', 'Especial:GuiaWiki/comunidad' ], [ 'Consultar mis contribuciones', mw.config.get( 'wgUserName' ) ? 'Especial:Contribuciones/' + mw.config.get( 'wgUserName' ) : 'Especial:Entrar' ], [ 'Aprender a editar', 'Ayuda:Publicar conocimientos' ] ].forEach( function ( item ) {
+            actions.append( button( 'Encontrar información', function () { showTools( 'search' ); } ) );
+            if ( mw.config.get( 'guiaWikiCanCreateArticles' ) ) { actions.append( button( 'Crear un artículo', function () { showTools( 'create' ); }, true ) ); }
+            var linksToShow = [ [ 'Participar en los foros', 'Especial:GuiaWiki/foros' ], [ 'Encontrar a un guía', 'Especial:GuiaWiki/comunidad' ], [ 'Consultar mis contribuciones', mw.config.get( 'wgUserName' ) ? 'Especial:Contribuciones/' + mw.config.get( 'wgUserName' ) : 'Especial:Entrar' ], [ 'Aprender a editar', 'Ayuda:Publicar conocimientos' ] ];
+            if ( mw.config.get( 'guiaWikiCanUpload' ) ) { linksToShow.unshift( [ 'Subir un documento', 'Especial:SubirArchivo' ] ); }
+            linksToShow.forEach( function ( item ) {
                 var a = safeLink( item[ 0 ], url( item[ 1 ] ) ); a.className = 'gw-button gw-secondary'; actions.append( a );
             } );
-            body.append( actions, element( 'h3', '', 'Antes de publicar' ) );
-            var steps = element( 'ol' );
-            [ 'Inicia sesión y abre o crea el artículo.', 'Redacta y añade fuentes. GuíaWiki advertirá sobre términos prohibidos.', 'Selecciona «Mostrar previsualización» y revisa los cambios.', 'Confirma «Guardar cambios». La revisión quedará en el historial de MediaWiki.' ].forEach( function ( text ) { steps.append( element( 'li', '', text ) ); } );
-            body.append( steps );
+            body.append( actions );
+            if ( mw.config.get( 'guiaWikiCanCreateArticles' ) ) {
+                body.append( element( 'h3', '', 'Antes de publicar' ) );
+                var steps = element( 'ol' );
+                [ mw.config.get( 'wgUserName' ) === null ? 'Abre o crea el artículo; en esta demostración no necesitas iniciar sesión.' : 'Abre o crea el artículo.', 'Redacta y añade fuentes. GuíaWiki advertirá sobre términos prohibidos.', 'Selecciona «Mostrar previsualización» y revisa los cambios.', 'Confirma «Guardar cambios». La revisión quedará en el historial de MediaWiki.' ].forEach( function ( text ) { steps.append( element( 'li', '', text ) ); } );
+                body.append( steps );
+            }
         }
         guide.tool( mode ); guide.mountHint( body );
     }
@@ -241,6 +248,14 @@
             } else { state = 'unavailable'; text = 'IA no disponible · ayuda de uso activa'; }
         } else if ( !checkingHealth ) { state = 'offline'; text = 'Sin conexión · orientación disponible'; }
         dock.dataset.state = state; statusLabel.textContent = text;
+        var services = lastHealth && lastHealth.services;
+        document.querySelectorAll( '[data-gw-service]' ).forEach( function ( node ) {
+            var ready = services && services[ node.dataset.gwService ];
+            node.classList.toggle( 'gw-state-ok', !!ready );
+            node.textContent = checkingHealth ? 'Comprobando…' : ( !services ? 'No se pudo comprobar' : ( ready ? 'Disponible' : 'No disponible en la última comprobación' ) );
+        } );
+        var stamp = document.querySelector( '[data-gw-health-time]' );
+        if ( stamp && services ) { stamp.textContent = 'Última comprobación: ' + new Date( services.checkedAt * 1000 ).toLocaleTimeString( 'es-PE', { timeZone:'America/Lima' } ); }
         guide.refresh();
     }
     function refreshAssistantStatus() {
@@ -299,6 +314,8 @@
         new MutationObserver( setCompact ).observe( document.documentElement, { attributes: true, attributeFilter: [ 'style' ] } );
         if ( readingArea ) { readingArea.classList.add( 'gw-reading-area' ); readingArea.tabIndex = 0; readingArea.setAttribute( 'aria-label', 'Contenido de la página' ); }
         refreshAssistantStatus();
+        var refresh = document.querySelector( '[data-gw-refresh-health]' );
+        if ( refresh ) { refresh.addEventListener( 'click', refreshAssistantStatus ); }
         window.setInterval( refreshAssistantStatus, 60000 );
         document.addEventListener( 'visibilitychange', function () { if ( !document.hidden && Date.now() - lastHealthCheck > 60000 ) { refreshAssistantStatus(); } } );
     }

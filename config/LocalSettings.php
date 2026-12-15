@@ -78,9 +78,12 @@ $wgDiscussionToolsBeta = false;
 $wgFragmentMode = [ 'html5', 'legacy' ];
 $wgVisualEditorEnableWikitext = true;
 $wgVisualEditorShowBetaWelcome = false;
-$wgGroupPermissions['*']['edit'] = false;
-$wgGroupPermissions['*']['createpage'] = false;
-$wgGroupPermissions['*']['createtalk'] = false;
+$wgGroupPermissions['*']['read'] = true;
+$wgGroupPermissions['user']['read'] = true;
+$allowAnonymousDemoEdits = getenv( 'GUIAWIKI_ALLOW_ANONYMOUS_EDITS' ) === 'true';
+$wgGroupPermissions['*']['edit'] = $allowAnonymousDemoEdits;
+$wgGroupPermissions['*']['createpage'] = $allowAnonymousDemoEdits;
+$wgGroupPermissions['*']['createtalk'] = $allowAnonymousDemoEdits;
 $wgGroupPermissions['*']['upload'] = false;
 // Las cuentas empresariales las crea el administrador; apertura sólo por decisión explícita.
 $wgGroupPermissions['*']['createaccount'] = getenv( 'GUIAWIKI_ALLOW_REGISTRATION' ) === 'true';
@@ -88,16 +91,14 @@ $wgGroupPermissions['sysop']['createaccount'] = true;
 $wgGroupPermissions['user']['edit'] = true;
 $wgGroupPermissions['user']['createpage'] = true;
 $wgGroupPermissions['user']['createtalk'] = true;
-$wgGroupPermissions['user']['upload'] = true;
+$wgGroupPermissions['user']['upload'] = false;
 $wgGroupPermissions['guia']['edit'] = true;
 $wgGroupPermissions['coordinador']['protect'] = true;
-$wgGroupPermissions['coordinador']['guiawiki-admin'] = true;
 $wgGroupPermissions['coordinador']['guiawiki-coordinate'] = true;
 $wgGroupPermissions['moderador']['rollback'] = true;
 $wgGroupPermissions['moderador']['protect'] = true;
 $wgGroupPermissions['moderador']['block'] = true;
 $wgGroupPermissions['moderador']['delete'] = true;
-$wgGroupPermissions['moderador']['guiawiki-admin'] = true;
 $wgGroupPermissions['sysop']['guiawiki-coordinate'] = true;
 $wgNamespaceProtection[NS_PROJECT] = [ 'guiawiki-coordinate' ];
 wfLoadExtension( 'GuiaWiki', getenv( 'GUIAWIKI_EXTENSION_JSON' ) ?: "$IP/extensions/GuiaWiki/extension.json" );
@@ -115,6 +116,7 @@ $wgJobRunRate = getenv( 'GUIAWIKI_JOB_RUN_RATE' ) === '0' ? 0 : 1;
 
 if ( getenv( 'GUIAWIKI_PUBLIC_PREVIEW_ORIGIN' ) ) {
     $wgReadOnly = 'Vista temporal de sólo lectura. La edición está disponible en la instalación local.';
+    $wgGroupPermissions['*']['read'] = true;
     $wgGroupPermissions['*']['createaccount'] = false;
     $wgParserCacheType = CACHE_NONE;
 }

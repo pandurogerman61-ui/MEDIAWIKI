@@ -73,7 +73,7 @@ def main():
             raise SystemExit("La huella de una parte del modelo es incorrecta. No se activó.")
     local.start_ollama(env)
     changes = {"AI_PROVIDER":"ollama", "AI_MODEL":MODEL, "AI_ALLOW_EXTERNAL":"false",
-               "OLLAMA_URL":"http://127.0.0.1:11434", "AI_TIMEOUT":"85", "OLLAMA_NUM_GPU":"0"}
+               "OLLAMA_URL":"http://127.0.0.1:11434", "AI_TIMEOUT":"85", "OLLAMA_NUM_GPU":"-1"}
     env_file = local.ROOT/".env"
     lines, seen = [], set()
     for line in env_file.read_text(encoding="utf-8-sig").splitlines():

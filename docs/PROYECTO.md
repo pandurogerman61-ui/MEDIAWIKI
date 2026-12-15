@@ -417,7 +417,7 @@ Desarrollar GuíaIA como un asistente integrado en las tareas de GuíaWiki Amazo
 ### Asistencia y navegación
 
 - Incluir un acceso a ayuda desde cualquier página, utilizable con teclado y en celulares.
-- Ofrecer acciones para encontrar contenidos, crear un artículo, subir documentos, acceder a foros y consultar perfiles y contribuciones.
+- Ofrecer acciones para encontrar contenidos, participar en foros y consultar perfiles y contribuciones; creación de artículos y carga de documentos solo para administración.
 - Explicar los pasos de registro, edición, previsualización, publicación y consulta del historial.
 - Abrir los formularios reales de MediaWiki y conservar su autenticación, permisos y validaciones.
 - Identificar las instrucciones preparadas y los enlaces de navegación como ayuda de uso, sin presentarlos como generación de IA.
@@ -485,23 +485,20 @@ Configurar como mínimo cinco tipos de usuarios.
 
 ### Visitante
 
-- Consultar contenido público.
-- Buscar artículos.
-- Consultar información general.
-- Solicitar registro.
+- Iniciar sesión antes de acceder al contenido local.
+- Consultar la vista temporal pública de solo lectura cuando reciba un enlace habilitado.
+- Solicitar una cuenta al administrador.
 
 ### Guía turístico
 
-- Crear artículos autorizados.
-- Editar contenidos.
+- Leer y buscar contenido publicado.
 - Participar en foros.
-- Compartir documentos permitidos.
+- Editar únicamente su propio perfil.
 - Consultar GuíaIA.
-- Administrar su perfil.
 
 ### Coordinador
 
-- Publicar avisos.
+- Publicar avisos y páginas institucionales autorizadas.
 - Supervisar contenidos.
 - Gestionar procedimientos autorizados.
 - Revisar contribuciones.
@@ -515,6 +512,7 @@ Configurar como mínimo cinco tipos de usuarios.
 
 ### Administrador
 
+- Editar artículos y documentos.
 - Administrar usuarios.
 - Administrar grupos.
 - Configurar permisos.
@@ -524,6 +522,8 @@ Configurar como mínimo cinco tipos de usuarios.
 - Administrar las configuraciones permitidas.
 
 Utilizar los mecanismos oficiales de permisos de MediaWiki.
+
+La lectura y búsqueda son públicas. La instalación local de demostración permite editar artículos y foros sin iniciar sesión mediante `GUIAWIKI_ALLOW_ANONYMOUS_EDITS=true`; Docker mantiene esa opción desactivada por defecto. El registro público, las cargas anónimas, la administración y los documentos privados siguen protegidos. Las cuentas registradas conservan los permisos definidos por sus grupos.
 
 Los controles deben aplicarse desde el servidor.
 

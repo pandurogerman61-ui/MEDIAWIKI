@@ -34,6 +34,7 @@ services:
       GUIAIA_SHARED_TOKEN: ${GUIAIA_SHARED_TOKEN:?Configura GUIAIA_SHARED_TOKEN}
       GUIAWIKI_PRIVATE_DIR: /opt/guiawiki/private
       GUIAWIKI_ALLOW_REGISTRATION: ${GUIAWIKI_ALLOW_REGISTRATION:-false}
+      GUIAWIKI_ALLOW_ANONYMOUS_EDITS: ${GUIAWIKI_ALLOW_ANONYMOUS_EDITS:-false}
       GUIAWIKI_JOB_RUN_RATE: "0"
     volumes:
       - uploads:/var/www/html/images

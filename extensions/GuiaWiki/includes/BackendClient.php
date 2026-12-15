@@ -4,6 +4,23 @@ namespace GuiaWiki;
 use MediaWiki\MediaWikiServices;
 
 class BackendClient {
+    /** Sólo disponibilidad medida, durante cinco segundos; nunca contenido ni permisos de usuarios. */
+    public static function health(): array {
+        $services = MediaWikiServices::getInstance();
+        $url = rtrim( $services->getMainConfig()->get( 'GuiaWikiAIUrl' ), '/' ) . '/health';
+        $cache = $services->getMainWANObjectCache();
+        return $cache->getWithSetCallback( $cache->makeKey( 'guiawiki-health', 'v1', hash( 'sha256', $url ) ), 5,
+            static function () use ( $services, $url ): array {
+                $request = $services->getHttpRequestFactory()->create( $url,
+                    [ 'method'=>'GET', 'timeout'=>0.6, 'connectTimeout'=>0.2, 'followRedirects'=>false ], __METHOD__ );
+                $status = $request->execute();
+                $health = $status->isOK() ? json_decode( $request->getContent(), true ) : null;
+                return [ 'ok'=>is_array( $health ) && !empty( $health['ok'] ), 'ready'=>is_array( $health ) && !empty( $health['ready'] ),
+                    'provider'=>is_array( $health ) ? ( $health['provider'] ?? '' ) : '',
+                    'scanner'=>is_array( $health ) && !empty( $health['antivirus']['available'] ), 'checkedAt'=>time() ];
+            } );
+    }
+
     public static function call( string $route, $payload, string $mime = 'application/json', array $headers = [] ): array {
         $services = MediaWikiServices::getInstance();
         $config = $services->getMainConfig();

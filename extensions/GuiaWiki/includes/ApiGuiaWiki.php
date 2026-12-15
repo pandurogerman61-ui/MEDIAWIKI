@@ -13,12 +13,7 @@ class ApiGuiaWiki extends \ApiBase {
         }
         if ( $op === 'status' ) {
             // Sólo disponibilidad: nunca devolver claves, direcciones internas ni contenido.
-            $request = MediaWikiServices::getInstance()->getHttpRequestFactory()->create(
-                rtrim( $this->getConfig()->get( 'GuiaWikiAIUrl' ), '/' ) . '/health',
-                [ 'method'=>'GET', 'timeout'=>4, 'connectTimeout'=>1, 'followRedirects'=>false ], __METHOD__
-            );
-            $status = $request->execute();
-            $health = $status->isOK() ? json_decode( $request->getContent(), true ) : null;
+            $health = BackendClient::health();
             $available = is_array( $health ) && !empty( $health['ok'] );
             $result = [
                 'available'=>$available,
@@ -26,6 +21,10 @@ class ApiGuiaWiki extends \ApiBase {
                 'local'=>$available && ( $health['provider'] ?? '' ) === 'ollama',
                 'canGenerate'=>$user->isRegistered() && $user->isAllowed( 'guiaia' ) && !$user->getBlock()
             ];
+            if ( $user->isAllowed( 'guiawiki-admin' ) ) {
+                $result['services'] = [ 'backend'=>$available, 'model'=>$result['generationReady'],
+                    'scanner'=>!empty( $health['scanner'] ), 'checkedAt'=>$health['checkedAt'] ];
+            }
         } elseif ( $op === 'moderate' ) {
             $result = Moderation::check( $params['text'] );
         } elseif ( $op === 'search' ) {

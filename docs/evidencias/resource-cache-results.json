@@ -1,0 +1,8 @@
+{
+  "passed": true,
+  "native_mediawiki": true,
+  "public_cache_hit": true,
+  "expired_etag_revalidated": true,
+  "same_body_sha256": "14977f10310da404f49fea23367a1fd4a4221ba08fbf296e5cae328126f424ee",
+  "status": 200
+}

@@ -69,7 +69,7 @@ class SpecialPrivateDocuments extends \SpecialPage {
             if ( $row->gd_mime === 'application/pdf' && $user->isAllowed( 'guiaia' ) ) {
                 $out->addHTML( '<div class="gw-actions"><button class="gw-button gw-secondary" type="button" disabled data-gw-pdf="extract" data-document-id="' . $id . '">Leer texto del PDF</button><button class="gw-button gw-secondary" type="button" disabled data-gw-pdf="summarize" data-document-id="' . $id . '">Resumir PDF con GuíaIA</button></div><div class="gw-document-result" aria-live="polite"></div>' );
             }
-            if ( (int)$row->gd_owner === $user->getId() || $user->isAllowed( 'guiawiki-private-admin' ) ) {
+            if ( $user->isAllowed( 'guiawiki-private-admin' ) ) {
                 $out->addHTML( '<details><summary>Gestionar acceso</summary><form class="gw-stacked-form" method="post">' . \Html::hidden( 'token', $user->getEditToken() ) . \Html::hidden( 'operation', 'share' ) . \Html::hidden( 'document', (string)$id ) . '<fieldset><legend>Grupos autorizados</legend>' . $this->groupFields( json_decode( $row->gd_groups, true ) ?: [] ) . '</fieldset><label><input type="checkbox" name="confirmation" value="publish" required> Confirmo el cambio de acceso.</label><button class="gw-button" type="submit">Aplicar permisos</button></form></details>' );
             }
             $out->addHTML( '</article>' );

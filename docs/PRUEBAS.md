@@ -18,6 +18,8 @@ La sintaxis Compose y los manifiestos de las seis imágenes están comprobados; 
 
 Tras mejorar la interacción del asistente el 12 de diciembre se ejecutó `node tests/assistant_browser.cjs`: diez grupos correctos. Incluye consejos proactivos, resultados reales, ausencia de inferencia automática, deduplicación del foco, pausa tras recargar, ocultación y reactivación, contexto de temas e historial, conservación del foco, móvil y movimiento reducido. Se comprobaron dos respuestas reales de Ollama con fuentes y seguimiento, y la recuperación ante un fallo de red provocado. Las estadísticas nativas antes y después fueron iguales; no se guardaron artículos ni documentos. Informe: [assistant-results.json](evidencias/assistant-results.json); captura: [asistente-proactivo.png](evidencias/asistente-proactivo.png).
 
+El presupuesto local de 2 s se comprobó en Edge y en el modelo real: `node tests/performance_budget_browser.cjs` pasó 15 páginas y cuatro acciones (búsqueda, biblioteca, foros y comunidad); máximo de páginas 1.022 ms y acción 305 ms. `node tests/assistant_browser.cjs` midió 861 ms y 1.381 ms para dos respuestas reales en la interfaz. `python -B scripts/verify-local-ai.py` pasó cinco operaciones reales, de 203 a 875 ms; el resumen de PDF incluye análisis antivirus y extracción. Evidencias: [performance-budget.json](evidencias/performance-budget.json), [assistant-results.json](evidencias/assistant-results.json) y [local-ai-results.json](evidencias/local-ai-results.json). Se midió después del arranque y precarga; el inicio de los servicios no está dentro del presupuesto.
+
 Con los cambios finales también se repitió `node tests/responsive_browser.cjs`: diez grupos y 42 estados correctos, incluyendo ventanas bajas, orientación horizontal, texto al 200% y áreas equivalentes a zoom de 80% a 400%. No se automatizó el zoom nativo. Informe: [responsive-results.json](evidencias/responsive-results.json). La auditoría fechada anterior conserva sus propias evidencias.
 
 La verificación utiliza una instalación real de MediaWiki 1.43.13 con MariaDB 11.4.14 y PHP 8.3.37. Las pruebas de integración iniciales se ejecutaron el 6 de diciembre de 2026 y las de IA local el 7. Los recorridos de plantillas Citizen y adaptación corresponden al 9 de diciembre. Los archivos de evidencia conservan los resultados observados; el estado más reciente se registra en PROGRESS.md.
@@ -25,13 +27,13 @@ La verificación utiliza una instalación real de MediaWiki 1.43.13 con MariaDB 
 | Prueba | Evidencia | Alcance |
 | --- | --- | --- |
 | Backend | `python -m unittest discover -s tests -p test_ai.py -v` | Validación, límites, autorización externa y contratos de adaptadores con transportes simulados |
-| IA local real | `evidencias/local-ai-results.json` | Cinco operaciones reales con Qwen2.5, traducción al inglés y selección de cita contrastada; acceso anónimo rechazado |
-| Integración | `evidencias/integration-results.txt` | API, cuentas, edición, historial, rechazo de lenguaje, búsqueda, permisos, cargas y descargas |
+| IA local real | `evidencias/local-ai-results.json` | Cinco operaciones reales con Qwen2.5, traducción al inglés y selección de cita contrastada; generación anónima rechazada, lectura pública permitida |
+| Integración | `PROGRESS.md` (pruebas dirigidas actuales); `evidencias/integration-results.txt` (ejecución anterior a la edición anónima) | API y lectura/búsqueda públicas; formulario de edición anónima en la demo local sin publicar cambios; cuentas normales sin edición de artículos; IA generativa y documentos privados protegidos; historial, moderación, cargas y descargas |
 | Navegador | `evidencias/browser-results.json` | Edge real, ayuda contextual, búsqueda, reemplazo confirmado, herramientas y respuesta de Parsoid |
 | Plantillas Citizen/Tabler y GuíaIA | `evidencias/design-results.json` | Biblioteca, foros, perfiles públicos, documentos, notificaciones Echo, administración con permiso, estado real y consulta con Ollama y fuente; sin guardar contenido |
 | Adaptación de la interfaz | `evidencias/responsive-results.json` | Geometría sin superposición, buscador a 320px, orientación horizontal, texto al 200% y ventanas CSS equivalentes al área de lectura con zoom; no automatiza el zoom nativo del navegador |
 | Carga inicial con diseño | `evidencias/loading-results.json` | Primera carga, navegación y recarga con caché desactivada y scripts retenidos; estilos antes de JavaScript, activación posterior de GuíaIA y presentación móvil sin JavaScript |
-| Rendimiento y caché | `evidencias/performance-results.json`, `evidencias/performance-comparison.json` | Tiempos locales antes/después, perfil nuevo, recarga y cambio de sección; ETag/304/HEAD y separación de recursos públicos frente a API y rutas de usuarios; no es una prueba de carga |
+| Rendimiento y caché | `evidencias/performance-budget.json`, `evidencias/performance-results.json`, `evidencias/performance-comparison.json` | 15 pantallas y cuatro acciones con presupuesto estricto menor de 2 s, junto a mediciones locales, ETag/304/HEAD y separación de recursos públicos frente a API y rutas de usuarios; no es una prueba de carga |
 | Vista externa de sólo lectura | `evidencias/share-preview-results.json`, `share-public-results.json`, `share-browser-results.json` | Aislamiento frente a sesiones locales, documentos privados y escrituras; HTTPS real y búsqueda/navegación en Edge por el túnel |
 | Persistencia | `evidencias/persistence-results.json` | Reinicio de PHP, backend y MariaDB con comparación de páginas, usuarios, archivo y revisión |
 | Imágenes Docker | `evidencias/docker-images.json` | Existencia de etiquetas y digest en el registro oficial; no acredita un arranque de contenedores |
@@ -53,7 +55,7 @@ El informe de integración inicial conserva las 18 pruebas aprobadas en aquella 
 | Censurar en el borrador | Reemplazo por asteriscos confirmado | Prueba de navegador sin guardar automáticamente |
 | Moderar descripción de carga | UploadVerifyUpload | Carga rechazada sin página de archivo |
 | Evitar formatos peligrosos | Validación nativa de extensión/MIME y límite de tamaño | PDF cargado y descargado, EXE rechazado |
-| Autenticación y roles | Usuarios y grupos nativos | Visitante no edita, guía no administra ni publica avisos, coordinador sí publica avisos |
+| Autenticación y roles | Usuarios, grupos nativos y permisos de página en servidor | Visitante no lee; guía edita foros y su perfil, no artículos/documentos; admin edita artículos y documentos |
 | Proteger acciones | CSRF y permisos en servidor | Solicitudes sin token rechazadas |
 | IA con fuentes | Backend y recuperación autorizada | Modelo local real, fuentes enlazadas y selección de citas cotejadas; la API externa opcional no se ha probado con clave |
 | Documentos confidenciales | Tabla de extensión y almacén fuera del servidor web | Usuario ajeno sin listado, descarga ni acceso mediante IA; revocación comprobada |

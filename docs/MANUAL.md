@@ -2,7 +2,7 @@
 
 ## Entrada y cuentas
 
-Abre `main.py` y pulsa Run en el editor, o ejecuta `accesos/Iniciar.cmd`. Se iniciarán los servicios y se abrirá el portal. El menú de MediaWiki permite iniciar sesión y cerrarla. Por defecto, el administrador crea las cuentas con las herramientas nativas y asigna sus grupos en Permisos de usuario. El registro público queda cerrado; sólo se abre por decisión expresa del responsable con `GUIAWIKI_ALLOW_REGISTRATION=true` y reinicio del entorno. Las cuentas existentes se conservan.
+Abre `main.py` y pulsa Run en el editor, o ejecuta `accesos/Iniciar.cmd`. Se iniciarán los servicios y se abrirá el portal; la lectura, la búsqueda y la edición demostrativa de artículos y foros no requieren iniciar sesión en esta instalación local. La generación de respuestas de GuíaIA, la administración y los documentos privados siguen requiriendo una cuenta autorizada. El registro público y las cargas anónimas permanecen cerrados. La edición anónima es exclusiva de la demo local; Docker la mantiene desactivada por defecto mediante `GUIAWIKI_ALLOW_ANONYMOUS_EDITS=false`.
 
 El administrador y su contraseña aleatoria se conservan en `.env`; los perfiles ficticios y sus contraseñas aleatorias están en `.runtime/demo-credentials.json`. Una captura de esos archivos revelaría accesos. Los perfiles iniciales usan nombres terminados en Demo y se identifican como ficticios.
 
@@ -18,7 +18,7 @@ La distribución se ajusta al dispositivo y al zoom; no hace falta un panel Apar
 
 La Biblioteca Wiki permite filtrar títulos y categorías. Foros de discusión permite buscar un tema y abrir su discusión real, participar o preparar uno nuevo. Comunidad de guías filtra perfiles públicos por nombre y enlaza sus aportes. Los filtros no son generación de IA. El panel de notificaciones de la cabecera muestra los avisos nativos de Echo para tu cuenta.
 
-Para preguntar sobre el contenido, escribe, por ejemplo, «¿de qué trata la ficha del Lago Sandoval?» y pulsa **Enviar**. Sin sesión se muestran resultados reales del buscador. Con cuenta y permiso, el modelo local genera una respuesta identificada como **Respuesta generada por IA local**, con enlaces a las fuentes y un fragmento de apoyo. Puedes continuar con «¿y qué puedo completar en esa ficha?». El servidor vuelve a leer las fuentes con tus permisos actuales y sólo utiliza la pregunta anterior para aclarar referencias; no envía automáticamente los borradores ni documentos que tengas abiertos.
+Para preguntar sobre el contenido, inicia sesión, escribe, por ejemplo, «¿de qué trata la ficha del Lago Sandoval?» y pulsa **Enviar**. El modelo local genera una respuesta identificada como **Respuesta generada por IA local**, con enlaces a las fuentes y un fragmento de apoyo, si tu cuenta tiene permiso y el modelo está disponible. Puedes continuar con «¿y qué puedo completar en esa ficha?». El servidor vuelve a leer las fuentes con tus permisos actuales y solo utiliza la pregunta anterior para aclarar referencias; no envía automáticamente los borradores ni documentos que tengas abiertos.
 
 La conversación se comparte entre la tarjeta y el panel mientras esta página permanece abierta, con un máximo de ocho intervenciones. **Nueva conversación**, recargar o navegar a otra página la elimina; no se guarda como historial en el navegador ni en la base de datos. El modelo es pequeño, puede equivocarse y depende de la calidad de las fichas publicadas. Una ficha incompleta de demostración no aporta datos oficiales sobre el destino.
 
@@ -26,7 +26,7 @@ Con el modelo local Qwen instalado y disponible, los resultados ofrecen Consulta
 
 ## Crear y editar
 
-Inicia sesión. En GuíaIA selecciona Crear un artículo, elige un título y abre el editor. Puedes utilizar las herramientas nativas de edición visual o código wiki; las herramientas adicionales de borrador se integran por ahora en el editor de código wiki.
+En la demo local puedes editar artículos y conversaciones sin iniciar sesión. Revisa las fuentes, usa Mostrar previsualización y confirma Guardar cambios; MediaWiki registra la revisión y GuíaWiki aplica su filtro en el servidor. Esta apertura es solo para demostración: no la habilites en un servidor público. En Docker, la edición anónima está desactivada por defecto. Los permisos de administración, las cargas y los documentos privados siguen protegidos.
 
 Durante la escritura se comprueba una lista de términos. Una advertencia permite corregirlos o preparar su reemplazo por asteriscos. Ese reemplazo solicita confirmación y afecta al borrador. El servidor vuelve a comprobarlo al guardar, incluso mediante la API.
 
@@ -42,15 +42,15 @@ Los párrafos de las conversaciones iniciales son ejemplos ficticios; no se pres
 
 ## Documentos y perfiles
 
-En Documentos abre Subir un documento y selecciona un PDF o imagen autorizada de hasta 10 MB. Añade título, descripción y categoría. El sistema rechaza formatos no permitidos y revisa lenguaje de la descripción. El PDF inicial de bienvenida es un documento académico original, sin información operativa oficial.
+Solo administración puede subir un PDF o imagen autorizada de hasta 10 MB desde Documentos. Añade título, descripción y categoría. El sistema rechaza formatos no permitidos y revisa lenguaje de la descripción. El PDF inicial de bienvenida es un documento académico original, sin información operativa oficial.
 
-El directorio muestra las páginas del espacio Usuario. Cada integrante puede editar su presentación y enlazar su lista de contribuciones. Las imágenes de perfil pueden añadirse como archivos permitidos mediante la sintaxis nativa. Los perfiles son páginas wiki colaborativas, no un directorio con datos privados ni formularios de RR. HH.
+El directorio muestra las páginas del espacio Usuario. Cada integrante puede editar únicamente su propia presentación y enlazar su lista de contribuciones. Solo administración puede cargar imágenes o documentos. Los perfiles son páginas wiki, no un directorio con datos privados ni formularios de RR. HH.
 
 ## Documentos privados y PDF
 
-Abre Documentos y después Documentos privados. Selecciona un archivo, marca los grupos con quienes deseas compartirlo y confirma que tienes autorización para cargarlo. No seleccionar grupos mantiene el documento para el propietario y administradores. La carga sólo se acepta después del análisis de ClamAV. Si el antivirus no responde o requiere firmas nuevas, el sistema bloquea la operación.
+Administración abre Documentos y después Documentos privados para subir archivos. Selecciona el archivo, marca los grupos con quienes compartirlo y confirma la autorización. Si no se seleccionan grupos, solo el propietario y administración pueden consultarlo. La carga se acepta después del análisis de ClamAV; si el antivirus no responde o requiere firmas nuevas, la operación se bloquea.
 
-Cada tarjeta muestra únicamente archivos que puedes consultar. Descargar comprueba otra vez tus permisos. En Gestionar acceso, el propietario puede cambiar los grupos; retirar un grupo impide nuevas descargas y extracciones para sus integrantes. Los permisos no retiran copias que un destinatario ya descargó anteriormente.
+Cada tarjeta muestra únicamente archivos que puedes consultar. Descargar comprueba otra vez tus permisos. Solo administración puede cambiar los grupos de acceso; retirar un grupo impide nuevas descargas y extracciones para sus integrantes. Los permisos no retiran copias que un destinatario ya descargó anteriormente.
 
 Leer texto del PDF extrae texto localmente. Resumir PDF con GuíaIA necesita el modelo configurado y, para documentos privados, pide confirmar el procesamiento del texto. Con Qwen y Ollama local el texto permanece en el equipo o servidor; una API externa sí recibiría el texto. La salida identifica sus fuentes y los límites de páginas/texto. No se realiza OCR de imágenes y se rechazan PDF cifrados o no compatibles.
 
@@ -58,13 +58,13 @@ Leer texto del PDF extrae texto localmente. Resumir PDF con GuíaIA necesita el 
 
 | Rol | Permisos principales |
 | --- | --- |
-| Visitante | Leer contenido público y buscar; no publicar ni usar generación |
-| Guía registrado | Editar artículos, participar en discusiones, subir formatos permitidos y usar GuíaIA configurada |
-| Coordinador | Lo anterior, publicar páginas institucionales/avisos y consultar el panel |
-| Moderador | Moderar mediante bloqueo, protección, borrado y reversión nativos; consultar panel |
-| Administrador | Gestionar usuarios y permisos, configuración y herramientas nativas |
+| Visitante | Leer y buscar públicamente; en la demo local, editar artículos y foros sin cuenta |
+| Usuario normal / guía | Leer y buscar, usar GuíaIA autorizada, participar en discusiones y editar únicamente su propio perfil |
+| Coordinador | Lo anterior y publicar avisos/páginas institucionales autorizadas |
+| Moderador | Lo anterior y moderar mediante bloqueo, protección, borrado y reversión nativos |
+| Administrador | Editar artículos y documentos, gestionar usuarios y permisos, configuración y herramientas nativas |
 
-El espacio GuíaWiki contiene avisos y páginas institucionales y requiere `guiawiki-coordinate` para editar. El espacio de artículos y las discusiones siguen abiertos a los guías registrados. El panel requiere `guiawiki-admin` también en servidor. Ocultar un enlace no concede ni retira permisos.
+Las cuentas normales no pueden editar artículos; en la demo local, las personas visitantes sí pueden editar artículos y foros porque `GUIAWIKI_ALLOW_ANONYMOUS_EDITS=true`. Docker mantiene esa opción desactivada por defecto. Los usuarios normales pueden editar discusiones y su propia página de perfil; coordinadores conservan el permiso específico para páginas institucionales. El espacio de archivos, la administración y los documentos privados siguen protegidos. El panel requiere `guiawiki-admin` también en servidor y solo se concede al grupo administrador. Ocultar un enlace no concede ni retira permisos.
 
 La administración de grupos se realiza en las herramientas nativas de MediaWiki con una cuenta autorizada. Los indicadores del panel reflejan registros reales; no muestran mejoras porcentuales ni costos estimados como si fueran mediciones.
 

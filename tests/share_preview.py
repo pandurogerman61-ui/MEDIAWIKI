@@ -39,11 +39,11 @@ report={"passed":False,"checks":[],"scope":"Loopback, vista de sólo lectura; si
 started=False
 try:
     if local.listen(8082) or sharing.active(): raise SystemExit("Detén la vista compartida antes de esta prueba local.")
-    before=api(action="query",meta="siteinfo",siprop="statistics")["query"]["statistics"]
     env=local.configuration()
     token=api(action="query",meta="tokens",type="login")["query"]["tokens"]["logintoken"]
     assert api(action="login",lgname=env["WIKI_ADMIN"],lgpassword=env["WIKI_ADMIN_PASSWORD"],lgtoken=token)["login"]["result"]=="Success"
     cookie="; ".join(item.name+"="+item.value for item in jar)
+    before=api(action="query",meta="siteinfo",siprop="statistics")["query"]["statistics"]
     sharing.launch_preview(ORIGIN); started=True
     code,body,_=preview("/index.php?title=Especial:GuiaWiki")
     assert code==200 and 'gw-welcome' in body

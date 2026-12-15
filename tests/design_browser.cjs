@@ -102,6 +102,10 @@ const address=(title,params={})=>base+'/index.php?'+new URLSearchParams({title,.
    const tok=(await adminApi({action:'query',meta:'tokens',type:'login'})).query.tokens.logintoken;
    assert.equal((await adminApi({action:'login',lgname:env.WIKI_ADMIN,lgpassword:env.WIKI_ADMIN_PASSWORD,lgtoken:tok})).login.result,'Success');
    const admin=await adminContext.newPage();await admin.goto(address('Especial:GuiaWiki/admin'));await admin.locator('.gw-admin').waitFor();
+   await admin.locator('[data-gw-service=backend]').getByText('Disponible',{exact:true}).waitFor();
+   assert.equal(await admin.locator('[data-gw-service=model]').innerText(),'Disponible');
+   assert.equal(await admin.locator('[data-gw-service=scanner]').innerText(),'Disponible');
+   assert.match(await admin.locator('[data-gw-health-time]').innerText(),/Última comprobación/);
    assert.equal(await admin.locator('.gw-admin-metrics .gw-admin-value').count(),4);
    assert.ok(await admin.locator('.gw-side-link').filter({hasText:'Administración'}).count());
    const stats=(await snapshot());assert.equal(Number(await admin.locator('.gw-admin-value').first().innerText()),stats.pages);

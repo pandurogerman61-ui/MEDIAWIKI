@@ -318,3 +318,44 @@ Los mensajes siguen identificados como ayuda preparada. No activan inferencia, n
 Verificación final ejecutada en Edge: diez grupos del asistente correctos, con dos respuestas reales de Ollama y seguimiento con fuentes; fallo de conexión provocado y recuperación; orientación del editor sin guardar; pausa persistente, deduplicación, móvil y movimiento reducido. Las estadísticas nativas antes y después fueron iguales. La adaptación final pasó diez grupos y 42 estados, incluyendo áreas equivalentes a zoom de 80%–400% y texto al 200%; no se automatizó el ajuste nativo de zoom. Se inspeccionaron visualmente las capturas de escritorio y móvil. Resultados y capturas actualizados en `docs/evidencias/assistant-results.json`, `responsive-results.json` y `asistente-*.png`; evidencias de la auditoría anterior conservadas.
 
 La instalación local continúa activa y no se alteraron cuentas, artículos ni documentos. La exactitud semántica del modelo no está garantizada: las fuentes deben revisarse. El despliegue remoto sigue siendo una ampliación futura fuera del alcance académico local confirmado.
+
+## Continuación y comprobación de caché y presupuesto — 12 de diciembre de 2026
+
+Se reanudó el trabajo a partir del estado pendiente del repositorio y se verificó la optimización de recursos públicos. `python -B tests/test_resource_cache.py` pasó los seis casos: respuesta pública con gzip y ETag, revalidación de expiración, exclusión de datos privados/cookies/Vary, bypass de parámetros de usuario y API, rechazo ante cambio de privacidad e invalidación por revisión/fuente.
+
+`node tests/performance_budget_browser.cjs` pasó sus 15 recorridos con el presupuesto de 2000 ms. La muestra más lenta terminó en 1062 ms; escritorio sin caché quedó en 864 ms, recarga en 337 ms y móvil sin caché en 862 ms. No se ejecutaron consultas generativas ni publicaciones durante esta comprobación. Los resultados se conservan en `docs/evidencias/performance-budget.json` y `docs/evidencias/resource-cache-results.json`.
+
+## Presupuesto local estricto de 2 s — 12 de diciembre de 2026
+
+El usuario precisó que el límite debía abarcar páginas y funciones, incluidas la IA real y el procesamiento de documentos. Se detectó que la configuración local forzaba Ollama a CPU (`OLLAMA_NUM_GPU=0`) pese a contar con una NVIDIA RTX 5060 Laptop de 8 GB. Se activó la descarga automática de capas en GPU, se precarga el modelo con su contexto de trabajo antes de abrir el portal y se mantiene residente para evitar cargas frías entre consultas. Las llamadas locales siguen sin enviar contenido a proveedores externos.
+
+La primera medición de API por Python marcó 2,1 s por solicitud tanto para IA como para acciones simples. Se verificó la causa: `localhost` resolvía primero a `::1`, mientras el servidor del proyecto escucha sólo en `127.0.0.1`; el cliente Python esperaba la conexión fallida antes de usar IPv4. `tests/integration.py` ahora usa IPv4 loopback por defecto (se conserva `GUIAWIKI_TEST_BASE_URL` para instalaciones de prueba), sin cambiar el origen de la aplicación.
+
+Verificación final real tras precarga: `python -B scripts/verify-local-ai.py` pasó resumen, selección de cita, mejora de redacción, traducción y resumen PDF entre 203 y 875 ms; el resumen de PDF incluye escaneo ClamAV y extracción. `node tests/assistant_browser.cjs` pasó dos consultas reales en la interfaz en 861 y 1.381 ms. `node tests/performance_budget_browser.cjs` pasó 15 páginas con máximo de 1.022 ms y búsqueda/filtros con máximo de 305 ms. El escaneo directo del PDF de prueba tardó 141 ms. Los informes `local-ai-results.json`, `assistant-results.json` y `performance-budget.json` registran los resultados; las pruebas no publicaron artículos ni guardaron archivos.
+
+El presupuesto comprobado comienza cuando los servicios están iniciados y el modelo preparado. Tras detener todos los servicios, el arranque frío observó 5,83 s para preparar el modelo y 4,25 s para preparar recursos; un inicio posterior con el modelo ya cargado midió 3,05 s y 3,36 s, respectivamente. El arranque del sistema no está por debajo de 2 s. Los tiempos se refieren a esta laptop, modelo, datos y recorridos medidos; no certifican cada entrada arbitrariamente grande, concurrencia ni otro equipo. No se midió una carga privada que persista en la base original, para no modificar datos del usuario.
+## Rediseño visual amazónico — 12 de diciembre de 2026
+
+Se renovó la portada de GuíaWiki con una jerarquía editorial y un mosaico asimétrico para destinos y expediciones, flora, fauna y perfiles de guías. Las tarjetas llevan a categorías y perfiles existentes de MediaWiki; se mantuvieron la búsqueda, los accesos a documentos, foros y GuíaIA, las cifras reales y la actividad de la comunidad. No se añadieron reservas ni datos de prueba. La interfaz interior y el núcleo de MediaWiki no se modificaron.
+
+Se descargaron tres fotografías livianas y se sirven localmente: heliconia (CC BY 2.0) y dos imágenes Pexels con créditos opcionales; las fuentes, autores y licencias están en `docs/DISENO.md`. Las fotos del guía y guacamayos se identifican como ilustrativas. `docs/PLANTILLAS.md` registra licencias y decisiones para Compass, Travela, Fjelvik, TourNest y Citizen. No se incorporó código ni recursos de las plantillas.
+
+Verificación real en Edge: `node tests/design_browser.cjs` pasó y completó una consulta local con Ollama; no hubo cambios de artículos ni estadísticas. `node tests/responsive_browser.cjs` pasó sus 10 tamaños y orientaciones, incluidos 320 px y 1920 px, ampliación de texto y navegación móvil. `node tests/performance_budget_browser.cjs` pasó 15 páginas/estados y cuatro acciones: máximo 1.968 ms (historial), escritorio sin caché 699 ms, móvil sin caché 791 ms y acción más lenta 303 ms. Los informes y capturas están en `docs/evidencias/`.
+
+Los servicios locales siguen activos. No se desplegó infraestructura ni se habilitó un proveedor externo.
+
+Se grabó una demostración real de escritorio y móvil de 15.72 s en el almacenamiento de sesión, junto con su guion. El recorrido confirmó un resultado en el filtro de flora y una portada móvil a 390 px sin desbordamiento; no se modificaron artículos ni datos.
+
+## Cuentas locales temporales de prueba — 12 de diciembre de 2026
+
+Se crearon dos cuentas temporales para probar la separación de permisos. El usuario pidió luego retirarlas: se confirmó que no tenían revisiones, subidas, registros de actividad distintos a su creación ni bloqueos; se eliminaron ambas cuentas y sus datos asociados de grupos, preferencias, lista de seguimiento, registros y actores. Se recalculó el total de usuarios.
+
+La comprobación posterior confirmó que los dos nombres y sus registros asociados ya no existen y que `site_stats` coincide con el total real de usuarios. Se conservaron el login obligatorio y los permisos de administración; no se modificaron artículos ni documentos.
+
+## Demostración sin inicio de sesión y navegación simplificada — 12 de diciembre de 2026
+
+Se habilitó la lectura, búsqueda y edición anónima de artículos y conversaciones únicamente en la instalación local de demostración, mediante `GUIAWIKI_ALLOW_ANONYMOUS_EDITS=true`. El lanzador local activa el modo si la variable no está definida; Docker y `.env.example` lo mantienen desactivado por defecto. Los permisos de administración, la generación de GuíaIA, las cargas, el registro y los documentos privados siguen protegidos. Las cuentas normales mantienen sus restricciones de edición. No se modificó ni reinicializó la base de datos.
+
+Se retiraron de la barra lateral personalizada los enlaces «Mi perfil» y «Configuración»; no se deshabilitaron las páginas nativas de MediaWiki. La guía y las pruebas describen el alcance local y el valor seguro por defecto para Docker.
+
+Verificación real: `php -l extensions/GuiaWiki/includes/Navigation.php` pasó. Pasaron los casos de integración `test_01`, `test_02`, `test_09` y `test_25`: navegación sin esos enlaces para visitantes y cuentas, lectura/búsqueda pública, edición anónima sin crear una revisión ni publicar páginas, documentos privados inaccesibles, generación anónima denegada y edición de artículos aún restringida para cuentas normales. Se recargó la página real en el navegador y se confirmó la ausencia de ambos enlaces. No se ejecutó la suite completa.

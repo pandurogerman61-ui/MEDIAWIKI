@@ -2,7 +2,6 @@
 namespace GuiaWiki;
 
 use MediaWiki\Html\TemplateParser;
-use MediaWiki\MediaWikiServices;
 
 /** Presentación Mustache con datos autorizados de MediaWiki. */
 class PortalRenderer {
@@ -17,6 +16,12 @@ class PortalRenderer {
     }
 
     private function url( string $section = '' ): string { return \SpecialPage::getTitleFor( 'GuiaWiki', $section )->getLocalURL(); }
+
+    private function canCreateArticles(): bool {
+        $user = $this->page->getUser();
+        return $user->isAllowed( 'guiawiki-admin' ) ||
+            ( !$user->isRegistered() && getenv( 'GUIAWIKI_ALLOW_ANONYMOUS_EDITS' ) === 'true' );
+    }
 
     private function base( string $section ): array {
         return [ 'wikiUrl'=>$this->url( 'wiki' ), 'forumsUrl'=>$this->url( 'foros' ), 'communityUrl'=>$this->url( 'comunidad' ),
@@ -40,6 +45,7 @@ class PortalRenderer {
         } elseif ( $section === 'wiki' || $section === 'naturaleza' ) {
             $category = mb_substr( $this->page->getRequest()->getText( 'category' ), 0, 100 );
             $data['category'] = $category; $data['hasCategory'] = $category !== ''; $data['nature'] = $section === 'naturaleza';
+            $data['canCreateArticles'] = $this->canCreateArticles();
             $data['categories'] = $this->repository->categories();
             foreach ( $data['categories'] as &$item ) { $item['selected'] = $item['title'] === $category; }
             unset( $item );
@@ -54,6 +60,7 @@ class PortalRenderer {
         } elseif ( $section === 'documentos' ) {
             $data['files'] = $this->repository->pages( NS_FILE, 30, $query );
             $data['uploadUrl'] = \SpecialPage::getTitleFor( 'Upload' )->getLocalURL();
+            $data['canUpload'] = $this->page->getUser()->isAllowed( 'upload' );
             $data['privateUrl'] = \SpecialPage::getTitleFor( 'DocumentosPrivados' )->getLocalURL(); $template = 'Documents';
         } elseif ( $section === 'admin' ) {
             if ( !$this->page->getUser()->isAllowed( 'guiawiki-admin' ) ) { throw new \PermissionsError( 'guiawiki-admin' ); }
@@ -63,12 +70,12 @@ class PortalRenderer {
             $data['versionUrl'] = \SpecialPage::getTitleFor( 'Version' )->getLocalURL();
             $data['canManageRights'] = $this->page->getUser()->isAllowed( 'userrights' );
             $data['rightsUrl'] = \SpecialPage::getTitleFor( 'Userrights' )->getLocalURL();
-            $request = MediaWikiServices::getInstance()->getHttpRequestFactory()->create( rtrim( $this->page->getConfig()->get( 'GuiaWikiAIUrl' ), '/' ) . '/health', [ 'timeout'=>3, 'connectTimeout'=>1, 'followRedirects'=>false ], __METHOD__ );
-            $status = $request->execute(); $health = $status->isOK() ? json_decode( $request->getContent(), true ) : null;
-            $data['backendReady'] = is_array( $health ) && !empty( $health['ok'] );
-            $data['modelReady'] = is_array( $health ) && !empty( $health['ready'] );
-            $data['scannerReady'] = is_array( $health ) && !empty( $health['antivirus']['available'] ); $template = 'Admin';
-        } else { $template = 'Assistant'; }
+            // El panel se sirve sin esperar servicios externos a PHP. Su estado se consulta después por API.
+            $template = 'Admin';
+        } else {
+            $data['canCreateArticles'] = $this->canCreateArticles();
+            $template = 'Assistant';
+        }
         return $this->templates->processTemplate( $template, $data );
     }
 }

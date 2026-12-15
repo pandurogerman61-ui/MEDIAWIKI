@@ -1,5 +1,7 @@
 """Pruebas del contrato del backend. Los transportes simulados no acreditan un proveedor real."""
 import importlib.util
+import io
+import json
 from pathlib import Path
 import sys
 import unittest
@@ -9,6 +11,8 @@ import urllib.request
 import urllib.error
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "ai-service"))
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+import local
 spec = importlib.util.spec_from_file_location("guiaia", Path(__file__).resolve().parent.parent / "ai-service/app.py")
 app = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(app)
@@ -72,12 +76,31 @@ class BackendTests(unittest.TestCase):
         def transport(url, data, headers, timeout):
             observed.update(url=url, data=data)
             return {"message": {"content": '{"source":1,"quote":"Revisa la vista previa."}'}}
-        app.generate(self.payload(), {"AI_PROVIDER": "ollama", "AI_MODEL": "test:small", "OLLAMA_URL": "http://127.0.0.1:11434", "OLLAMA_NUM_GPU":"0"}, transport)
+        app.generate(self.payload(), {"AI_PROVIDER": "ollama", "AI_MODEL": "test:small", "OLLAMA_URL": "http://127.0.0.1:11434"}, transport)
         self.assertEqual(observed["url"], "http://127.0.0.1:11434/api/chat")
         self.assertFalse(observed["data"]["stream"])
         self.assertNotIn("think", observed["data"])
         self.assertEqual(observed["data"]["options"]["num_ctx"], 16384)
-        self.assertEqual(observed["data"]["options"]["num_gpu"], 0)
+        self.assertEqual(observed["data"]["options"]["num_gpu"], -1)
+        self.assertEqual(observed["data"]["keep_alive"], -1)
+
+    def test_local_startup_warms_the_real_context_and_keeps_model_loaded(self):
+        response = io.BytesIO(b'{"done":true}')
+        env = {"AI_PROVIDER":"ollama", "AI_MODEL":"qwen2.5:1.5b", "OLLAMA_URL":"http://127.0.0.1:11434"}
+        with patch("local.urllib.request.urlopen", return_value=response) as urlopen, patch("builtins.print"):
+            local.warmup_ollama(env)
+        request = urlopen.call_args.args[0]
+        payload = json.loads(request.data)
+        self.assertEqual(request.full_url, "http://127.0.0.1:11434/api/chat")
+        self.assertEqual(payload["model"], "qwen2.5:1.5b")
+        self.assertEqual(payload["keep_alive"], -1)
+        self.assertEqual(payload["options"], {"num_gpu":-1,"num_ctx":16384,"num_predict":1,"temperature":0.2})
+
+    def test_local_startup_does_not_warm_an_external_ollama_url(self):
+        env = {"AI_PROVIDER":"ollama", "AI_MODEL":"test:small", "OLLAMA_URL":"https://example.invalid"}
+        with patch("local.urllib.request.urlopen") as urlopen:
+            local.warmup_ollama(env)
+        urlopen.assert_not_called()
 
     def test_ollama_cloud_models_cannot_bypass_external_opt_in(self):
         for model in ('test:cloud','test:120b-cloud'):

@@ -16,14 +16,14 @@ AI_MODEL=qwen2.5:1.5b
 AI_ALLOW_EXTERNAL=false
 OLLAMA_URL=http://127.0.0.1:11434
 AI_TIMEOUT=85
-OLLAMA_NUM_GPU=0
+OLLAMA_NUM_GPU=-1
 ```
 
 `AI_API_KEY` no es necesario. Reinicia con **accesos/Detener.cmd** e **accesos/Iniciar.cmd** si la aplicación estaba abierta. El arranque inicia el proceso local oculto de Ollama y el apagado detiene los servicios propios. La API del modelo escucha únicamente en la interfaz local. `OLLAMA_NO_CLOUD=1` deshabilita los modelos alojados por Ollama; el backend también rechaza nombres terminados en `:cloud`. No existe cambio automático a una API de pago.
 
 El backend sólo admite Ollama en loopback, `ollama` o `host.docker.internal`; no envía contenido a una URL remota bajo la etiqueta de IA local. Rechaza también los nombres terminados en `-cloud`. Las APIs externas opcionales requieren su habilitación expresa y permanecen desactivadas en esta instalación.
 
-Se utiliza el modelo oficial con su plantilla de instrucciones, sin alias ni cambios en sus pesos. Qwen3 4B fue evaluado y descartado; su modelo y los fragmentos duplicados se retiraron en la limpieza autorizada. La opción seleccionada es más ligera y no utiliza modo de razonamiento. Se usa `OLLAMA_NUM_GPU=0` para ejecutar en CPU; no se modificaron los controladores. Cualquier cambio de modelo o GPU requiere una nueva prueba real.
+Se utiliza el modelo oficial con su plantilla de instrucciones, sin alias ni cambios en sus pesos. Qwen3 4B fue evaluado y descartado; su modelo y los fragmentos duplicados se retiraron en la limpieza autorizada. La opción seleccionada es más ligera y no utiliza modo de razonamiento. `OLLAMA_NUM_GPU=-1` permite a Ollama usar todas las capas disponibles en la GPU; en el equipo comprobado usa la NVIDIA RTX 5060 Laptop. El inicio prepara el modelo con su contexto habitual antes de abrir el portal y lo mantiene cargado para evitar la demora de carga en la primera consulta.
 
 Inicia sesión en GuíaWiki y utiliza:
 
@@ -36,7 +36,7 @@ Las propuestas necesitan revisión. Incorporarlas al borrador requiere confirmac
 
 ## Verificación
 
-Con GuíaWiki iniciado, `python scripts/verify-local-ai.py` realiza cinco solicitudes reales a través de MediaWiki: resumen de artículo, selección de cita en fuentes, mejora de redacción, traducción y resumen de PDF. Comprueba también el rechazo anónimo, la salida en inglés del ejemplo de traducción y la validación de la cita. Sólo guarda `docs/evidencias/local-ai-results.json` después de recibir las cinco respuestas completas; registra textos académicos de prueba y tiempos. No utiliza respuestas prefabricadas. `/health` comprueba que el modelo está instalado y accesible, aunque eso por sí solo no demuestra su calidad.
+Con GuíaWiki iniciado, `python scripts/verify-local-ai.py` realiza cinco solicitudes reales a través de MediaWiki: resumen de artículo, selección de cita en fuentes, mejora de redacción, traducción y resumen de PDF. Comprueba también que la generación anónima se rechaza, la salida en inglés del ejemplo de traducción y la validación de la cita. La lectura pública de artículos sigue permitida. Sólo guarda `docs/evidencias/local-ai-results.json` después de recibir las cinco respuestas completas; registra textos académicos de prueba y tiempos, y falla si alguna tarda 2000 ms o más. No utiliza respuestas prefabricadas. `/health` comprueba que el modelo está instalado y accesible, aunque eso por sí solo no demuestra su calidad.
 
 El equipo comprobado tiene 31 GB de RAM y una NVIDIA RTX 5060 Laptop de 8 GB. Un equipo distinto puede responder más despacio o necesitar un modelo menor. No se garantiza exactitud, resistencia completa a instrucciones maliciosas dentro del contenido ni rendimiento para muchos usuarios simultáneos.
 

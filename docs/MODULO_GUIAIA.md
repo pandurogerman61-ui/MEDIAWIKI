@@ -7,7 +7,7 @@ Desarrollar GuíaIA como un asistente integrado en las tareas de GuíaWiki Amazo
 - Incluir un acceso a ayuda desde cualquier página, utilizable con teclado y en celulares.
 - Mantener visible una tarjeta de GuíaIA con acciones contextuales y disponibilidad obtenida del servidor. En escritorio ocupa una zona lateral al expandirse; en móvil se presenta compacta y puede ampliarse. Minimizarla no elimina su acceso.
 - Consultar el estado sin generar respuestas ni enviar artículos automáticamente. Si falta el modelo, mostrarlo expresamente; la generación sigue requiriendo inicio de sesión y autorización del servidor.
-- Ofrecer acciones para encontrar contenidos, crear un artículo, subir documentos, acceder a foros y consultar perfiles y contribuciones.
+- Ofrecer acciones para encontrar contenidos, participar en foros y consultar perfiles y contribuciones. La creación de artículos y la carga de documentos se muestran únicamente a administración.
 - Explicar los pasos de registro, edición, previsualización, publicación y consulta del historial.
 - Abrir los formularios reales de MediaWiki y conservar su autenticación, permisos y validaciones.
 - Identificar las instrucciones preparadas y los enlaces de navegación como ayuda de uso, sin presentarlos como generación de IA.

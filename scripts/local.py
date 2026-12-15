@@ -33,10 +33,11 @@ def configuration():
             "DB_USER": "guiawiki", "DB_PASSWORD": secrets.token_hex(24), "DB_ROOT_PASSWORD": secrets.token_hex(24),
             "WIKI_SECRET_KEY": secrets.token_hex(32), "WIKI_UPGRADE_KEY": secrets.token_hex(16),
             "WIKI_ADMIN": "Administrador", "WIKI_ADMIN_PASSWORD": "Gw!" + secrets.token_hex(20),
+            "GUIAWIKI_ALLOW_ANONYMOUS_EDITS": "true",
             "GUIAIA_SHARED_TOKEN": secrets.token_hex(32), "AI_PROVIDER": "ollama", "AI_MODEL": "qwen2.5:1.5b", "AI_API_KEY": "",
             "AI_ALLOW_EXTERNAL": "false", "AI_RATE_LIMIT": "10", "AI_TIMEOUT": "85",
             "OLLAMA_URL": "http://127.0.0.1:11434",
-            "OLLAMA_NUM_GPU": "0",
+            "OLLAMA_NUM_GPU": "-1",
         }
         env_file.write_text("\n".join(k + "=" + v for k, v in values.items()) + "\n", encoding="utf-8")
     env = os.environ.copy()
@@ -44,7 +45,8 @@ def configuration():
         if line and not line.lstrip().startswith("#") and "=" in line:
             key, value = line.split("=", 1)
             env[key.strip()] = value.strip()
-    env.update({"DB_HOST": "127.0.0.1:3307", "DB_PORT": "3307", "GUIAIA_URL": "http://127.0.0.1:8091", "AI_BIND": "127.0.0.1", "AI_PORT": "8091", "GUIAWIKI_PRIVATE_DIR": str(RUNTIME/"private"), "GUIAWIKI_CACHE_DIR":str(RUNTIME/"cache/mediawiki"), "CLAMAV_HOST":"127.0.0.1", "CLAMAV_PORT":"3310", "PYTHONPATH":str(RUNTIME/"python-deps")})
+    env.setdefault("GUIAWIKI_ALLOW_ANONYMOUS_EDITS", "true")
+    env.update({"DB_HOST": "127.0.0.1:3307", "DB_PORT": "3307", "GUIAIA_URL": "http://127.0.0.1:8091", "AI_BIND": "127.0.0.1", "AI_PORT": "8091", "GUIAWIKI_PRIVATE_DIR": str(RUNTIME/"private"), "GUIAWIKI_CACHE_DIR":str(RUNTIME/"cache/mediawiki"), "GUIAWIKI_HTTP_CACHE_DIR":str(RUNTIME/"cache/resources"), "CLAMAV_HOST":"127.0.0.1", "CLAMAV_PORT":"3310", "PYTHONPATH":str(RUNTIME/"python-deps")})
     return env
 
 
@@ -63,14 +65,40 @@ def start_ollama(env):
     launch("ollama", [str(OLLAMA), "serve"], model_env, 11434, wait_seconds=30)
 
 
-def download():
+def warmup_ollama(env):
+    if env.get("AI_PROVIDER") != "ollama" or env.get("OLLAMA_URL") != "http://127.0.0.1:11434":
+        return
+    gpu_layers = max(-1, min(int(env.get("OLLAMA_NUM_GPU", "-1")), 200))
+    payload = {
+        "model": env["AI_MODEL"],
+        "messages": [{"role": "user", "content": "Responde únicamente: listo."}],
+        "stream": False,
+        "keep_alive": -1,
+        "options": {"num_gpu": gpu_layers, "num_ctx": 16384, "num_predict": 1, "temperature": 0.2},
+    }
+    request = urllib.request.Request(
+        env["OLLAMA_URL"].rstrip("/") + "/api/chat",
+        data=json.dumps(payload).encode(),
+        headers={"Content-Type": "application/json"},
+    )
+    started = time.monotonic()
+    with urllib.request.urlopen(request, timeout=120) as response:
+        result = json.load(response)
+    if result.get("done") is not True:
+        raise SystemExit("No se pudo preparar el modelo local antes de abrir GuíaWiki.")
+    print("Modelo local preparado en " + str(round(time.monotonic() - started, 2)) + " s.", flush=True)
+
+
+def download(only=None):
     if os.name != "nt":
         raise SystemExit("Para Linux utiliza Docker Compose. Este instalador portátil es para Windows.")
     RUNTIME.mkdir(exist_ok=True)
     receipt_file = RUNTIME / "artifacts-installed.json"
     receipts = json.loads(receipt_file.read_text(encoding="utf-8")) if receipt_file.exists() else {}
     for name, item in ARTIFACTS.items():
-        expected = {"php": PHP, "mariadb": MDB / "mariadbd.exe", "mediawiki": WIKI / "index.php"}[name]
+        if only is not None and name not in only:
+            continue
+        expected = {"php": PHP, "mariadb": MDB / "mariadbd.exe", "mediawiki": WIKI / "index.php", "apcu":PHP.parent / "ext/php_apcu.dll"}[name]
         receipt = {"version":item["version"], "sha256":item["sha256"]}
         if expected.exists() and receipts.get(name) == receipt:
             continue
@@ -88,6 +116,10 @@ def download():
             if name == "mediawiki":
                 with tarfile.open(archive, "r:gz") as bundle:
                     bundle.extractall(RUNTIME, filter="data")
+            elif name == "apcu":
+                expected.parent.mkdir(parents=True, exist_ok=True)
+                with zipfile.ZipFile(archive) as bundle:
+                    expected.write_bytes(bundle.read("php_apcu.dll"))
             else:
                 target = RUNTIME / "php" if name == "php" else RUNTIME
                 with zipfile.ZipFile(archive) as bundle:
@@ -98,8 +130,9 @@ def download():
 
 def prepare():
     import ui_dependencies
+    download(only={"apcu"})
     ui_dependencies.ensure(ROOT, RUNTIME, WIKI)
-    for directory in ("logs", "sessions", "tmp", "uploads", "private", "cache/mediawiki/l10n"):
+    for directory in ("logs", "sessions", "tmp", "uploads", "private", "cache/mediawiki/l10n", "cache/php-opcache", "cache/resources"):
         (RUNTIME / directory).mkdir(parents=True, exist_ok=True)
     ini = ["[PHP]", "extension_dir=" + str(PHP.parent / "ext").replace("\\", "/"),
            "memory_limit=256M", "max_execution_time=110", "upload_max_filesize=10M", "post_max_size=12M",
@@ -107,11 +140,22 @@ def prepare():
            "date.timezone=America/Lima", "session.save_path=" + str(RUNTIME / "sessions").replace("\\", "/"),
            "upload_tmp_dir=" + str(RUNTIME / "tmp").replace("\\", "/"), "sys_temp_dir=" + str(RUNTIME / "tmp").replace("\\", "/")]
     ini += ["extension=" + ext for ext in ("curl", "fileinfo", "gd", "intl", "mbstring", "mysqli", "openssl", "sodium", "zip")]
+    # Acelera la caché local nativa de ResourceLoader. Sesiones y datos siguen en MariaDB.
+    ini += ["extension=php_apcu.dll", "apc.enable_cli=1", "apc.shm_size=128M"]
     ini += ["zend_extension=php_opcache.dll", "opcache.enable=1", "opcache.enable_cli=1",
             "opcache.memory_consumption=128", "opcache.interned_strings_buffer=16",
-            "opcache.max_accelerated_files=20000", "opcache.validate_timestamps=1", "opcache.revalidate_freq=0"]
+            "opcache.max_accelerated_files=20000", "opcache.validate_timestamps=1", "opcache.revalidate_freq=2",
+            "opcache.file_cache=" + str(RUNTIME / "cache/php-opcache").replace("\\", "/")]
     (PHP.parent / "php.ini").write_text("\n".join(ini) + "\n", encoding="utf-8")
     shutil.copytree(ROOT / "extensions/GuiaWiki", WIKI / "extensions/GuiaWiki", dirs_exist_ok=True)
+    revision = hashlib.sha256()
+    for file in sorted((ROOT / "extensions/GuiaWiki").rglob("*")):
+        if file.is_file():
+            revision.update(file.relative_to(ROOT).as_posix().encode())
+            revision.update(file.read_bytes())
+    for name in ("scripts/artifacts.json", "scripts/resource-cache.php", "scripts/router.php", "config/LocalSettings.php", "config/php.ini"):
+        revision.update((ROOT / name).read_bytes())
+    (RUNTIME / "cache/resources/revision.txt").write_text(revision.hexdigest(),encoding="ascii")
 
 
 def run_php(args, env, **kwargs):
@@ -212,6 +256,7 @@ def start():
     prepare()
     database(env)
     start_ollama(env)
+    warmup_ollama(env)
     scanner = RUNTIME / "clamav/clamav-1.5.5.win.x64/clamd.exe"
     if scanner.exists():
         daily = scanner.parent / 'database/daily.cvd'
@@ -224,6 +269,10 @@ def start():
         launch("clamav", [str(scanner), "--config-file="+str(scanner.parent/"clamd.conf")], env, 3310, wait_seconds=60)
     launch("guiaia", [sys.executable, "-B", str(ROOT / "ai-service/app.py")], env, 8091)
     launch("mediawiki", [str(PHP), "-S", "127.0.0.1:8080", "-t", str(WIKI), str(ROOT / "scripts/router.php")], env, 8080)
+    import warmup
+    print("Preparando los recursos de MediaWiki antes de abrir la página…",flush=True)
+    result=warmup.prepare(ROOT)
+    print("Recursos preparados en " + str(result['elapsed_ms']) + " ms. No se ejecutó IA.",flush=True)
     print("Abre " + env["WIKI_SERVER"] + "/index.php?title=Especial:GuiaWiki", flush=True)
     print("La cuenta de administración y su contraseña están en el archivo local .env. No lo compartas.", flush=True)
 

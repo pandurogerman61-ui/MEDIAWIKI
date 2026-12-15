@@ -180,10 +180,9 @@ def generate(payload, env=os.environ, transport=request_json):
         base = local_ollama_url(env)
         if model.endswith((":cloud", "-cloud")):
             raise ServiceError("cloud_model_disabled", "Selecciona un modelo descargado localmente; los modelos de nube están deshabilitados.", 503)
-        options = {"num_predict": 600 if payload["task"] == "consult" else 1200, "num_ctx": 16384, "temperature": 0.2}
-        if env.get("OLLAMA_NUM_GPU", "") != "":
-            options["num_gpu"] = max(-1, min(int(env["OLLAMA_NUM_GPU"]), 200))
-        body = {"model": model, "stream": False, "keep_alive": "5m", "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}], "options": options}
+        options = {"num_predict": 600 if payload["task"] == "consult" else 1200, "num_ctx": 16384, "temperature": 0.2,
+                   "num_gpu": max(-1, min(int(env.get("OLLAMA_NUM_GPU", "-1")), 200))}
+        body = {"model": model, "stream": False, "keep_alive": -1, "messages": [{"role": "system", "content": SYSTEM}, {"role": "user", "content": prompt}], "options": options}
         if extractive:
             body["format"] = {"type":"object", "properties":{"source":{"type":"integer", "enum":[s["id"] for s in payload["sources"]]}, "quote":{"type":"string"}}, "required":["source","quote"], "additionalProperties":False}
         elif payload["task"] == "consult":

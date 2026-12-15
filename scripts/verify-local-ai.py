@@ -30,6 +30,7 @@ cases = [
     dict(op="pdf", pdfmode="summarize", title="Archivo:Guia-de-bienvenida-demo.pdf"),
 ]
 results = []
+budget_ms = 2000
 for parameters in cases:
     started = time.monotonic()
     reply = client.tool(**parameters)
@@ -43,14 +44,20 @@ for parameters in cases:
         raise SystemExit("La consulta local no produjo un fragmento verificado.")
     if parameters.get("task") == "translate" and not (re.search(r"\bwelcome\b",result["text"],re.I) and re.search(r"\bacademic\b",result["text"],re.I)):
         raise SystemExit("La traducción no superó la comprobación mínima del idioma solicitado.")
+    duration_ms = round((time.monotonic()-started)*1000)
     case = {"operation": parameters.get("task", parameters["op"]), "provider":"ollama", "generated":True,
-            "seconds":round(time.monotonic()-started, 2), "text":result["text"], "sources":result.get("sources", []), "extractive":result.get("extractive",False)}
+            "duration_ms":duration_ms, "seconds":round(duration_ms/1000, 3), "within_budget":duration_ms < budget_ms,
+            "text":result["text"], "sources":result.get("sources", []), "extractive":result.get("extractive",False)}
     results.append(case)
     print(case["operation"]+": respuesta real en "+str(case["seconds"])+" s", flush=True)
 with urllib.request.urlopen(env["OLLAMA_URL"]+"/api/ps", timeout=5) as response:
     loaded = json.load(response).get("models", [])
-report = {"passed":True, "model":env["AI_MODEL"], "real_provider":True, "external_enabled":False, "anonymous_blocked":True,
+report = {"passed":all(case["within_budget"] for case in results), "budget_ms":budget_ms,
+          "model":env["AI_MODEL"], "real_provider":True, "external_enabled":False, "anonymous_blocked":True,
           "api_key_required":False, "loaded_models":[{key:model.get(key) for key in ("name", "size", "size_vram")} for model in loaded],
           "cases":results, "limits":"Respuestas de un modelo pequeño: revisar su exactitud antes de utilizarlas. La prueba local no acredita publicación en la nube."}
 (local.ROOT/"docs/evidencias/local-ai-results.json").write_text(json.dumps(report,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
 print("Cinco operaciones reales verificadas. Evidencia: docs/evidencias/local-ai-results.json", flush=True)
+if not report["passed"]:
+    failed = [case["operation"] for case in results if not case["within_budget"]]
+    raise SystemExit("Operaciones que excedieron "+str(budget_ms)+" ms: "+", ".join(failed))

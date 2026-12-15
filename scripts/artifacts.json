@@ -1,6 +1,7 @@
 {
   "mediawiki": {"version":"1.43.13", "url":"https://releases.wikimedia.org/mediawiki/1.43/mediawiki-1.43.13.tar.gz", "sha256":"510eb7eff58edb5f785818d2cff994bd8e0ea6a1df8c04e5848d6c1012323e38", "archive":"mediawiki.tar.gz"},
   "php": {"version":"8.3.37", "url":"https://downloads.php.net/~windows/releases/php-8.3.37-nts-Win32-vs16-x64.zip", "sha256":"38808a798485e1c0938dfcce7e942131415fc6c7834f83a5a85a4c4edb5539d6", "archive":"php.zip"},
-  "mariadb": {"version":"11.4.14", "url":"https://archive.mariadb.org/mariadb-11.4.14/winx64-packages/mariadb-11.4.14-winx64.zip", "sha256":"9d9b410eb7b65f6616f29d933d76ee90cf7af4ba179a2d437e0f09f5bf6650df", "archive":"mariadb.zip"}
+  "mariadb": {"version":"11.4.14", "url":"https://archive.mariadb.org/mariadb-11.4.14/winx64-packages/mariadb-11.4.14-winx64.zip", "sha256":"9d9b410eb7b65f6616f29d933d76ee90cf7af4ba179a2d437e0f09f5bf6650df", "archive":"mariadb.zip"},
+  "apcu": {"version":"5.1.28", "url":"https://downloads.php.net/~windows/pecl/releases/apcu/5.1.28/php_apcu-5.1.28-8.3-nts-vs16-x64.zip", "sha256":"1ff653f7a7375f3ebd04d33f5da611aad602c80728b00c1a52143bfec815fa17", "archive":"php_apcu-5.1.28-8.3-nts-vs16-x64.zip"}
 }
 

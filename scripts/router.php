@@ -23,6 +23,8 @@ if ( pathinfo( $file, PATHINFO_EXTENSION ) === 'php' ) {
     if ( !in_array( $path, [ '/index.php', '/api.php', '/load.php', '/rest.php', '/opensearch_desc.php', '/img_auth.php' ], true ) ) {
         http_response_code( 404 ); echo 'Recurso no encontrado.'; return true;
     }
+    require_once __DIR__ . '/resource-cache.php';
+    guiaWikiResourceCache( $path );
     require $file;
     return true;
 }

@@ -21,9 +21,9 @@ La solución conserva el conocimiento en páginas versionadas, enlaza discusione
 | Tiempo | Demostración |
 | --- | --- |
 | 0:00–1:00 | Presentar el problema simulado y aclarar que empresa, perfiles y procedimientos iniciales son ficticios. |
-| 1:00–2:00 | Abrir Inicio, buscar Sandoval y mostrar resultados reales. Explicar que una ficha de demostración no contiene tarifas ni condiciones oficiales. |
-| 2:00–3:30 | Iniciar sesión como guía. Crear un artículo de práctica, revisar previsualización y publicar. |
-| 3:30–4:30 | Editar con otra cuenta, comparar revisiones y mostrar quién realizó cada aporte. |
+| 1:00–2:00 | Iniciar sesión como guía, abrir Inicio, buscar Sandoval y mostrar resultados reales. Explicar que una ficha de demostración no contiene tarifas ni condiciones oficiales. |
+| 2:00–3:30 | Como guía, proponer un cambio en el foro y editar su propio perfil. Como administrador, revisar fuentes, previsualizar y publicar un artículo de práctica. |
+| 3:30–4:30 | Comparar revisiones y mostrar quién realizó cada aporte; confirmar que una cuenta normal no puede editar artículos. |
 | 4:30–5:30 | Abrir los foros y crear un tema firmado. Responder con otra cuenta. Diferenciar foro de mensajería instantánea. |
 | 5:30–6:30 | Mostrar la biblioteca y descargar el PDF de bienvenida. Si se sube otro archivo, indicar su origen y autorización. |
 | 6:30–7:30 | Escribir un término de prueba en un borrador, mostrar la advertencia y preparar el reemplazo por asteriscos. Explicar el control adicional en servidor. |

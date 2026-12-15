@@ -97,8 +97,8 @@ class PrivateDocuments {
     }
 
     public static function share( int $id, $user, array $groups ): void {
+        if ( !$user->isAllowed( 'guiawiki-private-admin' ) ) { throw new \RuntimeException( 'Sólo la administración puede cambiar el acceso a los documentos.' ); }
         $row = self::get( $id, $user );
-        if ( (int)$row->gd_owner !== $user->getId() && !$user->isAllowed( 'guiawiki-private-admin' ) ) { throw new \RuntimeException( 'Sólo el propietario o administrador puede cambiar el acceso.' ); }
         $groups = self::groups( $groups );
         $db = MediaWikiServices::getInstance()->getConnectionProvider()->getPrimaryDatabase();
         $db->newUpdateQueryBuilder()->update( 'guiawiki_document' )->set( [ 'gd_groups'=>json_encode( $groups ) ] )->where( [ 'gd_id'=>$id ] )->caller( __METHOD__ )->execute();

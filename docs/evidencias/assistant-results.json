@@ -13,5 +13,18 @@
     "En móvil: consejo visible en barra compacta, apertura con su contexto y conversación dentro de la ventana"
   ],
   "real_generation": true,
+  "ai_budget_ms": 2000,
+  "ai_timings": [
+    {
+      "operation": "answer",
+      "duration_ms": 861,
+      "within_budget": true
+    },
+    {
+      "operation": "followup",
+      "duration_ms": 1381,
+      "within_budget": true
+    }
+  ],
   "conversation_persistence": "Sólo en memoria de la página actual; no se guarda en almacenamiento del navegador."
 }

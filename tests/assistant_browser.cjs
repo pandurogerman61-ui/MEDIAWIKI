@@ -5,7 +5,7 @@ const root=path.resolve(__dirname,'..'), evidence=path.join(root,'docs/evidencia
 const address=(title,params={})=>base+'/index.php?'+new URLSearchParams({title,...params});
 (async()=>{
  const browser=await chromium.launch({executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless:true});
- const report={passed:false,checks:[],real_generation:false,conversation_persistence:'Sólo en memoria de la página actual; no se guarda en almacenamiento del navegador.'};
+ const report={passed:false,checks:[],real_generation:false,ai_budget_ms:2000,ai_timings:[],conversation_persistence:'Sólo en memoria de la página actual; no se guarda en almacenamiento del navegador.'};
  const context=await browser.newContext({viewport:{width:1920,height:1080},locale:'es-PE'}),page=await context.newPage();
  const errors=[],calls=[],consoleErrors=[];page.on('console',message=>{if(message.type()==='error')consoleErrors.push(message.text());});page.on('pageerror',error=>errors.push(error.message));page.on('request',r=>{if(r.url().endsWith('/api.php')&&r.postData())calls.push(new URLSearchParams(r.postData()));});
  page.setDefaultTimeout(45000);
@@ -14,6 +14,7 @@ const address=(title,params={})=>base+'/index.php?'+new URLSearchParams({title,.
  async function open(title,params={}){await page.goto(address(title,params));await page.waitForFunction(()=>document.body.classList.contains('gw-layout-ready'),null,{polling:100});await page.evaluate(()=>document.fonts.ready);}
  async function question(text){await page.locator('#gw-dock-query').fill(text);await page.locator('.gw-assistant .gw-composer button').click();}
  async function answer(){const turn=page.locator('.gw-assistant .gw-conversation-turn').last();await turn.locator('.gw-ai-output, .gw-error').waitFor({timeout:110000});assert.equal(await turn.locator('.gw-error').count(),0,await turn.innerText());}
+ async function timedAnswer(name,text){const started=Date.now();await question(text);await answer();const durationMs=Date.now()-started;report.ai_timings.push({operation:name,duration_ms:durationMs,within_budget:durationMs<report.ai_budget_ms});assert.ok(durationMs<report.ai_budget_ms,name+': excedió '+report.ai_budget_ms+' ms');}
  try{
   const before=await stats();await open('Especial:GuiaWiki');
   await page.locator('.gw-guide-greeting').getByText('Hola, ¿cómo te va? Soy GuíaIA.',{exact:true}).waitFor();
@@ -74,14 +75,12 @@ const address=(title,params={})=>base+'/index.php?'+new URLSearchParams({title,.
   const token=(await api({action:'query',meta:'tokens',type:'login'})).query.tokens.logintoken;
   assert.equal((await api({action:'login',lgname:'Ana Bosque Demo',lgpassword:credentials['Ana Bosque Demo'],lgtoken:token})).login.result,'Success');
   await open('Especial:GuiaWiki');assert.match(await page.locator('.gw-guide-greeting').innerText(),/Ana Bosque Demo/);
-  await question('¿De qué trata la ficha del Lago Sandoval?');
-  await answer();
+  await timedAnswer('answer','¿De qué trata la ficha del Lago Sandoval?');
   assert.ok((await page.locator('.gw-assistant .gw-ai-output').innerText()).length>=30);
   await page.locator('.gw-assistant .gw-answer-sources').getByRole('link',{name:'[1] Lago Sandoval',exact:true}).waitFor();
   assert.ok(await page.locator('.gw-answer-evidence').count());report.real_generation=true;
   await page.screenshot({path:path.join(evidence,'asistente-respuesta.png')});
-  await question('¿Y qué puedo completar en esa ficha?');
-  await answer();
+  await timedAnswer('followup','¿Y qué puedo completar en esa ficha?');
   assert.ok(calls.some(p=>p.get('task')==='consult'&&p.get('previousquery')&&p.get('contexttitles').includes('Lago Sandoval')));
   report.checks.push('Dos respuestas reales de Ollama, fragmentos verificados y seguimiento con fuentes releídas en servidor');
   await page.locator('.gw-launcher').click();

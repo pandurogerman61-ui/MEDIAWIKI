@@ -3,6 +3,7 @@
   "guiawiki-desc": "Amazonian knowledge portal, contextual assistance and pre-publication moderation.",
   "guiawiki": "GuíaWiki Amazonía",
   "guiawiki-language-blocked": "Your edit contains prohibited language. Please revise it before publishing.",
+  "guiawiki-admin-edit-only": "Your account can edit discussions and its own profile. Only administrators can edit articles and documents.",
   "right-guiaia": "Use GuíaIA tools",
   "right-guiawiki-admin": "View the GuíaWiki administration dashboard"
 }
