@@ -34,8 +34,7 @@ class Hooks {
         $out->addJsConfigVars( 'guiaWikiTerms', Moderation::TERMS );
         $out->addJsConfigVars( 'guiaWikiCanAI', $out->getUser()->isAllowed( 'guiaia' ) );
         $user = $out->getUser();
-        $canCreateArticles = $user->isAllowed( 'guiawiki-admin' ) ||
-            ( !$user->isRegistered() && getenv( 'GUIAWIKI_ALLOW_ANONYMOUS_EDITS' ) === 'true' );
+        $canCreateArticles = ContributionPolicy::articles( $user );
         $out->addJsConfigVars( 'guiaWikiCanCreateArticles', $canCreateArticles );
         $out->addJsConfigVars( 'guiaWikiCanUpload', $out->getUser()->isAllowed( 'upload' ) );
         $out->addJsConfigVars( 'guiaWikiReadOnlyPreview', (bool)getenv( 'GUIAWIKI_PUBLIC_PREVIEW_ORIGIN' ) );
@@ -60,6 +59,7 @@ class Hooks {
     public static function onGetUserPermissionsErrors( $title, $user, $action, &$result ): bool {
         if ( !in_array( $action, [ 'create', 'edit' ], true ) || $user->isAllowed( 'guiawiki-admin' ) ) { return true; }
         $namespace = $title->getNamespace();
+        if ( $namespace === NS_MAIN && ContributionPolicy::articles( $user ) ) { return true; }
         if ( !$user->isRegistered() && getenv( 'GUIAWIKI_ALLOW_ANONYMOUS_EDITS' ) === 'true' && in_array( $namespace, [ NS_MAIN, NS_TALK ], true ) ) { return true; }
         if ( $namespace === NS_TALK ) { return true; }
         if ( $namespace === NS_USER ) {
@@ -114,6 +114,11 @@ class Hooks {
 
     public static function onLoadExtensionSchemaUpdates( $updater ): void {
         $updater->addExtensionTable( 'guiawiki_document', dirname( __DIR__ ) . '/sql/private_documents.sql' );
+    }
+
+    public static function onGetPreferences( $user, &$preferences ): void {
+        $preferences['guiawiki-personalization'] = [ 'type'=>'api' ];
+        $preferences['guiawiki-interests'] = [ 'type'=>'api' ];
     }
 }
 

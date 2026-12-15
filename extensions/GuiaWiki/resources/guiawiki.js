@@ -4,6 +4,7 @@
     var dock, statusLabel, lastHealth, checkingHealth = false, lastHealthCheck = 0;
     var terms = mw.config.get( 'guiaWikiTerms' ) || [];
     var guide = mw.guiaWikiAssistant.create( { element:element, button:button, url:url, safeLink:safeLink, request:request, assist:assist, errorText:errorText, openPanel:openPanel, isPending:function () { return pending; } } );
+    var knowledge = mw.guiaWikiKnowledge.create( { element:element, button:button, url:url, request:request, assist:assist, errorText:errorText } );
 
     function element( tag, className, text ) {
         var node = document.createElement( tag );
@@ -30,17 +31,20 @@
         if ( details && details.errors && details.errors[ 0 ] && details.errors[ 0 ].text ) { return details.errors[ 0 ].text; }
         return 'No pudimos completar la solicitud. Revisa tu conexión e inténtalo de nuevo.';
     }
-    function search( query, target ) {
+    function search( query, target, mode, scope ) {
         message( target, 'Buscando contenidos en MediaWiki…' );
-        request( { op: 'search', query: query } ).done( function ( data ) {
+        request( { op: 'search', query: query, searchmode:mode || 'assisted', scope:scope || 'all' } ).done( function ( data ) {
             target.replaceChildren();
             var items = data.guiawiki.items || [];
+            target.append( element( 'p', 'gw-muted', data.guiawiki.method + '. La respuesta generada se solicita por separado.' ) );
+            if ( data.guiawiki.corrections && data.guiawiki.corrections.length ) { target.append( element( 'p', 'gw-notice', 'Posibles alternativas ortográficas por similitud: ' + data.guiawiki.corrections.join( ', ' ) + '. Revisa si corresponden a tu consulta.' ) ); }
             guide.searchResult( items );
             if ( !items.length ) { message( target, 'No hay resultados. Prueba con palabras más generales o usa el buscador completo.' ); }
             var list = element( 'ul', 'gw-page-list' );
             items.forEach( function ( item ) {
                 var li = element( 'li' ); li.append( safeLink( item.title, item.url ) );
                 if ( item.snippet ) { li.append( element( 'p', 'gw-muted', item.snippet ) ); }
+                if ( item.revision ) { var version = safeLink( 'Revisión ' + item.revision, item.revisionUrl ); version.className = 'gw-source-version'; li.append( version ); }
                 list.append( li );
             } );
             target.append( list );
@@ -91,7 +95,11 @@
             var label = element( 'label', 'gw-sr-only', 'Buscar en MediaWiki' ); label.htmlFor = input.id;
             var results = element( 'div' ); results.setAttribute( 'aria-live', 'polite' );
             var submit = element( 'button', 'gw-button', 'Buscar' ); submit.type = 'submit';
-            form.append( label, input, submit ); form.addEventListener( 'submit', function ( event ) { event.preventDefault(); search( input.value, results ); } );
+            var modeSelect = element( 'select' ); modeSelect.setAttribute( 'aria-label', 'Modalidad de búsqueda' );
+            [ [ 'assisted', 'Consulta natural por reglas' ], [ 'traditional', 'MediaWiki tradicional' ] ].forEach( function ( item ) { var option = element( 'option', '', item[1] ); option.value = item[0]; modeSelect.append( option ); } );
+            var scopeSelect = element( 'select' ); scopeSelect.setAttribute( 'aria-label', 'Filtrar tipos de resultado' );
+            [ [ 'all', 'Todos los contenidos' ], [ 'articles', 'Artículos' ], [ 'forums', 'Discusiones' ] ].forEach( function ( item ) { var option = element( 'option', '', item[1] ); option.value = item[0]; scopeSelect.append( option ); } );
+            form.append( label, input, modeSelect, scopeSelect, submit ); form.addEventListener( 'submit', function ( event ) { event.preventDefault(); search( input.value, results, modeSelect.value, scopeSelect.value ); } );
             body.append( form, results ); input.focus();
         } else if ( mode === 'create' || mode === 'topic' ) {
             var topicMode = mode === 'topic';
@@ -108,6 +116,7 @@
             } );
             titleInput.addEventListener( 'input', function () { titleInput.setCustomValidity( '' ); } );
             body.append( createForm );
+            knowledge.creation( body, titleInput, topicMode );
             if ( mw.config.get( 'wgUserName' ) === null && !mw.config.get( 'guiaWikiCanCreateArticles' ) ) { body.append( safeLink( 'Inicia sesión para publicar', url( 'Especial:Entrar' ) ) ); }
             titleInput.focus();
         } else if ( mode === 'article' ) {
@@ -119,6 +128,7 @@
                 links.append( safeLink( 'Consultar historial', url( title, { action: 'history' } ) ) );
                 if ( mw.config.get( 'guiaWikiCanCreateArticles' ) ) { links.append( safeLink( 'Editar con código wiki', url( title, { action: 'edit' } ) ) ); }
                 body.append( links );
+                knowledge.article( body );
             } else { body.append( element( 'p', 'gw-notice', 'Abre un artículo de la wiki para usar estas herramientas.' ) ); }
         } else {
             body.append( element( 'h3', '', '¿Qué necesitas hacer?' ), element( 'p', '', 'Estas indicaciones de uso están preparadas para la plataforma. No son respuestas generadas por IA.' ) );
@@ -146,13 +156,25 @@
         var result = element( 'section', 'gw-ai-result' ); result.setAttribute( 'aria-live', 'polite' ); target.append( result );
         if ( !mw.config.get( 'guiaWikiCanAI' ) ) { message( result, 'Inicia sesión para utilizar las herramientas generativas.' ); result.append( safeLink( 'Iniciar sesión', url( 'Especial:Entrar' ) ) ); return; }
         activeEditor = document.querySelector( '#wpTextbox1' );
-        var draftTask = [ 'rewrite', 'translate', 'moderate' ].indexOf( task ) !== -1;
+        var draftTask = [ 'rewrite', 'organize', 'moderate' ].indexOf( task ) !== -1 || ( task === 'translate' && !!activeEditor );
         if ( draftTask && ( !activeEditor || !activeEditor.value.trim() ) ) { message( result, 'Escribe un borrador en el editor de código wiki antes de usar esta herramienta.' ); return; }
         editorVersion = activeEditor ? activeEditor.value : '';
         message( result, 'Consultando GuíaIA…' ); result.setAttribute( 'aria-busy', 'true' ); pending = true; renderAssistantStatus();
-        return request( Object.assign( { op: 'assist', task: task, title: mw.config.get( 'wgPageName' ) || '', text: draftTask ? editorVersion : '', language: language || 'inglés', query: query || '' }, context || {} ) ).done( function ( data ) {
+        var cancelled = false, operation;
+        result.append( button( 'Cancelar espera', function () {
+            cancelled = true;
+            if ( operation && operation.abort ) { operation.abort(); }
+            result.replaceChildren( element( 'p', '', 'Espera cancelada. No se aplicó ningún cambio; el procesamiento ya iniciado puede continuar en el servidor.' ) );
+        }, true ) );
+        operation = request( Object.assign( { op: 'assist', task: task, title: mw.config.get( 'wgPageName' ) || '', text: draftTask ? editorVersion : '', language: language || 'inglés', query: query || '' }, context || {} ) ).done( function ( data ) {
+            if ( cancelled ) { return; }
             result.replaceChildren( element( 'h3', '', data.guiawiki.extractive ? 'Fragmento de la fuente elegido por IA' : ( data.guiawiki.provider === 'ollama' ? 'Propuesta generada por IA local' : 'Propuesta generada por IA' ) ) );
             var output = element( 'div', 'gw-ai-output', data.guiawiki.text ); result.append( output );
+            var comparison = element( 'details', 'gw-proposal-comparison' ); comparison.append( element( 'summary', '', 'Comparar y editar la propuesta' ) );
+            if ( draftTask ) { comparison.append( element( 'h4', '', 'Tu borrador original' ), element( 'pre', 'gw-original-draft', editorVersion ) ); }
+            var proposal = element( 'textarea', 'gw-proposal-text' ); proposal.rows = 8; proposal.maxLength = 20000; proposal.value = data.guiawiki.text;
+            proposal.setAttribute( 'aria-label', 'Propuesta generada editable' ); comparison.append( proposal ); result.append( comparison );
+            result.append( button( 'Descartar propuesta', function () { result.replaceChildren( element( 'p', '', 'Propuesta descartada. El contenido original se conserva.' ) ); }, true ) );
             if ( data.guiawiki.source_context ) {
                 var context = element( 'div', 'gw-source-context' );
                 context.append( element( 'strong', '', 'Contexto de la fuente [' + data.guiawiki.context_source_id + ']' ), element( 'p', '', data.guiawiki.source_context ), element( 'small', 'gw-muted', 'Extracto automático del documento, sin generación de IA. Abre la fuente para leer el contenido completo.' ) );
@@ -160,18 +182,20 @@
             }
             result.append( element( 'p', 'gw-muted', 'Revisa la propuesta. Puede contener errores y no es un procedimiento oficial de la empresa.' ) );
             if ( data.guiawiki.truncated ) { result.append( element( 'p', 'gw-notice gw-error', 'La respuesta alcanzó el límite y puede estar incompleta. Solicita una propuesta con un texto más corto antes de usarla en el borrador.' ) ); }
+            if ( data.guiawiki.context_truncated ) { result.append( element( 'p', 'gw-notice', 'El contexto usa como máximo los primeros 6000 caracteres de cada fuente. Esta propuesta no cubre necesariamente todo el documento; consulta su revisión completa.' ) ); }
             ( data.guiawiki.sources || [] ).forEach( function ( source, index ) { result.append( safeLink( '[' + ( index + 1 ) + '] ' + source.title, source.url ) ); } );
             if ( draftTask && task !== 'moderate' && !data.guiawiki.truncated ) {
                 result.append( button( 'Usar esta propuesta en el borrador', function () {
                     var current = document.querySelector( '#wpTextbox1' );
                     if ( !current || current.value !== editorVersion ) { message( result, 'El borrador cambió mientras se preparaba la respuesta. Conservamos tu texto; solicita una propuesta nueva.', true ); return; }
                     if ( window.confirm( '¿Reemplazar el borrador por esta propuesta? Todavía tendrás que previsualizar y guardar para publicarlo.' ) ) {
-                        current.value = data.guiawiki.text; current.dispatchEvent( new Event( 'input', { bubbles: true } ) );
+                        current.value = proposal.value; current.dispatchEvent( new Event( 'input', { bubbles: true } ) );
                         closePanel(); current.focus();
                     }
                 } ) );
             }
-        } ).fail( function ( code, details ) { message( result, errorText( details ), true ); } ).always( function () { pending = false; result.removeAttribute( 'aria-busy' ); renderAssistantStatus(); } );
+        } ).fail( function ( code, details ) { if ( !cancelled ) { message( result, errorText( details ), true ); } } ).always( function () { pending = false; result.removeAttribute( 'aria-busy' ); renderAssistantStatus(); } );
+        return operation;
     }
     function normalize( value ) {
         return value.toLowerCase().normalize( 'NFD' ).replace( /[\u0300-\u036f\u200b-\u200d\ufeff]/g, '' ).replace( /[0134@5$7]/g, function ( c ) { return { '0': 'o', '1': 'i', '3': 'e', '4': 'a', '@': 'a', '5': 's', '$': 's', '7': 't' }[ c ]; } );
@@ -185,7 +209,7 @@
         var tools = element( 'section', 'gw-editor-tools' ); tools.id = 'gw-editor-tools';
         tools.append( element( 'strong', '', 'GuíaIA · herramientas de escritura' ) );
         var buttons = element( 'div', 'gw-actions' );
-        [ [ 'Mejorar redacción', 'rewrite' ], [ 'Traducir', 'translate' ], [ 'Revisar el tono', 'moderate' ] ].forEach( function ( item ) {
+        [ [ 'Mejorar redacción', 'rewrite' ], [ 'Organizar y proponer título', 'organize' ], [ 'Traducir', 'translate' ], [ 'Revisar el tono', 'moderate' ] ].forEach( function ( item ) {
             buttons.append( button( item[ 0 ], function () {
                 var language = item[ 1 ] === 'translate' ? window.prompt( '¿A qué idioma quieres traducir?', 'inglés' ) : '';
                 if ( item[ 1 ] === 'translate' && !language ) { return; }
@@ -449,7 +473,7 @@
             closeSearch.className = 'gw-search-close'; closeSearch.setAttribute( 'aria-label', 'Cerrar búsqueda' ); headerSearch.after( closeSearch );
             headerSearch.addEventListener( 'keydown', function ( event ) { if ( event.key === 'Escape' ) { closeSearch.click(); } } );
         }
-        installAssistant(); installSidebar(); installArticleChrome(); installDiscovery(); guide.observe();
+        installAssistant(); installSidebar(); installArticleChrome(); installDiscovery(); guide.observe(); knowledge.install();
         document.querySelectorAll( '[data-gw-conversation]' ).forEach( installConversation );
         document.addEventListener( 'change', function ( event ) {
             if ( event.target.matches( '.vector-dropdown-checkbox' ) ) { window.requestAnimationFrame( fitNativeMenus ); }
@@ -472,11 +496,15 @@
             var card = node.closest( 'article' );
             var target = ( card ? card.querySelector( '.gw-document-result' ) : null ) || document.querySelector( '#gw-public-pdf-result' );
             var mode = node.dataset.gwPdf, privateId = Number( node.dataset.documentId || 0 );
-            if ( mode === 'summarize' && privateId && !window.confirm( '¿Autorizas que el modelo de IA configurado procese el texto de este documento privado para resumirlo? Con un proveedor externo se enviará el texto a ese proveedor; con IA local se procesa en este equipo o servidor.' ) ) { return; }
+            var question = mode === 'ask' ? window.prompt( '¿Qué quieres saber de este PDF?' ) : '';
+            if ( mode === 'ask' && ( !question || !question.trim() ) ) { return; }
+            var generated = mode === 'summarize' || mode === 'ask';
+            if ( generated && privateId && !window.confirm( '¿Autorizas que el modelo configurado procese el texto de este documento privado? Con un proveedor externo se enviaría el texto a ese proveedor; con IA local se procesa en este equipo o servidor.' ) ) { return; }
             node.disabled = true; message( target, 'Analizando y procesando el PDF…' );
-            request( { op:'pdf', document:privateId, pdfmode:mode, title:mw.config.get( 'wgPageName' ) || '', externalok:mode === 'summarize' && privateId ? 1 : undefined } ).done( function ( data ) {
+            request( { op:'pdf', document:privateId, pdfmode:mode === 'classify' ? 'extract' : mode, query:question || '', title:mw.config.get( 'wgPageName' ) || '', externalok:generated && privateId ? 1 : undefined } ).done( function ( data ) {
                 var result = data.guiawiki;
-                target.replaceChildren( element( 'h3', '', result.generated ? ( result.provider === 'ollama' ? 'Resumen generado por IA local' : 'Resumen generado por IA' ) : 'Texto extraído del PDF' ), element( 'div', 'gw-ai-output', result.text ) );
+                if ( mode === 'classify' ) { knowledge.suggestions( target, '', result.text ); return; }
+                target.replaceChildren( element( 'h3', '', result.generated ? ( result.provider === 'ollama' ? 'Respuesta generada por IA local' : 'Respuesta generada por IA' ) : 'Texto extraído del PDF' ), element( 'div', 'gw-ai-output', result.text ) );
                 target.append( element( 'p', 'gw-muted', result.processed_pages + ' de ' + result.pages + ' páginas procesadas.' + ( result.truncated ? ' El contenido se limitó; el resultado no cubre necesariamente todo el documento.' : '' ) ) );
                 ( result.sources || [] ).forEach( function ( source ) { target.append( safeLink( source.title, source.url ) ); } );
             } ).fail( function ( code, details ) { message( target, errorText( details ), true ); } ).always( function () { node.disabled = false; } );
@@ -486,7 +514,7 @@
             var pdfTools = element( 'section', 'gw-editor-tools' );
             pdfTools.append( element( 'strong', '', 'Herramientas para este PDF' ) );
             var pdfActions = element( 'div', 'gw-actions' );
-            [ [ 'Leer texto del PDF','extract' ], [ 'Resumir PDF con GuíaIA','summarize' ] ].forEach( function ( item ) {
+            [ [ 'Leer texto del PDF','extract' ], [ 'Resumir PDF con GuíaIA','summarize' ], [ 'Preguntar sobre el PDF','ask' ], [ 'Sugerir categorías (reglas)','classify' ] ].forEach( function ( item ) {
                 var node = button( item[ 0 ], function () { processPdf( node ); }, true ); node.dataset.gwPdf = item[ 1 ]; pdfActions.append( node );
             } );
             var pdfResult = element( 'div' ); pdfResult.id = 'gw-public-pdf-result'; pdfResult.setAttribute( 'aria-live','polite' );
@@ -497,7 +525,7 @@
         if ( form ) { form.addEventListener( 'submit', function ( event ) { event.preventDefault(); search( form.querySelector( 'input' ).value, document.querySelector( '#gw-search-results' ) ); } ); }
         if ( mw.config.get( 'wgNamespaceNumber' ) >= 0 && mw.config.get( 'wgArticleId' ) && mw.config.get( 'wgAction' ) === 'view' ) {
             var toolbar = element( 'div', 'gw-article-tools' );
-            toolbar.append( element( 'span', '', 'Comprende este contenido' ), button( 'Resumir', function () { openPanel( 'article' ); assist( 'summarize', panel.querySelector( '#gw-tool-body' ) ); }, true ), button( 'Explicar', function () { openPanel( 'article' ); assist( 'explain', panel.querySelector( '#gw-tool-body' ) ); }, true ) );
+            toolbar.append( element( 'span', '', 'Comprende este contenido' ), button( 'Resumir', function () { openPanel( 'article' ); assist( 'summarize', panel.querySelector( '#gw-tool-body' ) ); }, true ), button( 'Explicar', function () { openPanel( 'article' ); assist( 'explain', panel.querySelector( '#gw-tool-body' ) ); }, true ), button( 'Preguntar, traducir y aprender', function () { openPanel( 'article' ); }, true ) );
             var content = document.querySelector( '#mw-content-text' ); if ( content ) { content.parentNode.insertBefore( toolbar, content ); }
         }
         installEditor(); mw.hook( 'wikipage.content' ).add( installEditor );

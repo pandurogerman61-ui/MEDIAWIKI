@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "base": "http://localhost:8083",
+  "checks": [
+    "Tema nativo preparado con vista previa y publicado mediante API, permiso y CSRF",
+    "Botón Responder y editor oficiales de DiscussionTools; publicación confirmada en la revisión nativa",
+    "Historial real con dos autores y respuesta firmada; sin servicio de foro paralelo",
+    "El tema publicado aparece en el directorio real de foros"
+  ],
+  "native_api_actions": [
+    "guiawiki",
+    "query",
+    "discussiontoolspageinfo",
+    "visualeditor",
+    "discussiontoolscompare",
+    "options",
+    "discussiontoolsedit",
+    "parse",
+    "discussiontoolsgetsubscriptions",
+    "options"
+  ],
+  "title": "Discusión:Comunidad/Auditoría de foro 1797353086734"
+}

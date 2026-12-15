@@ -1,10 +1,10 @@
 /* Citizen 3.25.2 + plantillas propias. Adaptación Tabler aislada al final. */
 :root {
-    --gw-forest:#142f27; --gw-emerald:#32674f; --gw-soft:#80b69a; --gw-mint:#edf3ed;
-    --gw-ink:#193c2d; --gw-muted:#56675c; --gw-line:#dce4dc; --gw-paper:#fff;
-    --gw-cream:#f5f7f3; --gw-sand:#f4e9d2; --gw-lime:#f4e9d2;
+    --gw-forest:#132e25; --gw-emerald:#30674d; --gw-soft:#a5b99a; --gw-mint:#edf3ed;
+    --gw-ink:#182c24; --gw-muted:#56675c; --gw-line:#dce4dc; --gw-paper:#fff;
+    --gw-cream:#f8f9f5; --gw-sand:#e9dcc3; --gw-lime:#e9dcc3;
 }
-.skin-citizen { --color-primary:#32674f; --color-progressive:#32674f; --color-link:#32674f; --padding-page:clamp(.875rem,3vw,2.75rem); --width-layout:72rem; --width-page:90rem; }
+.skin-citizen { --color-primary:#30674d; --color-progressive:#30674d; --color-link:#30674d; --padding-page:clamp(.875rem,3vw,2.75rem); --width-layout:72rem; --width-page:90rem; }
 body.skin-citizen { font-family:var(--font-family-base,"Segoe UI",sans-serif)!important; background:var(--gw-cream); }
 html:has(> body.skin-citizen.gw-layout-ready) { height:100%; overflow:clip; }
 .skin-citizen .mw-body { background:transparent; }
@@ -89,6 +89,17 @@ html:has(> body.skin-citizen.gw-layout-ready) { height:100%; overflow:clip; }
 .gw-assistant .gw-user-question { font-size:.9rem; }.gw-assistant .gw-guide-reply { font-size:.8rem; }
 .gw-assistant .gw-guide-links .gw-button { font-size:.75rem; padding:.4rem .6rem; min-height:2.25rem; }
 .gw-guide-chat .gw-chat-reset,.gw-guide-tip .gw-guide-pause { display:inline-block; width:auto; border:0; background:transparent; padding:.25rem .1rem; color:var(--gw-muted)!important; font-size:.7rem; min-height:2rem; margin-top:.4rem; }
+.gw-workspace-heading { padding:.75rem 0 1rem; }.gw-workspace-heading h2 { font-size:clamp(1.5rem,3vw,2.25rem); margin:.5rem 0; line-height:1.15; }.gw-workspace-heading p { color:var(--gw-muted); max-width:52rem; }
+.gw-similar-suggestions,.gw-organization,.gw-knowledge-insights { padding:1rem; margin:1rem 0; border:1px solid var(--gw-line); border-radius:.5rem; background:var(--gw-cream); min-width:0; }
+.gw-knowledge-links { padding-left:1.25rem; }.gw-knowledge-links li { margin:.75rem 0; }.gw-knowledge-links small,.gw-source-version { display:block; font-size:.75rem; margin-top:.3rem; overflow-wrap:anywhere; }
+.gw-proposal-text { box-sizing:border-box; width:100%; font:inherit; font-size:.875rem; line-height:1.6; padding:.75rem; border:1px solid var(--gw-line); color:var(--gw-ink); background:white; }
+.gw-original-draft { white-space:pre-wrap; max-height:12rem; overflow:auto; font-size:.8rem; }
+.gw-proposal-comparison { margin:1rem 0; }.gw-proposal-comparison summary { cursor:pointer; padding:.5rem 0; color:var(--gw-emerald); }
+.gw-category-suggestions label,.gw-interest-options label { display:block; padding:.4rem; line-height:1.5; overflow-wrap:anywhere; }
+.gw-category-suggestions input[type=checkbox],.gw-interest-options input[type=checkbox] { width:1rem; height:1rem; min-height:0; padding:0; }
+.gw-interest-options { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap:.25rem; }
+.gw-dialog-body .gw-search { flex-wrap:wrap; }.gw-dialog-body .gw-search select { flex:1 1 10rem; min-width:0; max-width:100%; min-height:2.75rem; font:inherit; }
+.gw-insight-counts { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:.5rem; }.gw-insight-counts dd { margin:0; font-weight:600; }
 .gw-assistant .gw-dock-note { line-height:1.5; }
 .skin-citizen .citizen-menu__card { min-width:0!important; max-width:calc(100vw - 1rem)!important; max-height:calc(100dvh - 9rem); overflow:auto; box-sizing:border-box; }
 .skin-citizen .citizen-search .citizen-menu__card { top:4rem; }
@@ -131,11 +142,11 @@ html:has(> body.skin-citizen.gw-layout-ready) { height:100%; overflow:clip; }
 .skin-citizen .gw-button { font-family:inherit; font-size:.875rem; border-radius:.375rem; padding:.65rem 1rem; box-shadow:none; min-height:2.75rem; }
 .gw-professional .gw-button.gw-secondary { background:var(--gw-paper); }
 .gw-welcome { display:grid; grid-template-columns:1.1fr 1fr; gap:2rem; align-items:center; padding:1rem 0 1.75rem; }
-.gw-welcome h2 { font-size:clamp(2rem,4vw,3.5rem); font-weight:650; line-height:1.08; letter-spacing:-.045em; margin:.75rem 0 1rem; }
+.gw-welcome h2 { font-size:clamp(1.6rem,3vw,2.5rem); font-weight:650; line-height:1.08; letter-spacing:-.045em; margin:.75rem 0 1rem; }
 .gw-welcome h2 em { font-style:normal; color:var(--gw-emerald); }
 .gw-welcome p { max-width:29rem; font-size:.9375rem; color:var(--gw-muted); }
 .gw-welcome .gw-actions { margin:1.5rem 0 0; gap:.625rem; }
-.gw-welcome-photo { min-height:17rem; height:100%; border-radius:.5rem; background:linear-gradient(0deg,#142f27b3,transparent 60%),url('images/amazonia-rio.jpg') center / cover; display:flex; align-items:end; padding:1.25rem; box-sizing:border-box; }
+.gw-welcome-photo { min-height:12rem; height:100%; border-radius:.5rem; background:linear-gradient(0deg,#142f27b3,transparent 60%),url('images/amazonia-rio.jpg') center / cover; display:flex; align-items:end; padding:1.25rem; box-sizing:border-box; }
 .gw-welcome-photo span { color:white; font-size:.8rem; max-width:15rem; }
 .gw-home-search { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; background:var(--gw-paper); border:1px solid var(--gw-line); padding:.5rem; border-radius:.5rem; box-shadow:none; }
 .gw-home-search input { flex:1 1 12rem; min-width:0; width:auto; padding:.5rem; font:inherit; border:0; background:transparent; color:var(--gw-ink); }

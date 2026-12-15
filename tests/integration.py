@@ -285,7 +285,7 @@ class IntegrationTests(unittest.TestCase):
         self.assertIn("createaccount",admin)
         self.assertIn("guiawiki-admin",admin)
 
-    def test_21_normal_accounts_can_edit_forums_and_own_profile_only(self):
+    def test_21_guides_can_collaborate_without_editing_other_profiles_or_files(self):
         def noop_edit(client, title):
             page = client.api(action="query", prop="revisions", titles=title, rvprop="ids|content", rvslots="main", rvlimit=1)["query"]["pages"][0]
             revision = page["revisions"][0]
@@ -297,7 +297,7 @@ class IntegrationTests(unittest.TestCase):
         self.assertEqual(noop_edit(self.guide, "Talk:Comunidad/Experiencias_profesionales").get("edit", {}).get("result"), "Success")
         self.assertEqual(noop_edit(self.guide, "User:Ana_Bosque_Demo").get("edit", {}).get("result"), "Success")
         self.assertEqual(noop_edit(self.guide, "User:Carlos_Collpa_Demo").get("error", {}).get("code"), "guiawiki-admin-edit-only")
-        self.assertEqual(noop_edit(self.guide, "Lago Sandoval").get("error", {}).get("code"), "guiawiki-admin-edit-only")
+        self.assertEqual(noop_edit(self.guide, "Lago Sandoval").get("edit", {}).get("result"), "Success")
         self.assertEqual(noop_edit(self.guide, "File:Guia-de-bienvenida-demo.pdf").get("error", {}).get("code"), "guiawiki-admin-edit-only")
         self.assertEqual(noop_edit(self.admin, "Lago Sandoval").get("edit", {}).get("result"), "Success")
 
@@ -324,7 +324,7 @@ class IntegrationTests(unittest.TestCase):
             normal_documents = response.read().decode()
         with self.admin.http.open(documents_url) as response:
             admin_documents = response.read().decode()
-        self.assertNotIn('data-gw-action="create"', normal_wiki)
+        self.assertIn('data-gw-action="create"', normal_wiki)
         self.assertIn('data-gw-action="create"', admin_wiki)
         self.assertNotIn(">Subir un documento</a>", normal_documents)
         self.assertIn(">Subir un documento</a>", admin_documents)
@@ -338,7 +338,7 @@ class IntegrationTests(unittest.TestCase):
             html = response.read().decode()
         self.assertIn("administración puede cambiar el acceso", html)
 
-    def test_25_normal_users_can_open_forum_editor_but_not_article_editor(self):
+    def test_25_guides_can_open_native_forum_and_article_editors(self):
         forum_title = "Talk:Comunidad/Permiso-foro-" + uuid.uuid4().hex
         article_title = "Prueba de permiso de artículo " + uuid.uuid4().hex
 
@@ -352,7 +352,7 @@ class IntegrationTests(unittest.TestCase):
                 return error.read().decode()
 
         self.assertIn('id="wpTextbox1"', editor_html(self.guide, forum_title))
-        self.assertNotIn('id="wpTextbox1"', editor_html(self.guide, article_title))
+        self.assertIn('id="wpTextbox1"', editor_html(self.guide, article_title))
         self.assertIn('id="wpTextbox1"', editor_html(self.admin, article_title))
 
 

@@ -1,5 +1,7 @@
 # Auditoría técnica y funcional — GuíaWiki Amazonía
 
+Actualización del 15 de diciembre de 2026: se aplicaron mejoras de colaboración y conocimiento con resultados verificables en [PLAN_MEJORAS.md](PLAN_MEJORAS.md) y [PROGRESS.md](PROGRESS.md). Incluyen publicación nativa desde una propuesta revisada, preferencias voluntarias, fuentes por revisión y veinte consultas técnicas con Ollama. El dictamen histórico siguiente conserva su fecha; cloud sigue bloqueado y la ejecución Docker no se acredita en esta revisión. No se afirma cobertura total ni exactitud universal de la IA.
+
 **Fecha:** 12 de diciembre de 2026, America/Lima. **Base revisada:** commit `66f6c93`, más las correcciones de esta auditoría. **Presupuesto autorizado:** cero.
 
 ## Dictamen

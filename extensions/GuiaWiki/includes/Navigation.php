@@ -6,11 +6,11 @@ use MediaWiki\Html\TemplateParser;
 class Navigation {
     public static function items( $user ): array {
         $items = [
-            [ 'Inicio', 'Especial:GuiaWiki', 'home' ], [ 'Biblioteca Wiki', 'Especial:GuiaWiki/wiki', 'book' ],
-            [ 'Rutas turísticas', 'Categoría:Rutas turísticas', 'route' ], [ 'Flora y fauna', 'Especial:GuiaWiki/naturaleza', 'leaf' ],
+            [ 'Inicio', 'Especial:GuiaWiki', 'home' ], [ 'Explorar Wiki', 'Especial:GuiaWiki/wiki', 'book' ],
+            [ 'Rutas y destinos', 'Categoría:Rutas turísticas', 'route' ], [ 'Flora y fauna', 'Especial:GuiaWiki/naturaleza', 'leaf' ],
             [ 'Foros de discusión', 'Especial:GuiaWiki/foros', 'messages' ], [ 'Comunidad de guías', 'Especial:GuiaWiki/comunidad', 'users' ],
-            [ 'Documentos', 'Especial:GuiaWiki/documentos', 'files' ], [ 'Avisos y novedades', 'Categoría:Avisos', 'bell' ],
-            [ 'GuíaIA', 'Especial:GuiaWiki/ayuda', 'spark' ]
+            [ 'Biblioteca documental', 'Especial:GuiaWiki/documentos', 'files' ],
+            [ 'GuíaIA', 'Especial:GuiaWiki/ayuda', 'spark' ], [ 'Mi espacio de trabajo', 'Especial:GuiaWiki/espacio', 'user' ]
         ];
         if ( $user->isAllowed( 'guiawiki-admin' ) ) { $items[] = [ 'Administración', 'Especial:GuiaWiki/admin', 'settings' ]; }
         return array_map( static function ( $item ) { return [ 'label'=>$item[0], 'title'=>$item[1], 'url'=>\Title::newFromText( $item[1] )->getLocalURL(), 'icon'=>$item[2] ]; }, $items );

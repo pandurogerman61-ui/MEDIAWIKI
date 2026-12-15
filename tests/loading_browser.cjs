@@ -38,7 +38,7 @@ const address = title => 'http://localhost:8080/index.php?' + new URLSearchParam
                 };
             }, { selector });
             assert.equal(state.blockingStyles, true, label + ': estilos ausentes en la cabecera HTML');
-            assert.equal(state.color.toLowerCase(), '#142f27', label + ': identidad visual antes de JavaScript');
+            assert.equal(state.color.toLowerCase(), '#132e25', label + ': identidad visual antes de JavaScript');
             assert.equal(state.display, display, label + ': composición sin diseño');
             assert.equal(state.jsReady, false, label + ': la prueba debe observar la página antes del script');
             assert.ok(held > 0, label + ': scripts retenidos');
@@ -70,7 +70,7 @@ const address = title => 'http://localhost:8080/index.php?' + new URLSearchParam
         const fallback = await noScript.newPage();
         await fallback.goto(address('Especial:GuiaWiki'));
         assert.equal(await fallback.locator('.gw-welcome').evaluate(node => getComputedStyle(node).display), 'grid');
-        assert.equal(await fallback.locator('.gw-home-search button').evaluate(node => getComputedStyle(node).backgroundColor), 'rgb(50, 103, 79)');
+        assert.equal(await fallback.locator('.gw-home-search button').evaluate(node => getComputedStyle(node).backgroundColor), 'rgb(48, 103, 77)');
         await fallback.screenshot({ path: path.join(evidence, 'carga-sin-javascript-movil.png') });
         report.screenshots.push('carga-sin-javascript-movil.png');
         report.checks.push('Presentación con estilos también sin JavaScript en móvil');

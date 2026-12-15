@@ -19,6 +19,32 @@ spec.loader.exec_module(app)
 
 
 class BackendTests(unittest.TestCase):
+    def test_new_knowledge_tasks_require_evidence(self):
+        for task in ('quiz','synthesize'):
+            with self.subTest(task=task),self.assertRaises(app.ServiceError) as error:self.payload(task=task,sources=[])
+            self.assertEqual(error.exception.code,'no_sources')
+        self.assertEqual(self.payload(task='organize',text='Un borrador de prueba',sources=[])['task'],'organize')
+
+    def test_article_translation_uses_authorized_source(self):
+        prompt=app.build_prompt(self.payload(task='translate',text='',language='inglés'))
+        self.assertIn('FUENTE 1',prompt);self.assertIn('FUENTE [1]',prompt)
+
+    def test_metrics_are_aggregated_without_text_or_identity(self):
+        metrics=app.Metrics();metrics.record('quiz',True,.15);metrics.record('consult',False,.05)
+        snapshot=metrics.snapshot()
+        self.assertEqual(snapshot['requests'],2);self.assertEqual(snapshot['errors'],1)
+        self.assertEqual(snapshot['duration_ms'],200);self.assertEqual(snapshot['tasks'],{'quiz':1,'consult':1})
+        self.assertNotIn('user_id',snapshot);self.assertNotIn('query',snapshot)
+
+    def test_combined_evidence_preserves_document_identity(self):
+        payload=self.payload(task='consult',sources=[{'title':'Uno','text':'Primera fuente con información académica de prueba.'},{'title':'Dos','text':'Segunda fuente con revisión humana del conocimiento.'}])
+        def transport(url,data,headers,timeout):
+            evidence=data['format']['properties']['evidence']['enum']
+            self.assertIn('2|Segunda fuente con revisión humana del conocimiento.',evidence)
+            return {'message':{'content':json.dumps({'evidence':evidence[-1],'answer':'La segunda fuente pide revisión humana del conocimiento.'})}}
+        result=app.generate(payload,{'AI_PROVIDER':'ollama','AI_MODEL':'test'},transport)
+        self.assertEqual(result['quote_source_id'],2);self.assertIn('[2]',result['text'])
+
     def payload(self, **overrides):
         return app.validate({"task": "answer", "query": "¿Cómo publicar?", "user_id": "42", "sources": [{"title": "Ayuda", "text": "Revisa la vista previa."}], **overrides})
 
@@ -166,7 +192,7 @@ class BackendTests(unittest.TestCase):
         self.assertFalse(status["ready"])
 
     def test_all_knowledge_tools_reject_nonexistent_citations(self):
-        for task in ('summarize','explain','answer'):
+        for task in ('summarize','explain','answer','quiz','synthesize'):
             with self.subTest(task=task), self.assertRaises(app.ServiceError) as error:
                 app.generate(self.payload(task=task),{'AI_PROVIDER':'gemini','AI_MODEL':'test','AI_API_KEY':'mock-only','AI_ALLOW_EXTERNAL':'true'},lambda *args:{'candidates':[{'content':{'parts':[{'text':'Respuesta de contrato que inventa la fuente [99].'}]}}]})
             self.assertEqual(error.exception.code,'unverifiable_response')

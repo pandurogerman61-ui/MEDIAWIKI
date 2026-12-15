@@ -81,7 +81,7 @@ const address = title => 'http://localhost:8080/index.php?' + new URLSearchParam
         await page.setViewportSize({ width: 320, height: 640 });
         await settled();
         await page.locator('.gw-sidebar-toggle').click();
-        assert.equal(await page.locator('.gw-side-link:visible').count(), 11);
+        assert.equal(await page.locator('.gw-side-link:visible').count(), 9);
         const sidebar = await page.locator('#gw-sidebar').boundingBox();
         assert.ok(sidebar.x >= 0 && sidebar.x + sidebar.width <= 321);
         await page.getByRole('button', {name:'Cerrar menú', exact:true}).click();

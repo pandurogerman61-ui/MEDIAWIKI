@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "base": "http://localhost:8083",
+  "checks": [
+    "Dos guías crean y editan; historial, comparación y restauración nativos con autores reales de prueba",
+    "Temas similares antes de publicar; enlaces reales y comparación identificada como léxica",
+    "Discusión → síntesis editable → traslado confirmado → previsualización → publicación nativa; origen, revisión y autores conservados",
+    "Preferencias guardadas por API nativa con CSRF y confirmación; recomendaciones voluntarias y desactivables",
+    "Fuentes con página, revisión, fecha y categorías; administración denegada al guía"
+  ],
+  "real_generation": [
+    "Síntesis real de discusión con Ollama"
+  ],
+  "scope": "Copia restaurada independiente. Las escrituras de prueba se conservan en 8083.",
+  "original_unchanged": true
+}

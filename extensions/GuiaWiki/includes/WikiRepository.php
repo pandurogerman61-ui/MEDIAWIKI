@@ -41,7 +41,7 @@ class WikiRepository {
             $author = ( (int)$row->rev_deleted & RevisionRecord::DELETED_USER ) ? 'Autor no público' : ( $row->actor_user ? $row->actor_name : 'Visitante' );
             $items[] = [ 'id'=>(int)$row->page_id, 'revision'=>(int)$row->page_latest, 'title'=>$title->getText(), 'fullTitle'=>$title->getPrefixedText(),
                 'url'=>$title->getLocalURL(), 'history'=>$title->getLocalURL( [ 'action'=>'history' ] ), 'date'=>self::date( $row->rev_timestamp ),
-                'author'=>$author, 'initial'=>mb_strtoupper( mb_substr( $author, 0, 1 ) ), 'namespace'=>(int)$row->page_namespace ];
+                'author'=>$author, 'initial'=>mb_strtoupper( mb_substr( $author, 0, 1 ) ), 'namespace'=>(int)$row->page_namespace, 'timestamp'=>$row->rev_timestamp ];
             if ( count( $items ) >= $limit ) { break; }
         }
         return $items;
@@ -120,5 +120,44 @@ class WikiRepository {
         $categories = $this->db->newSelectQueryBuilder()->select( 'cl_to' )->from( 'categorylinks' )->where( [ 'cl_from'=>$title->getArticleID() ] )->limit( 8 )->caller( __METHOD__ )->fetchFieldValues();
         if ( !$categories ) { return []; }
         return array_slice( array_values( array_filter( $this->pages( NS_MAIN, 5, '', $categories ), static fn( $item )=>$item['id'] !== $title->getArticleID() ) ), 0, 4 );
+    }
+
+    public function workspace(): array {
+        $lookup = $this->services->getUserOptionsLookup();
+        $enabled = $this->user->isRegistered() && $lookup->getOption( $this->user, 'guiawiki-personalization', '0' ) === '1';
+        $interests = explode( '|', $lookup->getOption( $this->user, 'guiawiki-interests', '' ) );
+        $categories = $this->categories();
+        foreach ( $categories as &$category ) { $category['selected'] = in_array( $category['title'], $interests, true ); }
+        unset( $category );
+        $interests = array_slice( array_values( array_intersect( $interests, array_column( $categories, 'title' ) ) ), 0, 8 );
+        return [ 'personalization'=>$enabled, 'interestCategories'=>$categories,
+            'recommendations'=>$enabled && $interests ? $this->pages( NS_MAIN, 8, '', $interests ) : [],
+            'contributionsUrl'=>\SpecialPage::getTitleFor( 'Contributions', $this->user->getName() )->getLocalURL(),
+            'watchlistUrl'=>\SpecialPage::getTitleFor( 'Watchlist' )->getLocalURL(),
+            'profileUrl'=>\Title::makeTitle( NS_USER, $this->user->getName() )->getLocalURL(),
+            'talkUrl'=>\Title::makeTitle( NS_USER_TALK, $this->user->getName() )->getLocalURL() ];
+    }
+
+    public function insights(): array {
+        $articles = $this->pages( NS_MAIN, 80 );
+        $topics = $this->topics();
+        $stale = array_values( array_filter( $articles, static fn( $item )=>wfTimestamp( TS_UNIX, $item['timestamp'] ) < time() - 180 * 86400 ) );
+        $pending = array_values( array_filter( $topics, static fn( $item )=>!empty( $item['commentsKnown'] ) && $item['comments'] < 2 ) );
+        $counts = [];
+        foreach ( [ 'Artículos'=>NS_MAIN, 'Discusiones'=>NS_TALK, 'Categorías'=>NS_CATEGORY, 'Archivos publicados'=>NS_FILE ] as $label=>$namespace ) {
+            $counts[] = [ 'label'=>$label, 'value'=>(int)$this->db->newSelectQueryBuilder()->select( 'COUNT(*)' )->from( 'page' )->where( [ 'page_namespace'=>$namespace, 'page_is_redirect'=>0 ] )->caller( __METHOD__ )->fetchField() ];
+        }
+        $similar = [];
+        foreach ( $articles as $i=>$a ) {
+            $left = KnowledgeService::terms( $a['title'] );
+            foreach ( array_slice( $articles, $i + 1 ) as $b ) {
+                $right = KnowledgeService::terms( $b['title'] ); $common = count( array_intersect( $left, $right ) ); $union = count( array_unique( array_merge( $left, $right ) ) );
+                if ( $common >= 2 && $union && $common / $union >= 0.7 ) { $similar[] = [ 'left'=>$a, 'right'=>$b ]; }
+                if ( count( $similar ) >= 8 ) { break 2; }
+            }
+        }
+        return [ 'counts'=>$counts, 'stale'=>$stale, 'participation'=>$pending, 'similar'=>$similar,
+            'scope'=>'Revisión orientativa de hasta 80 artículos y 30 discusiones. Antigüedad no implica error; pocos comentarios no prueban que una pregunta esté sin resolver.',
+            'uncategorizedUrl'=>\SpecialPage::getTitleFor( 'Uncategorizedpages' )->getLocalURL() ];
     }
 }

@@ -29,14 +29,25 @@ class ApiGuiaWiki extends \ApiBase {
             $result = Moderation::check( $params['text'] );
         } elseif ( $op === 'search' ) {
             $query = trim( $params['query'] );
-            $result = [ 'items' => $query === '' ? [] : $this->search( $query, false ) ];
+            $result = ( new KnowledgeService( $this->getContext() ) )->search( $query, $params['searchmode'] !== 'traditional', $params['scope'] );
+            $result['items'] = array_map( static fn( $item )=>array_diff_key( $item, [ 'text'=>true ] ), $result['items'] );
+        } elseif ( $op === 'suggest' ) {
+            $knowledge = new KnowledgeService( $this->getContext() );
+            $published = $params['text'] === '' ? $knowledge->source( \Title::newFromText( $params['title'] ) ) : null;
+            $result = $knowledge->suggestions( $params['title'], $params['text'] !== '' ? $params['text'] : ( $published['text'] ?? '' ) );
+            $result['items'] = array_map( static fn( $item )=>array_diff_key( $item, [ 'text'=>true ] ), $result['items'] );
+        } elseif ( $op === 'insights' ) {
+            if ( !$user->isAllowed( 'guiawiki-admin' ) ) { $this->dieWithError( [ 'apierror-permissiondenied', 'guiawiki-admin' ], 'permissiondenied' ); }
+            $result = ( new WikiRepository( $user ) )->insights();
+            try { $result['ai'] = BackendClient::call( '/metrics', [], 'application/json', [], 0.6 ); }
+            catch ( \RuntimeException $e ) { $result['ai'] = null; }
         } elseif ( $op === 'pdf' ) {
             if ( !$user->isRegistered() || !$user->isAllowed( 'guiaia' ) || $user->getBlock() ) { $this->dieWithError( [ 'apierror-permissiondenied', 'guiaia' ], 'permissiondenied' ); }
             try {
                 if ( $params['document'] > 0 ) {
                     $row = PrivateDocuments::get( $params['document'], $user );
                     if ( $row->gd_mime !== 'application/pdf' ) { throw new \RuntimeException( 'Este documento no es un PDF.' ); }
-                    if ( $params['pdfmode'] === 'summarize' && !$params['externalok'] ) { throw new \RuntimeException( 'Confirma expresamente el procesamiento del texto privado con el modelo de IA antes de resumirlo.' ); }
+                    if ( $params['pdfmode'] !== 'extract' && !$params['externalok'] ) { throw new \RuntimeException( 'Confirma expresamente el procesamiento del texto privado con el modelo de IA.' ); }
                     $path = PrivateDocuments::path( $row );
                     $name = $row->gd_name;
                     $url = \SpecialPage::getTitleFor( 'DocumentosPrivados', 'descargar/' . (int)$row->gd_id )->getLocalURL();
@@ -49,7 +60,7 @@ class ApiGuiaWiki extends \ApiBase {
                     $path = $file->getLocalRefPath(); $name = $title->getText(); $url = $title->getLocalURL();
                 }
                 if ( filesize( $path ) > 10 * 1024 * 1024 ) { throw new \RuntimeException( 'El PDF supera los 10 MB.' ); }
-                $result = BackendClient::call( '/pdf/' . $params['pdfmode'], file_get_contents( $path ), 'application/pdf', [ 'X-GuiaWiki-User'=>(string)$user->getId(), 'X-Document-Title'=>rawurlencode( $name ) ] );
+                $result = BackendClient::call( '/pdf/' . $params['pdfmode'], file_get_contents( $path ), 'application/pdf', [ 'X-GuiaWiki-User'=>(string)$user->getId(), 'X-Document-Title'=>rawurlencode( $name ), 'X-Document-Question'=>rawurlencode( mb_substr( $params['query'], 0, 1000 ) ) ] );
                 $result['sources'] = [ [ 'title'=>$name, 'url'=>$url ] ];
             } catch ( \RuntimeException $e ) { $this->dieWithError( [ 'guiawiki-file-error', $e->getMessage() ], 'document-unavailable' ); }
         } elseif ( $op === 'assist' ) {
@@ -61,7 +72,9 @@ class ApiGuiaWiki extends \ApiBase {
             }
             $task = $params['task'];
             $sources = [];
-            if ( in_array( $task, [ 'summarize', 'explain' ], true ) ) {
+            if ( in_array( $task, [ 'summarize', 'explain', 'quiz', 'synthesize' ], true ) || ( $task === 'translate' && trim( $params['text'] ) === '' ) ) {
+                $selectedTitle = \Title::newFromText( $params['title'] );
+                if ( $task === 'synthesize' && ( !$selectedTitle || $selectedTitle->getNamespace() !== NS_TALK ) ) { $this->dieWithError( 'apierror-badparameter', 'invalid-discussion' ); }
                 $source = $this->source( \Title::newFromText( $params['title'] ) );
                 if ( $source ) { $sources[] = $source; }
             } elseif ( $task === 'answer' ) {
@@ -80,7 +93,6 @@ class ApiGuiaWiki extends \ApiBase {
                 foreach ( $this->search( $params['query'], true ) as $source ) { $add( $source ); }
                 // Cada referencia del navegador se vuelve a leer con los permisos actuales.
                 if ( !$sources ) { $add( $this->source( \Title::newFromText( $params['title'] ) ) ); }
-                if ( !$sources ) { $add( $this->source( \Title::newFromText( 'Ayuda:Publicar conocimientos' ) ) ); }
                 foreach ( $sources as &$source ) {
                     $text = preg_replace( '/\{\{[^{}]*\}\}/u', ' ', $source['text'] );
                     $text = preg_replace( '/\[\[(?:[^\]|]+\|)?([^\]]+)\]\]/u', '$1', $text );
@@ -106,7 +118,9 @@ class ApiGuiaWiki extends \ApiBase {
             }
             $result = $body;
             // Las fuentes proceden exclusivamente de MediaWiki; nunca de enlaces del modelo.
-            $result['sources'] = array_map( static fn( $s ) => [ 'title' => $s['title'], 'url' => $s['url'] ], $sources );
+            $result['sources'] = array_map( static fn( $s ) => array_diff_key( $s, [ 'text'=>true, 'score'=>true ] ), $sources );
+            $result['context_truncated'] = (bool)array_filter( $sources, static fn( $source )=>!empty( $source['truncated'] ) );
+            if ( $task === 'synthesize' ) { $result['contributors'] = ( new WikiRepository( $user ) )->contributors( $selectedTitle ); }
         } else {
             $this->dieWithError( 'apierror-badparameter', 'badoperation' );
         }
@@ -114,53 +128,23 @@ class ApiGuiaWiki extends \ApiBase {
     }
 
     private function source( $title ): ?array {
-        if ( !$title || !$title->exists() || $title->isSpecialPage() ) { return null; }
-        $services = MediaWikiServices::getInstance();
-        if ( !$services->getPermissionManager()->userCan( 'read', $this->getUser(), $title ) ) { return null; }
-        $revision = $services->getRevisionLookup()->getRevisionByTitle( $title );
-        $content = $revision ? $revision->getContent( \MediaWiki\Revision\SlotRecord::MAIN, \MediaWiki\Revision\RevisionRecord::FOR_THIS_USER, $this->getAuthority() ) : null;
-        if ( !( $content instanceof \TextContent ) ) { return null; }
-        return [ 'title' => $title->getPrefixedText(), 'text' => mb_substr( $content->serialize(), 0, 6000 ), 'url' => $title->getLocalURL() ];
+        return ( new KnowledgeService( $this->getContext() ) )->source( $title );
     }
 
     private function search( string $query, bool $withText ): array {
-        $services = MediaWikiServices::getInstance();
-        $engine = $services->newSearchEngine();
-        $engine->setLimitOffset( $withText ? 4 : 12, 0 );
-        $engine->setNamespaces( [ NS_MAIN, NS_TALK, NS_PROJECT, NS_PROJECT_TALK, NS_FILE, NS_CATEGORY, NS_USER ] );
-        $set = $engine->searchText( $query );
-        if ( !$set || $set->numRows() === 0 ) {
-            preg_match_all( '/[\p{L}\p{N}]+/u', mb_strtolower( $query ), $matches );
-            $stop = explode( ' ', 'que cual cuales como donde cuando por porque para me puedes podrias quiero necesito saber explica explicame dime resume acerca sobre del las los de el la un una unos unas es son en y o a al su sus este esta estos estas ese esa eso lo mas gracias hola contiene dice significa trata informacion articulo pagina ficha conocer puedo hay tambien dar dame detalles favor' );
-            $words = array_values( array_filter( $matches[0], static function ( $word ) use ( $stop ) {
-                $folded = preg_replace( '/\p{Mn}/u', '', \Normalizer::normalize( $word, \Normalizer::FORM_D ) );
-                return mb_strlen( $word ) >= 3 && !in_array( $folded, $stop, true );
-            } ) );
-            if ( $words ) { $set = $engine->searchText( implode( ' ', array_slice( $words, 0, 8 ) ) ); }
-        }
-        if ( !$set ) { return []; }
-        $items = [];
-        foreach ( $set as $row ) {
-            $title = $row->getTitle();
-            if ( $title && $services->getPermissionManager()->userCan( 'read', $this->getUser(), $title ) ) {
-                if ( $withText ) {
-                    $source = $this->source( $title );
-                    if ( $source ) { $items[] = $source; }
-                } else {
-                    $items[] = [ 'title' => $title->getPrefixedText(), 'url' => $title->getLocalURL(), 'snippet' => strip_tags( $row->getTextSnippet() ) ];
-                }
-            }
-        }
-        return $items;
+        $found = ( new KnowledgeService( $this->getContext() ) )->search( $query, true );
+        return $withText ? array_slice( $found['items'], 0, 4 ) : array_map( static fn( $item )=>array_diff_key( $item, [ 'text'=>true ] ), $found['items'] );
     }
 
     public function getAllowedParams() {
         return [
-            'op' => [ self::PARAM_TYPE => [ 'status', 'moderate', 'search', 'assist', 'pdf' ], self::PARAM_REQUIRED => true ],
+            'op' => [ self::PARAM_TYPE => [ 'status', 'moderate', 'search', 'suggest', 'insights', 'assist', 'pdf' ], self::PARAM_REQUIRED => true ],
+            'searchmode' => [ self::PARAM_TYPE=>[ 'traditional', 'assisted' ], self::PARAM_DFLT=>'assisted' ],
+            'scope' => [ self::PARAM_TYPE=>[ 'all', 'articles', 'forums' ], self::PARAM_DFLT=>'all' ],
             'document' => [ self::PARAM_TYPE=>'integer', self::PARAM_DFLT=>0, self::PARAM_MIN=>0 ],
-            'pdfmode' => [ self::PARAM_TYPE=>[ 'extract', 'summarize' ], self::PARAM_DFLT=>'extract' ],
+            'pdfmode' => [ self::PARAM_TYPE=>[ 'extract', 'summarize', 'ask' ], self::PARAM_DFLT=>'extract' ],
             'externalok' => [ self::PARAM_TYPE=>'boolean', self::PARAM_DFLT=>false ],
-            'task' => [ self::PARAM_TYPE => [ 'answer', 'consult', 'summarize', 'explain', 'rewrite', 'translate', 'moderate' ], self::PARAM_DFLT => 'answer' ],
+            'task' => [ self::PARAM_TYPE => [ 'answer', 'consult', 'summarize', 'explain', 'rewrite', 'translate', 'moderate', 'organize', 'quiz', 'synthesize' ], self::PARAM_DFLT => 'answer' ],
             'text' => [ self::PARAM_TYPE => 'string', self::PARAM_DFLT => '', self::PARAM_MAX_BYTES => 48000 ],
             'query' => [ self::PARAM_TYPE => 'string', self::PARAM_DFLT => '', self::PARAM_MAX_BYTES => 4000 ],
             'previousquery' => [ self::PARAM_TYPE => 'string', self::PARAM_DFLT => '', self::PARAM_MAX_BYTES => 4000 ],

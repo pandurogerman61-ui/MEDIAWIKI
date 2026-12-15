@@ -1,5 +1,19 @@
 # Progreso
 
+## Aplicación de la especificación de conocimiento — 15 de diciembre de 2026
+
+Se creó el checkpoint `respaldo-pre-mejoras-20261215` y un respaldo completo antes de intervenir. Se restauró en una base independiente para los ensayos de escritura en 8083, conservando artículos, usuarios, revisiones y documentos originales. No se reinicializó la instalación principal. Inventario y plan: `PLAN_MEJORAS.md` y `docs/evidencias/mejoras-inventario.json`.
+
+Cambios: recuperación mediante API nativa con título/texto, expansión léxica y alternativa ortográfica; fuentes con revisión, fecha y categorías; sugerencias de temas/categorías; propuesta editable desde una discusión con atribución y traslado confirmado al editor nativo; intereses voluntarios guardados mediante opciones nativas con CSRF; indicadores administrativos y métricas agregadas del backend; traducción, preguntas de aprendizaje, organización de borradores y consulta sobre PDF seleccionado. Citizen y Mustache siguen siendo la base visual. Se corrigió la restricción que impedía colaborar en artículos a los grupos guía, coordinador y moderador; perfiles ajenos, archivos y administración conservan restricciones del servidor.
+
+Pruebas ejecutadas: 29 pruebas unitarias del backend; ciclo de conocimiento completo en navegador; cuatro herramientas con Ollama real; veinte consultas técnicas con fuentes verificadas; DiscussionTools con dos autores; tres casos de permisos actualizados; carga de estilos antes de JavaScript y sin JavaScript; adaptación de pantallas. Evidencias en `knowledge-cycle-results.json`, `knowledge-tools-results.json`, `knowledge-evaluation.json` y `foro-nativo.json`. Las estadísticas de la instalación principal no cambiaron durante la evaluación. No se ejecutó de nuevo toda la suite histórica.
+
+Se detectaron dos errores de contrato con fuentes cortas en las pruebas unitarias y se corrigió la selección de fragmentos. La evaluación inicial obtuvo 9/20 casos y la intermedia 18/20; se corrigieron búsquedas por título/acentos y la asociación de fragmento con identificador de fuente. La evaluación final obtuvo 20/20 casos técnicos. Esto no demuestra exactitud semántica universal, mejora de productividad ni sustituye evaluación humana; se conservan los intentos anteriores.
+
+Rendimiento: la primera medición después de modificar recursos excedió el objetivo en portada (2337 ms) e historial (2508 ms), conservada en `performance-mejoras-first.json`. Tras ejecutar el calentamiento normal, las 15 muestras quedaron por debajo de 2000 ms, máximo 1059 ms, y las cuatro acciones entre 277 y 327 ms: `performance-budget.json`. Se mide este equipo con servicios preparados, sin prometer el mismo tiempo durante arranque o concurrencia.
+
+Pendientes y límites: fichas turísticas académicas incompletas; sin OCR, embeddings ni índice global de PDF privados. No se activó proveedor externo ni facturación. Docker no pudo ejecutarse por indisponibilidad del motor. Cloud/HTTPS independiente continúa bloqueado por falta de servidor: el sistema local requiere la laptop encendida. El alcance vigente del instituto admite demostración local. Véase `docs/MEJORAS_CONOCIMIENTO.md`.
+
 Inicio del análisis: 3 de diciembre de 2026. Última verificación: 7 de diciembre de 2026 (America/Lima).
 
 ## Entorno observado

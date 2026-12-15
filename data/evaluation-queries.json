@@ -1,0 +1,22 @@
+[
+ {"id":1,"query":"¿Cómo preparar una ficha de ruta?","expected":["Preparar una ficha de ruta"]},
+ {"id":2,"query":"¿Cómo registrar observaciones de flora?","expected":["Registrar observaciones de flora"]},
+ {"id":3,"query":"Quiero compartir observaciones de fauna","expected":["Compartir observaciones de fauna"]},
+ {"id":4,"query":"¿Qué documenta la comunidad sobre cultura local?","expected":["Aprender de la cultura local"]},
+ {"id":5,"query":"¿Cómo responder consultas de visitantes?","expected":["Responder consultas de visitantes"]},
+ {"id":6,"query":"Quiero una lista colaborativa de equipamiento","expected":["Lista colaborativa de equipamiento"]},
+ {"id":7,"query":"¿Cuáles son los primeros pasos en GuíaWiki?","expected":["Primeros pasos en GuíaWiki"]},
+ {"id":8,"query":"¿Cómo organizar los procedimientos empresariales?","expected":["Organizar los procedimientos"]},
+ {"id":9,"query":"¿Cómo registrar una experiencia profesional?","expected":["Registrar una experiencia profesional"]},
+ {"id":10,"query":"Busco preguntas frecuentes de la comunidad","expected":["Preguntas frecuentes de la comunidad"]},
+ {"id":11,"query":"¿Cómo añadir referencias a un artículo?","expected":["Añadir referencias a un artículo"]},
+ {"id":12,"query":"¿Cómo revisar el historial de cambios?","expected":["Revisar el historial de cambios"]},
+ {"id":13,"query":"¿Cómo publicar documentos autorizados?","expected":["Publicar documentos autorizados"]},
+ {"id":14,"query":"¿Cómo dar la bienvenida a nuevos guías?","expected":["Dar la bienvenida a nuevos guías"]},
+ {"id":15,"query":"Quiero proponer mejoras a la comunidad","expected":["Proponer mejoras a la comunidad"]},
+ {"id":16,"query":"¿Cómo organizar una discusión?","expected":["Organizar una discusión"]},
+ {"id":17,"query":"¿Cómo comprobar información turística?","expected":["Comprobar información turística"]},
+ {"id":18,"query":"¿Cómo usar GuíaIA con criterio?","expected":["Usar GuíaIA con criterio"]},
+ {"id":19,"query":"¿Qué contiene la ficha del Lago Sandoval?","expected":["Lago Sandoval"]},
+ {"id":20,"query":"zxqv91827 planeta inexistente abcd90876","expected":[],"insufficient":true}
+]

@@ -10,6 +10,7 @@
   "AutoloadNamespaces": {"GuiaWiki\\": "includes/"},
   "MessagesDirs": {"GuiaWiki": ["i18n"]},
   "Hooks": {
+    "GetPreferences": "GuiaWiki\\Hooks::onGetPreferences",
     "SetupAfterCache": "GuiaWiki\\Hooks::onSetupAfterCache",
     "ResourceLoaderRegisterModules": "GuiaWiki\\Hooks::onResourceLoaderRegisterModules",
     "BeforePageDisplay": "GuiaWiki\\Hooks::onBeforePageDisplay",
@@ -32,8 +33,8 @@
       "remoteExtPath": "GuiaWiki"
     },
     "ext.guiawiki": {
-      "scripts": ["resources/guide-context.js", "resources/guide-assistant.js", "resources/guiawiki.js"],
-      "dependencies": ["ext.guiawiki.styles", "mediawiki.api", "mediawiki.util", "mediawiki.user"],
+      "scripts": ["resources/guide-context.js", "resources/guide-assistant.js", "resources/knowledge-tools.js", "resources/guiawiki.js"],
+      "dependencies": ["ext.guiawiki.styles", "mediawiki.api", "mediawiki.util", "mediawiki.user", "mediawiki.Title"],
       "localBasePath": "",
       "remoteExtPath": "GuiaWiki"
     }

@@ -21,12 +21,12 @@ class BackendClient {
             } );
     }
 
-    public static function call( string $route, $payload, string $mime = 'application/json', array $headers = [] ): array {
+    public static function call( string $route, $payload, string $mime = 'application/json', array $headers = [], float $timeout = 100 ): array {
         $services = MediaWikiServices::getInstance();
         $config = $services->getMainConfig();
         $body = is_string( $payload ) ? $payload : json_encode( $payload, JSON_UNESCAPED_UNICODE );
         $request = $services->getHttpRequestFactory()->create( rtrim( $config->get( 'GuiaWikiAIUrl' ), '/' ) . $route,
-            [ 'method'=>'POST', 'timeout'=>100, 'connectTimeout'=>3, 'followRedirects'=>false, 'postData'=>$body ], __METHOD__ );
+            [ 'method'=>'POST', 'timeout'=>$timeout, 'connectTimeout'=>min( 3, $timeout ), 'followRedirects'=>false, 'postData'=>$body ], __METHOD__ );
         $request->setHeader( 'Content-Type', $mime );
         $request->setHeader( 'Authorization', 'Bearer ' . $config->get( 'GuiaWikiAIToken' ) );
         foreach ( $headers as $name => $value ) { $request->setHeader( $name, $value ); }

@@ -18,9 +18,7 @@ class PortalRenderer {
     private function url( string $section = '' ): string { return \SpecialPage::getTitleFor( 'GuiaWiki', $section )->getLocalURL(); }
 
     private function canCreateArticles(): bool {
-        $user = $this->page->getUser();
-        return $user->isAllowed( 'guiawiki-admin' ) ||
-            ( !$user->isRegistered() && getenv( 'GUIAWIKI_ALLOW_ANONYMOUS_EDITS' ) === 'true' );
+        return ContributionPolicy::articles( $this->page->getUser() );
     }
 
     private function base( string $section ): array {
@@ -36,11 +34,13 @@ class PortalRenderer {
         $data = $this->base( $section );
         $query = mb_substr( trim( $this->page->getRequest()->getText( 'q' ) ), 0, 120 );
         $data['q'] = $query;
+        $data['canCreateArticles'] = $this->canCreateArticles();
         if ( $section === 'inicio' ) {
             $data['featured'] = $this->repository->pages( NS_MAIN, 4, '', [ 'Destinos amazónicos' ] );
             $data['activity'] = $this->repository->pages( [ NS_MAIN, NS_TALK ], 5 );
             $data['topics'] = array_slice( $this->repository->topics(), 0, 3 );
             $data['categories'] = array_slice( $this->repository->categories(), 0, 8 );
+            $data['participation'] = array_values( array_filter( $data['topics'], static fn( $topic )=>!empty( $topic['commentsKnown'] ) && $topic['comments'] < 2 ) );
             $template = 'Home';
         } elseif ( $section === 'wiki' || $section === 'naturaleza' ) {
             $category = mb_substr( $this->page->getRequest()->getText( 'category' ), 0, 100 );
@@ -62,6 +62,9 @@ class PortalRenderer {
             $data['uploadUrl'] = \SpecialPage::getTitleFor( 'Upload' )->getLocalURL();
             $data['canUpload'] = $this->page->getUser()->isAllowed( 'upload' );
             $data['privateUrl'] = \SpecialPage::getTitleFor( 'DocumentosPrivados' )->getLocalURL(); $template = 'Documents';
+        } elseif ( $section === 'espacio' ) {
+            $data = array_merge( $data, $this->repository->workspace() );
+            $template = 'Workspace';
         } elseif ( $section === 'admin' ) {
             if ( !$this->page->getUser()->isAllowed( 'guiawiki-admin' ) ) { throw new \PermissionsError( 'guiawiki-admin' ); }
             $data['activity'] = $this->repository->pages( [ NS_MAIN, NS_TALK, NS_PROJECT ], 8 );

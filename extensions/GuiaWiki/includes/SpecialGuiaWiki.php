@@ -9,7 +9,7 @@ class SpecialGuiaWiki extends \SpecialPage {
         if ( !$this->getUser()->isAllowed( 'read' ) ) { throw new \PermissionsError( 'read' ); }
         $section = $subPage ?: 'inicio';
         $titles = [ 'inicio'=>'El conocimiento nos conecta.', 'wiki'=>'Biblioteca Wiki', 'naturaleza'=>'Flora y fauna', 'foros'=>'Foros de discusión',
-            'comunidad'=>'Comunidad de guías', 'documentos'=>'Documentos', 'ayuda'=>'GuíaIA', 'admin'=>'Administración' ];
+            'comunidad'=>'Comunidad de guías', 'documentos'=>'Biblioteca documental', 'ayuda'=>'GuíaIA', 'espacio'=>'Mi espacio de trabajo', 'admin'=>'Administración' ];
         $out = $this->getOutput(); $out->addModules( 'ext.guiawiki' );
         $out->setPageTitle( $titles[$section] ?? 'GuíaWiki Amazonía' );
         if ( $section === 'admin' && !$this->getUser()->isAllowed( 'guiawiki-admin' ) ) { throw new \PermissionsError( 'guiawiki-admin' ); }

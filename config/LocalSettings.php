@@ -111,6 +111,8 @@ $wgLogRestrictions['guiawiki-private'] = 'guiawiki-private-admin';
 $wgRateLimits['edit']['user'] = [ 30, 60 ];
 $wgRateLimits['createaccount']['ip'] = [ 3, 3600 ];
 $wgRateLimits['guiaia']['user'] = [ 10, 60 ];
+$wgDefaultUserOptions['guiawiki-personalization'] = '0';
+$wgDefaultUserOptions['guiawiki-interests'] = '';
 // En local se procesa la cola nativa; Docker la atiende con el servicio jobs.
 $wgJobRunRate = getenv( 'GUIAWIKI_JOB_RUN_RATE' ) === '0' ? 0 : 1;
 

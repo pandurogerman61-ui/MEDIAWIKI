@@ -1,0 +1,1336 @@
+{
+  "passed": false,
+  "cases": [
+    {
+      "id": 1,
+      "query": "¿Cómo preparar una ficha de ruta?",
+      "expected": [
+        "Preparar una ficha de ruta"
+      ],
+      "traditional_ms": 133,
+      "assisted_retrieval_ms": 51,
+      "traditional_titles": [],
+      "assisted_titles": [
+        "Registrar una experiencia profesional"
+      ],
+      "traditional_expected_hit": false,
+      "assisted_expected_hit": false,
+      "method": "API de MediaWiki + expansión y similitud léxica por reglas",
+      "generation_request_ms": 1454,
+      "answer": "En esta demostración académica, aprendí sobre cómo preparar una ficha de ruta. La experiencia ocurrió durante la realización de una expedición en la Amazonía, donde tuve la oportunidad de aprender sobre la gestión de recursos, la planificación y la organización de una expedición. Esta experiencia me permitió entender cómo se deben estructurar y presentar las informaciones necesarias para un viaje en el campo, incluyendo cómo se debe organizar la información de la ruta, la descripción del itinerario, las recomendaciones de equipamiento y la documentación necesaria. Además, la interpretación de la información se basa en mis propias observaciones y experiencias, ya que no se trata de un procedimiento oficial, sino de una demostración académica. [1]",
+      "quote": "Explica qué aprendiste, cuándo ocurrió y qué parte es interpretación personal.",
+      "generated": true,
+      "provider": "ollama",
+      "sources": [
+        {
+          "pageid": 31,
+          "revision": 31,
+          "title": "Registrar una experiencia profesional",
+          "url": "/index.php?title=Registrar_una_experiencia_profesional",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/31",
+          "updated": "2026-12-06T18:04:30Z",
+          "categories": [
+            "Experiencias de los guías"
+          ],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Propuesta para la demostración Explica qué aprendiste, cuándo ocurrió y qué parte es interpret",
+          "kind": "Página Wiki"
+        }
+      ],
+      "source_revisions_verified": true,
+      "technical_case_passed": false,
+      "semantic_review": "Revisar la respuesta y su fragmento; coincidencia de referencia no prueba exactitud semántica."
+    },
+    {
+      "id": 2,
+      "query": "¿Cómo registrar observaciones de flora?",
+      "expected": [
+        "Registrar observaciones de flora"
+      ],
+      "traditional_ms": 37,
+      "assisted_retrieval_ms": 85,
+      "traditional_titles": [],
+      "assisted_titles": [
+        "Registrar observaciones de flora",
+        "Categoría:Flora",
+        "Discusión:Comunidad/Flora y fauna",
+        "GuíaWiki:Foros"
+      ],
+      "traditional_expected_hit": false,
+      "assisted_expected_hit": true,
+      "method": "API de MediaWiki + expansión y similitud léxica por reglas",
+      "generation_request_ms": 912,
+      "answer": "Para registrar observaciones de flora, puedes anotar el nombre conocido y describir los rasgos observados. Si la identificación no está confirmada, puedes indicarlo. No inventes nombres científicos ni usos medicinales. Adjunta únicamente fotografías propias o autorizadas. [2]",
+      "quote": "Aquí se reúnen aportes de demostración relacionados con flora.",
+      "generated": true,
+      "provider": "ollama",
+      "sources": [
+        {
+          "pageid": 23,
+          "revision": 23,
+          "title": "Registrar observaciones de flora",
+          "url": "/index.php?title=Registrar_observaciones_de_flora",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/23",
+          "updated": "2026-12-06T18:04:30Z",
+          "categories": [
+            "Flora"
+          ],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Propuesta para la demostración Anota el nombre conocido y describe los rasgos observados. Si l",
+          "kind": "Página Wiki"
+        },
+        {
+          "pageid": 4,
+          "revision": 4,
+          "title": "Categoría:Flora",
+          "url": "/index.php?title=Categor%C3%ADa:Flora",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/4",
+          "updated": "2026-12-06T18:04:29Z",
+          "categories": [],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Aquí se reúnen aportes de demostración relacionados con flora. Puedes consultar el historial d",
+          "kind": "Página Wiki"
+        },
+        {
+          "pageid": 58,
+          "revision": 58,
+          "title": "Discusión:Comunidad/Flora y fauna",
+          "url": "/index.php?title=Discusi%C3%B3n:Comunidad/Flora_y_fauna",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/58",
+          "updated": "2026-12-06T18:04:32Z",
+          "categories": [
+            "Foros"
+          ],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Pregunta de demostración ¿Cómo podemos compartir conocimientos sobre flora y fauna de forma cl",
+          "kind": "Discusión"
+        },
+        {
+          "pageid": 70,
+          "revision": 70,
+          "title": "GuíaWiki:Foros",
+          "url": "/index.php?title=Gu%C3%ADaWiki:Foros",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/70",
+          "updated": "2026-12-06T18:04:32Z",
+          "categories": [],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Conversaciones Estas son páginas de discusión de MediaWiki organizadas por tema. Usa Añadir te",
+          "kind": "Página Wiki"
+        }
+      ],
+      "source_revisions_verified": true,
+      "technical_case_passed": true,
+      "semantic_review": "Revisar la respuesta y su fragmento; coincidencia de referencia no prueba exactitud semántica."
+    },
+    {
+      "id": 3,
+      "query": "Quiero compartir observaciones de fauna",
+      "expected": [
+        "Compartir observaciones de fauna"
+      ],
+      "traditional_ms": 73,
+      "assisted_retrieval_ms": 132,
+      "traditional_titles": [],
+      "assisted_titles": [
+        "Compartir observaciones de fauna",
+        "Discusión:Comunidad/Flora y fauna",
+        "Categoría:Fauna",
+        "Discusión:Comunidad/Atención a visitantes",
+        "Discusión:Comunidad/Avisos de la comunidad",
+        "Discusión:Comunidad/Capacitación",
+        "Discusión:Comunidad/Consultas generales",
+        "Discusión:Comunidad/Convivencia y moderación",
+        "Discusión:Comunidad/Equipamiento turístico",
+        "Discusión:Comunidad/Experiencias profesionales",
+        "Discusión:Comunidad/Organización de documentos",
+        "Discusión:Comunidad/Referencias para nuevas fichas"
+      ],
+      "traditional_expected_hit": false,
+      "assisted_expected_hit": true,
+      "method": "API de MediaWiki + expansión y similitud léxica por reglas",
+      "generation_request_ms": 887,
+      "answer": "Podemos anotar lo que falta verificar antes de proponer una actualización. Esto asegurará la clara y verificable transmisión de conocimientos sobre flora y fauna. [2]",
+      "quote": "¿Cómo podemos compartir conocimientos sobre flora y fauna de forma clara y verificable?",
+      "generated": true,
+      "provider": "ollama",
+      "sources": [
+        {
+          "pageid": 24,
+          "revision": 24,
+          "title": "Compartir observaciones de fauna",
+          "url": "/index.php?title=Compartir_observaciones_de_fauna",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/24",
+          "updated": "2026-12-06T18:04:30Z",
+          "categories": [
+            "Fauna"
+          ],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Propuesta para la demostración Distingue la observación directa de los comentarios de terceros",
+          "kind": "Página Wiki"
+        },
+        {
+          "pageid": 58,
+          "revision": 58,
+          "title": "Discusión:Comunidad/Flora y fauna",
+          "url": "/index.php?title=Discusi%C3%B3n:Comunidad/Flora_y_fauna",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/58",
+          "updated": "2026-12-06T18:04:32Z",
+          "categories": [
+            "Foros"
+          ],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Pregunta de demostración ¿Cómo podemos compartir conocimientos sobre flora y fauna de forma cl",
+          "kind": "Discusión"
+        },
+        {
+          "pageid": 5,
+          "revision": 5,
+          "title": "Categoría:Fauna",
+          "url": "/index.php?title=Categor%C3%ADa:Fauna",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/5",
+          "updated": "2026-12-06T18:04:29Z",
+          "categories": [],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Aquí se reúnen aportes de demostración relacionados con fauna. Puedes consultar el historial d",
+          "kind": "Página Wiki"
+        },
+        {
+          "pageid": 60,
+          "revision": 60,
+          "title": "Discusión:Comunidad/Atención a visitantes",
+          "url": "/index.php?title=Discusi%C3%B3n:Comunidad/Atenci%C3%B3n_a_visitantes",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/60",
+          "updated": "2026-12-06T18:04:32Z",
+          "categories": [
+            "Foros"
+          ],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Pregunta de demostración ¿Cómo podemos compartir conocimientos sobre atención a visitantes de ",
+          "kind": "Discusión"
+        }
+      ],
+      "source_revisions_verified": true,
+      "technical_case_passed": true,
+      "semantic_review": "Revisar la respuesta y su fragmento; coincidencia de referencia no prueba exactitud semántica."
+    },
+    {
+      "id": 4,
+      "query": "¿Qué documenta la comunidad sobre cultura local?",
+      "expected": [
+        "Aprender de la cultura local"
+      ],
+      "traditional_ms": 109,
+      "assisted_retrieval_ms": 186,
+      "traditional_titles": [],
+      "assisted_titles": [
+        "Aprender de la cultura local",
+        "Categoría:Cultura local",
+        "Proponer mejoras a la comunidad",
+        "Discusión:Comunidad/Avisos de la comunidad",
+        "Bosques amazónicos",
+        "Collpas de guacamayos",
+        "Lago Sandoval",
+        "Reserva Nacional Tambopata",
+        "Río Madre de Dios",
+        "Senderos interpretativos",
+        "Añadir referencias a un artículo",
+        "Categoría:Avisos"
+      ],
+      "traditional_expected_hit": false,
+      "assisted_expected_hit": true,
+      "method": "API de MediaWiki + expansión y similitud léxica por reglas",
+      "generation_request_ms": 1124,
+      "answer": "La comunidad sobre cultura local se documenta en la fuente [1], donde se recomienda acreditar el contenido a la autoridad y evitar presentar experiencias personales como descripción de toda la comunidad. Esta práctica asegura la veracidad y el respeto a la autoridad en el contexto académico.",
+      "quote": "Atribuye el contenido a la fuente autorizada y evita presentar una experiencia individual como descripción de toda una comunidad.",
+      "generated": true,
+      "provider": "ollama",
+      "sources": [
+        {
+          "pageid": 25,
+          "revision": 25,
+          "title": "Aprender de la cultura local",
+          "url": "/index.php?title=Aprender_de_la_cultura_local",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/25",
+          "updated": "2026-12-06T18:04:30Z",
+          "categories": [
+            "Cultura local"
+          ],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Propuesta para la demostración Solicita autorización antes de publicar fotografías o relatos d",
+          "kind": "Página Wiki"
+        },
+        {
+          "pageid": 6,
+          "revision": 6,
+          "title": "Categoría:Cultura local",
+          "url": "/index.php?title=Categor%C3%ADa:Cultura_local",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/6",
+          "updated": "2026-12-06T18:04:29Z",
+          "categories": [],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Aquí se reúnen aportes de demostración relacionados con cultura local. Puedes consultar el his",
+          "kind": "Página Wiki"
+        },
+        {
+          "pageid": 37,
+          "revision": 37,
+          "title": "Proponer mejoras a la comunidad",
+          "url": "/index.php?title=Proponer_mejoras_a_la_comunidad",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/37",
+          "updated": "2026-12-06T18:04:31Z",
+          "categories": [
+            "Buenas prácticas"
+          ],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Propuesta para la demostración Describe el problema, añade un ejemplo sin datos personales y p",
+          "kind": "Página Wiki"
+        },
+        {
+          "pageid": 63,
+          "revision": 63,
+          "title": "Discusión:Comunidad/Avisos de la comunidad",
+          "url": "/index.php?title=Discusi%C3%B3n:Comunidad/Avisos_de_la_comunidad",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/63",
+          "updated": "2026-12-06T18:04:32Z",
+          "categories": [
+            "Foros"
+          ],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Pregunta de demostración ¿Cómo podemos compartir conocimientos sobre avisos de la comunidad de",
+          "kind": "Discusión"
+        }
+      ],
+      "source_revisions_verified": true,
+      "technical_case_passed": true,
+      "semantic_review": "Revisar la respuesta y su fragmento; coincidencia de referencia no prueba exactitud semántica."
+    },
+    {
+      "id": 5,
+      "query": "¿Cómo responder consultas de visitantes?",
+      "expected": [
+        "Responder consultas de visitantes"
+      ],
+      "traditional_ms": 40,
+      "assisted_retrieval_ms": 76,
+      "traditional_titles": [],
+      "assisted_titles": [
+        "Discusión:Comunidad/Atención a visitantes",
+        "Discusión:Comunidad/Consultas generales",
+        "GuíaWiki:Foros",
+        "Registrar una experiencia profesional"
+      ],
+      "traditional_expected_hit": false,
+      "assisted_expected_hit": false,
+      "method": "API de MediaWiki + expansión y similitud léxica por reglas",
+      "generation_request_ms": 1021,
+      "answer": "En la discusión de la plataforma GuíaWiki Amazonía, encontramos que las consultas generales son un tema común. Para compartir conocimientos sobre atención a visitantes, podemos anotar lo que falta verificar antes de proponer una actualización. Esta estrategia permite mantener la plataforma actualizada y verificable, manteniendo la integridad académica de la información. [3]",
+      "quote": "Estas son páginas de discusión de MediaWiki organizadas por tema.",
+      "generated": true,
+      "provider": "ollama",
+      "sources": [
+        {
+          "pageid": 60,
+          "revision": 60,
+          "title": "Discusión:Comunidad/Atención a visitantes",
+          "url": "/index.php?title=Discusi%C3%B3n:Comunidad/Atenci%C3%B3n_a_visitantes",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/60",
+          "updated": "2026-12-06T18:04:32Z",
+          "categories": [
+            "Foros"
+          ],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Pregunta de demostración ¿Cómo podemos compartir conocimientos sobre atención a visitantes de ",
+          "kind": "Discusión"
+        },
+        {
+          "pageid": 55,
+          "revision": 55,
+          "title": "Discusión:Comunidad/Consultas generales",
+          "url": "/index.php?title=Discusi%C3%B3n:Comunidad/Consultas_generales",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/55",
+          "updated": "2026-12-06T18:04:32Z",
+          "categories": [
+            "Foros"
+          ],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Pregunta de demostración ¿Cómo podemos compartir conocimientos sobre consultas generales de fo",
+          "kind": "Discusión"
+        },
+        {
+          "pageid": 70,
+          "revision": 70,
+          "title": "GuíaWiki:Foros",
+          "url": "/index.php?title=Gu%C3%ADaWiki:Foros",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/70",
+          "updated": "2026-12-06T18:04:32Z",
+          "categories": [],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Conversaciones Estas son páginas de discusión de MediaWiki organizadas por tema. Usa Añadir te",
+          "kind": "Página Wiki"
+        },
+        {
+          "pageid": 31,
+          "revision": 31,
+          "title": "Registrar una experiencia profesional",
+          "url": "/index.php?title=Registrar_una_experiencia_profesional",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/31",
+          "updated": "2026-12-06T18:04:30Z",
+          "categories": [
+            "Experiencias de los guías"
+          ],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Propuesta para la demostración Explica qué aprendiste, cuándo ocurrió y qué parte es interpret",
+          "kind": "Página Wiki"
+        }
+      ],
+      "source_revisions_verified": true,
+      "technical_case_passed": false,
+      "semantic_review": "Revisar la respuesta y su fragmento; coincidencia de referencia no prueba exactitud semántica."
+    },
+    {
+      "id": 6,
+      "query": "Quiero una lista colaborativa de equipamiento",
+      "expected": [
+        "Lista colaborativa de equipamiento"
+      ],
+      "traditional_ms": 87,
+      "assisted_retrieval_ms": 72,
+      "traditional_titles": [],
+      "assisted_titles": [
+        "Lista colaborativa de equipamiento",
+        "Categoría:Equipamiento",
+        "Discusión:Comunidad/Equipamiento turístico",
+        "GuíaWiki:Foros",
+        "Página principal",
+        "Usuario:Diego Selva Demo"
+      ],
+      "traditional_expected_hit": false,
+      "assisted_expected_hit": true,
+      "method": "API de MediaWiki + expansión y similitud léxica por reglas",
+      "generation_request_ms": 1029,
+      "answer": "Para obtener una lista colaborativa de equipamiento, puedes consultar la categoría 'Equipamiento' en la demostración académica de Amazonía Expediciones S.A.C. y sus integrantes. Esta categoría contiene aportes de demostración relacionados con el tema, lo que te permitirá obtener una lista de equipamiento turístico de forma clara y verificable. Recuerda revisar las fuentes mencionadas para asegurarte de que la información sea precisa y verificable. [2]",
+      "quote": "Aquí se reúnen aportes de demostración relacionados con equipamiento.",
+      "generated": true,
+      "provider": "ollama",
+      "sources": [
+        {
+          "pageid": 28,
+          "revision": 28,
+          "title": "Lista colaborativa de equipamiento",
+          "url": "/index.php?title=Lista_colaborativa_de_equipamiento",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/28",
+          "updated": "2026-12-06T18:04:30Z",
+          "categories": [
+            "Equipamiento"
+          ],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Propuesta para la demostración Registra el elemento, su función y la persona que revisó la lis",
+          "kind": "Página Wiki"
+        },
+        {
+          "pageid": 9,
+          "revision": 9,
+          "title": "Categoría:Equipamiento",
+          "url": "/index.php?title=Categor%C3%ADa:Equipamiento",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/9",
+          "updated": "2026-12-06T18:04:29Z",
+          "categories": [],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Aquí se reúnen aportes de demostración relacionados con equipamiento. Puedes consultar el hist",
+          "kind": "Página Wiki"
+        },
+        {
+          "pageid": 59,
+          "revision": 59,
+          "title": "Discusión:Comunidad/Equipamiento turístico",
+          "url": "/index.php?title=Discusi%C3%B3n:Comunidad/Equipamiento_tur%C3%ADstico",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/59",
+          "updated": "2026-12-06T18:04:32Z",
+          "categories": [
+            "Foros"
+          ],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Pregunta de demostración ¿Cómo podemos compartir conocimientos sobre equipamiento turístico de",
+          "kind": "Discusión"
+        },
+        {
+          "pageid": 70,
+          "revision": 70,
+          "title": "GuíaWiki:Foros",
+          "url": "/index.php?title=Gu%C3%ADaWiki:Foros",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/70",
+          "updated": "2026-12-06T18:04:32Z",
+          "categories": [],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Conversaciones Estas son páginas de discusión de MediaWiki organizadas por tema. Usa Añadir te",
+          "kind": "Página Wiki"
+        }
+      ],
+      "source_revisions_verified": true,
+      "technical_case_passed": true,
+      "semantic_review": "Revisar la respuesta y su fragmento; coincidencia de referencia no prueba exactitud semántica."
+    },
+    {
+      "id": 7,
+      "query": "¿Cuáles son los primeros pasos en GuíaWiki?",
+      "expected": [
+        "Primeros pasos en GuíaWiki"
+      ],
+      "traditional_ms": 115,
+      "assisted_retrieval_ms": 120,
+      "traditional_titles": [],
+      "assisted_titles": [
+        "GuíaWiki:Materiales para comenzar",
+        "GuíaWiki:Prueba de integración 1796580444",
+        "GuíaWiki:Prueba de integración 1796580570",
+        "GuíaWiki:Acerca de",
+        "Prueba académica de integración 1796581220",
+        "Prueba académica de integración 1796581678",
+        "Prueba académica de integración 1796612644",
+        "Prueba académica de integración 1796613885",
+        "Página principal"
+      ],
+      "traditional_expected_hit": false,
+      "assisted_expected_hit": false,
+      "method": "API de MediaWiki + expansión y similitud léxica por reglas",
+      "generation_request_ms": 637,
+      "answer": "Los primeros pasos en GuíaWiki son encontrar la plataforma, iniciar sesión, y luego navegar por la interfaz para comenzar a crear y editar contenido. [2]",
+      "quote": "Demostración académica: segunda revisión.",
+      "generated": true,
+      "provider": "ollama",
+      "sources": [
+        {
+          "pageid": 74,
+          "revision": 74,
+          "title": "GuíaWiki:Materiales para comenzar",
+          "url": "/index.php?title=Gu%C3%ADaWiki:Materiales_para_comenzar",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/74",
+          "updated": "2026-12-06T18:04:33Z",
+          "categories": [
+            "Avisos"
+          ],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Consulta Primeros pasos en GuíaWiki y Ayuda:Publicar conocimientos.",
+          "kind": "Página Wiki"
+        },
+        {
+          "pageid": 77,
+          "revision": 78,
+          "title": "GuíaWiki:Prueba de integración 1796580444",
+          "url": "/index.php?title=Gu%C3%ADaWiki:Prueba_de_integraci%C3%B3n_1796580444",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/78",
+          "updated": "2026-12-06T18:07:42Z",
+          "categories": [],
+          "truncated": false,
+          "snippet": "Demostración académica: segunda revisión. Primeros pasos en GuíaWiki",
+          "kind": "Página Wiki"
+        },
+        {
+          "pageid": 78,
+          "revision": 80,
+          "title": "GuíaWiki:Prueba de integración 1796580570",
+          "url": "/index.php?title=Gu%C3%ADaWiki:Prueba_de_integraci%C3%B3n_1796580570",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/80",
+          "updated": "2026-12-06T18:09:48Z",
+          "categories": [],
+          "truncated": false,
+          "snippet": "Demostración académica: segunda revisión. Primeros pasos en GuíaWiki",
+          "kind": "Página Wiki"
+        },
+        {
+          "pageid": 79,
+          "revision": 81,
+          "title": "GuíaWiki:Acerca de",
+          "url": "/index.php?title=Gu%C3%ADaWiki:Acerca_de",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/81",
+          "updated": "2026-12-06T18:14:07Z",
+          "categories": [],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. GuíaWiki Amazonía es un proyecto académico construido sobre MediaWiki. La empresa, los perfile",
+          "kind": "Página Wiki"
+        }
+      ],
+      "source_revisions_verified": true,
+      "technical_case_passed": false,
+      "semantic_review": "Revisar la respuesta y su fragmento; coincidencia de referencia no prueba exactitud semántica."
+    },
+    {
+      "id": 8,
+      "query": "¿Cómo organizar los procedimientos empresariales?",
+      "expected": [
+        "Organizar los procedimientos"
+      ],
+      "traditional_ms": 62,
+      "assisted_retrieval_ms": 129,
+      "traditional_titles": [],
+      "assisted_titles": [
+        "Categoría:Procedimientos empresariales",
+        "Organizar los procedimientos",
+        "Organizar una discusión",
+        "Categoría:Avisos",
+        "GuíaWiki:Acerca de",
+        "GuíaWiki:Limitación general de responsabilidad",
+        "Bosques amazónicos",
+        "Collpas de guacamayos",
+        "Lago Sandoval",
+        "Publicar documentos autorizados",
+        "Reserva Nacional Tambopata",
+        "Río Madre de Dios"
+      ],
+      "traditional_expected_hit": false,
+      "assisted_expected_hit": true,
+      "method": "API de MediaWiki + expansión y similitud léxica por reglas",
+      "generation_request_ms": 968,
+      "error": {
+        "code": "guiaia-unavailable",
+        "info": "Error desconocido: «No pude preparar una respuesta con un fragmento verificable. Prueba una pregunta más concreta o abre los artículos del buscador.»"
+      },
+      "insufficient_recognized": false,
+      "technical_case_passed": false,
+      "semantic_review": "Revisar la respuesta y su fragmento; coincidencia de referencia no prueba exactitud semántica."
+    },
+    {
+      "id": 9,
+      "query": "¿Cómo registrar una experiencia profesional?",
+      "expected": [
+        "Registrar una experiencia profesional"
+      ],
+      "traditional_ms": 73,
+      "assisted_retrieval_ms": 101,
+      "traditional_titles": [],
+      "assisted_titles": [
+        "Aprender de la cultura local"
+      ],
+      "traditional_expected_hit": false,
+      "assisted_expected_hit": false,
+      "method": "API de MediaWiki + expansión y similitud léxica por reglas",
+      "generation_request_ms": 891,
+      "answer": "Para la demostración solicitada, aseguramos la atribución del contenido a la fuente autorizada y evitamos presentar una experiencia individual como descripción de toda una comunidad. Esta práctica se basa en la ética de la investigación y la respetabilidad en la publicación de información. [1]",
+      "quote": "Atribuye el contenido a la fuente autorizada y evita presentar una experiencia individual como descripción de toda una comunidad.",
+      "generated": true,
+      "provider": "ollama",
+      "sources": [
+        {
+          "pageid": 25,
+          "revision": 25,
+          "title": "Aprender de la cultura local",
+          "url": "/index.php?title=Aprender_de_la_cultura_local",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/25",
+          "updated": "2026-12-06T18:04:30Z",
+          "categories": [
+            "Cultura local"
+          ],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Propuesta para la demostración Solicita autorización antes de publicar fotografías o relatos d",
+          "kind": "Página Wiki"
+        }
+      ],
+      "source_revisions_verified": true,
+      "technical_case_passed": false,
+      "semantic_review": "Revisar la respuesta y su fragmento; coincidencia de referencia no prueba exactitud semántica."
+    },
+    {
+      "id": 10,
+      "query": "Busco preguntas frecuentes de la comunidad",
+      "expected": [
+        "Preguntas frecuentes de la comunidad"
+      ],
+      "traditional_ms": 62,
+      "assisted_retrieval_ms": 114,
+      "traditional_titles": [],
+      "assisted_titles": [
+        "Preguntas frecuentes de la comunidad",
+        "Categoría:Preguntas frecuentes",
+        "Discusión:Comunidad/Preguntas sobre el historial",
+        "Discusión:Comunidad/Avisos de la comunidad",
+        "GuíaWiki:Foros",
+        "Página principal",
+        "Aprender de la cultura local",
+        "Bosques amazónicos",
+        "Categoría:Avisos",
+        "Categoría:Foros",
+        "Collpas de guacamayos",
+        "Comunicación respetuosa"
+      ],
+      "traditional_expected_hit": false,
+      "assisted_expected_hit": true,
+      "method": "API de MediaWiki + expansión y similitud léxica por reglas",
+      "generation_request_ms": 634,
+      "answer": "Propuesta de ejemplo: enlazar el artículo relacionado y revisar juntos sus fuentes. [3]",
+      "quote": "¿Cómo podemos compartir conocimientos sobre preguntas sobre el historial de forma clara y verificable?",
+      "generated": true,
+      "provider": "ollama",
+      "sources": [
+        {
+          "pageid": 32,
+          "revision": 32,
+          "title": "Preguntas frecuentes de la comunidad",
+          "url": "/index.php?title=Preguntas_frecuentes_de_la_comunidad",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/32",
+          "updated": "2026-12-06T18:04:30Z",
+          "categories": [
+            "Preguntas frecuentes"
+          ],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Propuesta para la demostración Para editar necesitas iniciar sesión. El historial permite ver ",
+          "kind": "Página Wiki"
+        },
+        {
+          "pageid": 13,
+          "revision": 13,
+          "title": "Categoría:Preguntas frecuentes",
+          "url": "/index.php?title=Categor%C3%ADa:Preguntas_frecuentes",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/13",
+          "updated": "2026-12-06T18:04:29Z",
+          "categories": [],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Aquí se reúnen aportes de demostración relacionados con preguntas frecuentes. Puedes consultar",
+          "kind": "Página Wiki"
+        },
+        {
+          "pageid": 68,
+          "revision": 68,
+          "title": "Discusión:Comunidad/Preguntas sobre el historial",
+          "url": "/index.php?title=Discusi%C3%B3n:Comunidad/Preguntas_sobre_el_historial",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/68",
+          "updated": "2026-12-06T18:04:32Z",
+          "categories": [
+            "Foros"
+          ],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Pregunta de demostración ¿Cómo podemos compartir conocimientos sobre preguntas sobre el histor",
+          "kind": "Discusión"
+        },
+        {
+          "pageid": 63,
+          "revision": 63,
+          "title": "Discusión:Comunidad/Avisos de la comunidad",
+          "url": "/index.php?title=Discusi%C3%B3n:Comunidad/Avisos_de_la_comunidad",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/63",
+          "updated": "2026-12-06T18:04:32Z",
+          "categories": [
+            "Foros"
+          ],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Pregunta de demostración ¿Cómo podemos compartir conocimientos sobre avisos de la comunidad de",
+          "kind": "Discusión"
+        }
+      ],
+      "source_revisions_verified": true,
+      "technical_case_passed": true,
+      "semantic_review": "Revisar la respuesta y su fragmento; coincidencia de referencia no prueba exactitud semántica."
+    },
+    {
+      "id": 11,
+      "query": "¿Cómo añadir referencias a un artículo?",
+      "expected": [
+        "Añadir referencias a un artículo"
+      ],
+      "traditional_ms": 78,
+      "assisted_retrieval_ms": 88,
+      "traditional_titles": [],
+      "assisted_titles": [
+        "Discusión:Comunidad/Referencias para nuevas fichas",
+        "GuíaWiki:Foros",
+        "Ayuda:Publicar conocimientos",
+        "Bosques amazónicos",
+        "Collpas de guacamayos",
+        "Lago Sandoval",
+        "Preparar una ficha de ruta",
+        "Reserva Nacional Tambopata",
+        "Río Madre de Dios",
+        "Senderos interpretativos"
+      ],
+      "traditional_expected_hit": false,
+      "assisted_expected_hit": false,
+      "method": "API de MediaWiki + expansión y similitud léxica por reglas",
+      "generation_request_ms": 989,
+      "answer": "Para compartir conocimientos sobre referencias para nuevas fichas de forma clara y verificable, podemos anotar lo que falta verificar antes de proponer una actualización. Esto asegura que la información sea verificable y contribuya a la mejora continua de la plataforma. [1]",
+      "quote": "¿Cómo podemos compartir conocimientos sobre referencias para nuevas fichas de forma clara y verificable?",
+      "generated": true,
+      "provider": "ollama",
+      "sources": [
+        {
+          "pageid": 64,
+          "revision": 64,
+          "title": "Discusión:Comunidad/Referencias para nuevas fichas",
+          "url": "/index.php?title=Discusi%C3%B3n:Comunidad/Referencias_para_nuevas_fichas",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/64",
+          "updated": "2026-12-06T18:04:32Z",
+          "categories": [
+            "Foros"
+          ],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Pregunta de demostración ¿Cómo podemos compartir conocimientos sobre referencias para nuevas f",
+          "kind": "Discusión"
+        },
+        {
+          "pageid": 70,
+          "revision": 70,
+          "title": "GuíaWiki:Foros",
+          "url": "/index.php?title=Gu%C3%ADaWiki:Foros",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/70",
+          "updated": "2026-12-06T18:04:32Z",
+          "categories": [],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Conversaciones Estas son páginas de discusión de MediaWiki organizadas por tema. Usa Añadir te",
+          "kind": "Página Wiki"
+        },
+        {
+          "pageid": 49,
+          "revision": 49,
+          "title": "Ayuda:Publicar conocimientos",
+          "url": "/index.php?title=Ayuda:Publicar_conocimientos",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/49",
+          "updated": "2026-12-06T18:04:31Z",
+          "categories": [],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Crear o editar # Inicia sesión. # Usa GuíaIA y selecciona Crear un artículo, o abre un artícul",
+          "kind": "Página Wiki"
+        },
+        {
+          "pageid": 20,
+          "revision": 20,
+          "title": "Bosques amazónicos",
+          "url": "/index.php?title=Bosques_amaz%C3%B3nicos",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/20",
+          "updated": "2026-12-06T18:04:30Z",
+          "categories": [
+            "Destinos amazónicos",
+            "Rutas turísticas"
+          ],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Antes de completar esta ficha Documenta la descripción y la ubicación con fuentes verificables",
+          "kind": "Página Wiki"
+        }
+      ],
+      "source_revisions_verified": true,
+      "technical_case_passed": false,
+      "semantic_review": "Revisar la respuesta y su fragmento; coincidencia de referencia no prueba exactitud semántica."
+    },
+    {
+      "id": 12,
+      "query": "¿Cómo revisar el historial de cambios?",
+      "expected": [
+        "Revisar el historial de cambios"
+      ],
+      "traditional_ms": 69,
+      "assisted_retrieval_ms": 293,
+      "traditional_titles": [],
+      "assisted_titles": [
+        "Revisar el historial de cambios",
+        "Categoría:Buenas prácticas",
+        "Categoría:Capacitación",
+        "Categoría:Cultura local",
+        "Categoría:Destinos amazónicos",
+        "Categoría:Equipamiento",
+        "Categoría:Fauna",
+        "Categoría:Flora",
+        "Categoría:Preguntas frecuentes",
+        "Categoría:Procedimientos empresariales",
+        "Categoría:Rutas turísticas",
+        "Dar la bienvenida a nuevos guías"
+      ],
+      "traditional_expected_hit": false,
+      "assisted_expected_hit": true,
+      "method": "API de MediaWiki + expansión y similitud léxica por reglas",
+      "generation_request_ms": 949,
+      "answer": "Para revisar el historial de cambios en la plataforma, simplemente selecciona dos revisiones para comparar sus diferencias. Una restauración crea una nueva revisión, manteniendo el historial anterior intacto. [1]",
+      "quote": "Una restauración genera una nueva revisión; no borra el historial anterior.",
+      "generated": true,
+      "provider": "ollama",
+      "sources": [
+        {
+          "pageid": 34,
+          "revision": 34,
+          "title": "Revisar el historial de cambios",
+          "url": "/index.php?title=Revisar_el_historial_de_cambios",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/34",
+          "updated": "2026-12-06T18:04:30Z",
+          "categories": [
+            "Capacitación"
+          ],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Propuesta para la demostración Abre la pestaña Historial. Selecciona dos revisiones para compa",
+          "kind": "Página Wiki"
+        },
+        {
+          "pageid": 8,
+          "revision": 8,
+          "title": "Categoría:Buenas prácticas",
+          "url": "/index.php?title=Categor%C3%ADa:Buenas_pr%C3%A1cticas",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/8",
+          "updated": "2026-12-06T18:04:29Z",
+          "categories": [],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Aquí se reúnen aportes de demostración relacionados con buenas prácticas. Puedes consultar el ",
+          "kind": "Página Wiki"
+        },
+        {
+          "pageid": 10,
+          "revision": 10,
+          "title": "Categoría:Capacitación",
+          "url": "/index.php?title=Categor%C3%ADa:Capacitaci%C3%B3n",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/10",
+          "updated": "2026-12-06T18:04:29Z",
+          "categories": [],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Aquí se reúnen aportes de demostración relacionados con capacitación. Puedes consultar el hist",
+          "kind": "Página Wiki"
+        },
+        {
+          "pageid": 6,
+          "revision": 6,
+          "title": "Categoría:Cultura local",
+          "url": "/index.php?title=Categor%C3%ADa:Cultura_local",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/6",
+          "updated": "2026-12-06T18:04:29Z",
+          "categories": [],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Aquí se reúnen aportes de demostración relacionados con cultura local. Puedes consultar el his",
+          "kind": "Página Wiki"
+        }
+      ],
+      "source_revisions_verified": true,
+      "technical_case_passed": true,
+      "semantic_review": "Revisar la respuesta y su fragmento; coincidencia de referencia no prueba exactitud semántica."
+    },
+    {
+      "id": 13,
+      "query": "¿Cómo publicar documentos autorizados?",
+      "expected": [
+        "Publicar documentos autorizados"
+      ],
+      "traditional_ms": 111,
+      "assisted_retrieval_ms": 150,
+      "traditional_titles": [],
+      "assisted_titles": [
+        "Publicar documentos autorizados",
+        "Discusión:Comunidad/Organización de documentos",
+        "Aprender de la cultura local",
+        "Compartir observaciones de fauna",
+        "GuíaWiki:Foros",
+        "GuíaWiki:Materiales para comenzar",
+        "Preguntas frecuentes de la comunidad",
+        "Usar GuíaIA con criterio"
+      ],
+      "traditional_expected_hit": false,
+      "assisted_expected_hit": true,
+      "method": "API de MediaWiki + expansión y similitud léxica por reglas",
+      "generation_request_ms": 1144,
+      "answer": "Compartir conocimientos sobre organización de documentos de forma clara y verificable puede implicar la utilización de foros y comunidades de discusión. Añadir una descripción detallada y una categoría específica, como 'Procedimientos empresariales', es una buena práctica para organizar el contenido. Además, es importante documentar las fuentes de cualquier dato real que incorpores para garantizar la veracidad del contenido. [2]",
+      "quote": "¿Cómo podemos compartir conocimientos sobre organización de documentos de forma clara y verificable?",
+      "generated": true,
+      "provider": "ollama",
+      "sources": [
+        {
+          "pageid": 35,
+          "revision": 35,
+          "title": "Publicar documentos autorizados",
+          "url": "/index.php?title=Publicar_documentos_autorizados",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/35",
+          "updated": "2026-12-06T18:04:30Z",
+          "categories": [
+            "Procedimientos empresariales"
+          ],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Propuesta para la demostración Comprueba que tienes permiso para compartir el archivo. Se admi",
+          "kind": "Página Wiki"
+        },
+        {
+          "pageid": 65,
+          "revision": 65,
+          "title": "Discusión:Comunidad/Organización de documentos",
+          "url": "/index.php?title=Discusi%C3%B3n:Comunidad/Organizaci%C3%B3n_de_documentos",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/65",
+          "updated": "2026-12-06T18:04:32Z",
+          "categories": [
+            "Foros"
+          ],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Pregunta de demostración ¿Cómo podemos compartir conocimientos sobre organización de documento",
+          "kind": "Discusión"
+        },
+        {
+          "pageid": 25,
+          "revision": 25,
+          "title": "Aprender de la cultura local",
+          "url": "/index.php?title=Aprender_de_la_cultura_local",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/25",
+          "updated": "2026-12-06T18:04:30Z",
+          "categories": [
+            "Cultura local"
+          ],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Propuesta para la demostración Solicita autorización antes de publicar fotografías o relatos d",
+          "kind": "Página Wiki"
+        },
+        {
+          "pageid": 24,
+          "revision": 24,
+          "title": "Compartir observaciones de fauna",
+          "url": "/index.php?title=Compartir_observaciones_de_fauna",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/24",
+          "updated": "2026-12-06T18:04:30Z",
+          "categories": [
+            "Fauna"
+          ],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Propuesta para la demostración Distingue la observación directa de los comentarios de terceros",
+          "kind": "Página Wiki"
+        }
+      ],
+      "source_revisions_verified": true,
+      "technical_case_passed": true,
+      "semantic_review": "Revisar la respuesta y su fragmento; coincidencia de referencia no prueba exactitud semántica."
+    },
+    {
+      "id": 14,
+      "query": "¿Cómo dar la bienvenida a nuevos guías?",
+      "expected": [
+        "Dar la bienvenida a nuevos guías"
+      ],
+      "traditional_ms": 62,
+      "assisted_retrieval_ms": 42,
+      "traditional_titles": [],
+      "assisted_titles": [],
+      "traditional_expected_hit": false,
+      "assisted_expected_hit": false,
+      "method": "API de MediaWiki + expansión y similitud léxica por reglas",
+      "generation_request_ms": 53,
+      "error": {
+        "code": "guiaia-unavailable",
+        "info": "Error desconocido: «No hay artículos autorizados suficientes para esta consulta.»"
+      },
+      "insufficient_recognized": true,
+      "technical_case_passed": false,
+      "semantic_review": "Revisar la respuesta y su fragmento; coincidencia de referencia no prueba exactitud semántica."
+    },
+    {
+      "id": 15,
+      "query": "Quiero proponer mejoras a la comunidad",
+      "expected": [
+        "Proponer mejoras a la comunidad"
+      ],
+      "traditional_ms": 103,
+      "assisted_retrieval_ms": 223,
+      "traditional_titles": [],
+      "assisted_titles": [
+        "Discusión:Comunidad/Avisos de la comunidad",
+        "Aprender de la cultura local",
+        "Bosques amazónicos",
+        "Categoría:Atención al turista",
+        "Categoría:Buenas prácticas",
+        "Categoría:Capacitación",
+        "Categoría:Cultura local",
+        "Categoría:Destinos amazónicos",
+        "Categoría:Equipamiento",
+        "Categoría:Experiencias de los guías",
+        "Categoría:Fauna",
+        "Categoría:Flora"
+      ],
+      "traditional_expected_hit": false,
+      "assisted_expected_hit": false,
+      "method": "API de MediaWiki + expansión y similitud léxica por reglas",
+      "generation_request_ms": 983,
+      "answer": "Para compartir conocimientos sobre avisos de la comunidad de forma clara y verificable, sugerimos enlazar el artículo relacionado y revisar juntos sus fuentes. Esto asegura la veracidad y el contexto del contenido, facilitando una comprensión más completa y detallada. [1]",
+      "quote": "¿Cómo podemos compartir conocimientos sobre avisos de la comunidad de forma clara y verificable?",
+      "generated": true,
+      "provider": "ollama",
+      "sources": [
+        {
+          "pageid": 63,
+          "revision": 63,
+          "title": "Discusión:Comunidad/Avisos de la comunidad",
+          "url": "/index.php?title=Discusi%C3%B3n:Comunidad/Avisos_de_la_comunidad",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/63",
+          "updated": "2026-12-06T18:04:32Z",
+          "categories": [
+            "Foros"
+          ],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Pregunta de demostración ¿Cómo podemos compartir conocimientos sobre avisos de la comunidad de",
+          "kind": "Discusión"
+        },
+        {
+          "pageid": 25,
+          "revision": 25,
+          "title": "Aprender de la cultura local",
+          "url": "/index.php?title=Aprender_de_la_cultura_local",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/25",
+          "updated": "2026-12-06T18:04:30Z",
+          "categories": [
+            "Cultura local"
+          ],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Propuesta para la demostración Solicita autorización antes de publicar fotografías o relatos d",
+          "kind": "Página Wiki"
+        },
+        {
+          "pageid": 20,
+          "revision": 20,
+          "title": "Bosques amazónicos",
+          "url": "/index.php?title=Bosques_amaz%C3%B3nicos",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/20",
+          "updated": "2026-12-06T18:04:30Z",
+          "categories": [
+            "Destinos amazónicos",
+            "Rutas turísticas"
+          ],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Antes de completar esta ficha Documenta la descripción y la ubicación con fuentes verificables",
+          "kind": "Página Wiki"
+        },
+        {
+          "pageid": 7,
+          "revision": 7,
+          "title": "Categoría:Atención al turista",
+          "url": "/index.php?title=Categor%C3%ADa:Atenci%C3%B3n_al_turista",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/7",
+          "updated": "2026-12-06T18:04:29Z",
+          "categories": [],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Aquí se reúnen aportes de demostración relacionados con atención al turista. Puedes consultar ",
+          "kind": "Página Wiki"
+        }
+      ],
+      "source_revisions_verified": true,
+      "technical_case_passed": false,
+      "semantic_review": "Revisar la respuesta y su fragmento; coincidencia de referencia no prueba exactitud semántica."
+    },
+    {
+      "id": 16,
+      "query": "¿Cómo organizar una discusión?",
+      "expected": [
+        "Organizar una discusión"
+      ],
+      "traditional_ms": 65,
+      "assisted_retrieval_ms": 116,
+      "traditional_titles": [],
+      "assisted_titles": [
+        "Bosques amazónicos",
+        "Collpas de guacamayos",
+        "Lago Sandoval",
+        "Reserva Nacional Tambopata",
+        "Río Madre de Dios",
+        "Senderos interpretativos"
+      ],
+      "traditional_expected_hit": false,
+      "assisted_expected_hit": false,
+      "method": "API de MediaWiki + expansión y similitud léxica por reglas",
+      "generation_request_ms": 1183,
+      "answer": "Para organizar una discusión, es importante tener en cuenta los siguientes puntos: asegúrate de tener una estructura clara, invita a participantes interesados, proporciona materiales de estudio y facilita un espacio seguro y accesible para la interacción. También es importante mantener la calma y la paciencia, ya que puede ser un proceso dinámico y emocionalmente cargado. Recuerda que la comunicación efectiva es clave para lograr un debate constructivo y respetuoso. [1]",
+      "quote": "Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.",
+      "generated": true,
+      "provider": "ollama",
+      "sources": [
+        {
+          "pageid": 20,
+          "revision": 20,
+          "title": "Bosques amazónicos",
+          "url": "/index.php?title=Bosques_amaz%C3%B3nicos",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/20",
+          "updated": "2026-12-06T18:04:30Z",
+          "categories": [
+            "Destinos amazónicos",
+            "Rutas turísticas"
+          ],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Antes de completar esta ficha Documenta la descripción y la ubicación con fuentes verificables",
+          "kind": "Página Wiki"
+        },
+        {
+          "pageid": 18,
+          "revision": 18,
+          "title": "Collpas de guacamayos",
+          "url": "/index.php?title=Collpas_de_guacamayos",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/18",
+          "updated": "2026-12-06T18:04:30Z",
+          "categories": [
+            "Destinos amazónicos",
+            "Rutas turísticas"
+          ],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Antes de completar esta ficha Documenta la descripción y la ubicación con fuentes verificables",
+          "kind": "Página Wiki"
+        },
+        {
+          "pageid": 16,
+          "revision": 16,
+          "title": "Lago Sandoval",
+          "url": "/index.php?title=Lago_Sandoval",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/16",
+          "updated": "2026-12-06T18:04:29Z",
+          "categories": [
+            "Destinos amazónicos",
+            "Rutas turísticas"
+          ],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Antes de completar esta ficha Documenta la descripción y la ubicación con fuentes verificables",
+          "kind": "Página Wiki"
+        },
+        {
+          "pageid": 17,
+          "revision": 17,
+          "title": "Reserva Nacional Tambopata",
+          "url": "/index.php?title=Reserva_Nacional_Tambopata",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/17",
+          "updated": "2026-12-06T18:04:29Z",
+          "categories": [
+            "Destinos amazónicos",
+            "Rutas turísticas"
+          ],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Antes de completar esta ficha Documenta la descripción y la ubicación con fuentes verificables",
+          "kind": "Página Wiki"
+        }
+      ],
+      "source_revisions_verified": true,
+      "technical_case_passed": false,
+      "semantic_review": "Revisar la respuesta y su fragmento; coincidencia de referencia no prueba exactitud semántica."
+    },
+    {
+      "id": 17,
+      "query": "¿Cómo comprobar información turística?",
+      "expected": [
+        "Comprobar información turística"
+      ],
+      "traditional_ms": 85,
+      "assisted_retrieval_ms": 63,
+      "traditional_titles": [],
+      "assisted_titles": [],
+      "traditional_expected_hit": false,
+      "assisted_expected_hit": false,
+      "method": "API de MediaWiki + expansión y similitud léxica por reglas",
+      "generation_request_ms": 171,
+      "error": {
+        "code": "guiaia-unavailable",
+        "info": "Error desconocido: «No hay artículos autorizados suficientes para esta consulta.»"
+      },
+      "insufficient_recognized": true,
+      "technical_case_passed": false,
+      "semantic_review": "Revisar la respuesta y su fragmento; coincidencia de referencia no prueba exactitud semántica."
+    },
+    {
+      "id": 18,
+      "query": "¿Cómo usar GuíaIA con criterio?",
+      "expected": [
+        "Usar GuíaIA con criterio"
+      ],
+      "traditional_ms": 36,
+      "assisted_retrieval_ms": 166,
+      "traditional_titles": [],
+      "assisted_titles": [
+        "GuíaWiki:Convivencia en los foros",
+        "Categoría:Atención al turista",
+        "Categoría:Buenas prácticas",
+        "Categoría:Capacitación",
+        "Categoría:Cultura local",
+        "Categoría:Destinos amazónicos",
+        "Categoría:Equipamiento",
+        "Categoría:Fauna",
+        "Categoría:Flora",
+        "Categoría:Preguntas frecuentes",
+        "Categoría:Procedimientos empresariales",
+        "Categoría:Rutas turísticas"
+      ],
+      "traditional_expected_hit": false,
+      "assisted_expected_hit": false,
+      "method": "API de MediaWiki + expansión y similitud léxica por reglas",
+      "generation_request_ms": 1191,
+      "error": {
+        "code": "guiaia-unavailable",
+        "info": "Error desconocido: «No pude preparar una respuesta con un fragmento verificable. Prueba una pregunta más concreta o abre los artículos del buscador.»"
+      },
+      "insufficient_recognized": false,
+      "technical_case_passed": false,
+      "semantic_review": "Revisar la respuesta y su fragmento; coincidencia de referencia no prueba exactitud semántica."
+    },
+    {
+      "id": 19,
+      "query": "¿Qué contiene la ficha del Lago Sandoval?",
+      "expected": [
+        "Lago Sandoval"
+      ],
+      "traditional_ms": 51,
+      "assisted_retrieval_ms": 99,
+      "traditional_titles": [],
+      "assisted_titles": [
+        "Lago Sandoval"
+      ],
+      "traditional_expected_hit": false,
+      "assisted_expected_hit": true,
+      "method": "API de MediaWiki + expansión y similitud léxica por reglas",
+      "generation_request_ms": 1160,
+      "answer": "La ficha del Lago Sandoval contiene una descripción detallada del lago, incluyendo su ubicación geográfica. No se proporciona información sobre tarifas, horarios, coordenadas o restricciones, lo que indica que aún falta documentar esta información. La ubicación del lago se encuentra en la región amazónica, específicamente en la provincia de Amazonas, en el departamento de Loreto, Perú. No se proporciona información sobre la comunidad local o el aporte de la comunidad en esta ficha, lo que sugiere que aún falta documentar esta información en la página de discusión. [1]",
+      "quote": "Documenta la descripción y la ubicación con fuentes verificables.",
+      "generated": true,
+      "provider": "ollama",
+      "sources": [
+        {
+          "pageid": 16,
+          "revision": 16,
+          "title": "Lago Sandoval",
+          "url": "/index.php?title=Lago_Sandoval",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/16",
+          "updated": "2026-12-06T18:04:29Z",
+          "categories": [
+            "Destinos amazónicos",
+            "Rutas turísticas"
+          ],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Antes de completar esta ficha Documenta la descripción y la ubicación con fuentes verificables",
+          "kind": "Página Wiki"
+        }
+      ],
+      "source_revisions_verified": true,
+      "technical_case_passed": true,
+      "semantic_review": "Revisar la respuesta y su fragmento; coincidencia de referencia no prueba exactitud semántica."
+    },
+    {
+      "id": 20,
+      "query": "zxqv91827 planeta inexistente abcd90876",
+      "expected": [],
+      "insufficient": true,
+      "traditional_ms": 60,
+      "assisted_retrieval_ms": 45,
+      "traditional_titles": [],
+      "assisted_titles": [],
+      "traditional_expected_hit": false,
+      "assisted_expected_hit": false,
+      "method": "API de MediaWiki + expansión y similitud léxica por reglas",
+      "generation_request_ms": 107,
+      "error": {
+        "code": "guiaia-unavailable",
+        "info": "Error desconocido: «No hay artículos autorizados suficientes para esta consulta.»"
+      },
+      "insufficient_recognized": true,
+      "technical_case_passed": true,
+      "semantic_review": "Revisar la respuesta y su fragmento; coincidencia de referencia no prueba exactitud semántica."
+    }
+  ],
+  "scope": "MediaWiki y proveedor local reales; sólo lectura. Cobertura por título esperado y revisión existente; no mide tiempo humano, satisfacción ni exactitud semántica universal. Corpus de demostración.",
+  "human_study": false,
+  "embedding_index": false,
+  "baseline_statistics": {
+    "pages": 95,
+    "articles": 4,
+    "edits": 107,
+    "images": 4,
+    "users": 10,
+    "activeusers": 10,
+    "admins": 1,
+    "jobs": 0
+  },
+  "statistics_after": {
+    "pages": 95,
+    "articles": 4,
+    "edits": 107,
+    "images": 4,
+    "users": 10,
+    "activeusers": 10,
+    "admins": 1,
+    "jobs": 0
+  },
+  "technical_cases_passed": 9
+}

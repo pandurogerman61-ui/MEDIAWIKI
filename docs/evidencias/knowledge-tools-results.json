@@ -1,0 +1,70 @@
+{
+  "passed": true,
+  "base": "http://127.0.0.1:8083",
+  "checks": [
+    "Preguntas de aprendizaje, traducción de artículo, organización de borrador y pregunta sobre PDF: respuestas reales de Ollama",
+    "Alternativa ortográfica y categorías existentes identificadas como reglas",
+    "La consulta PDF anónima sigue denegada",
+    "Indicadores y métricas agregadas del servicio obtenidos con administrador real"
+  ],
+  "operations": [
+    {
+      "task": "quiz",
+      "elapsed_ms": 975,
+      "sources": [
+        {
+          "pageid": 26,
+          "revision": 26,
+          "title": "Responder consultas de visitantes",
+          "url": "/index.php?title=Responder_consultas_de_visitantes",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/26",
+          "updated": "2026-12-06T18:04:30Z",
+          "categories": [
+            "Atención al turista"
+          ],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Propuesta para la demostración Lee la consulta completa, responde con información comprobada y"
+        }
+      ],
+      "text": "1. ¿Cómo se llama la empresa que ofrece las expediciones en la demostración académica?\n   Respuesta: Amazonía Expediciones S.A.C.\n\n2. ¿Qué tipo de información se recopila en las fuentes de la demostración académica?\n   Respuesta: Las fuentes proporcionan información sobre consultas de visitantes y procedimientos académicos.\n\n3. ¿Qué tipo de información se necesita para completar la demostración académica?\n   Respuesta: Se necesita información sobre la propuesta para la demostración, mejoras en la discusión del artículo y documentación de fuentes."
+    },
+    {
+      "task": "translate",
+      "elapsed_ms": 1702,
+      "sources": [
+        {
+          "pageid": 16,
+          "revision": 16,
+          "title": "Lago Sandoval",
+          "url": "/index.php?title=Lago_Sandoval",
+          "revisionUrl": "/index.php?title=Especial:EnlacePermanente/16",
+          "updated": "2026-12-06T18:04:29Z",
+          "categories": [
+            "Destinos amazónicos",
+            "Rutas turísticas"
+          ],
+          "truncated": false,
+          "snippet": "Demostración académica. Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial. Antes de completar esta ficha Documenta la descripción y la ubicación con fuentes verificables"
+        }
+      ],
+      "text": "Lago Sandoval\n'''Demostración académica.''' Amazonía Expediciones S.A.C. y sus integrantes son ficticios. Este contenido muestra el funcionamiento de la plataforma y no constituye un procedimiento oficial.\n\n{{Destino|nombre=Lago Sandoval|descripcion=Ficha de ejemplo para organizar conocimientos de los guías.}}\n\n== Antes de completar esta ficha ==\nDocumenta la descripción y la ubicación con fuentes verificables. No añadas tarifas, horarios, coordenadas, restricciones o condiciones de acceso sin comprobarlas.\n\n== Aportes de la comunidad ==\nUtiliza la página de discusión para proponer información y conserva las referencias del aporte.\n\n== Consulta y verificación ==\n* [https://www.gob.pe/sernanp Servicio Nacional de Áreas Naturales Protegidas por el Estado]\n* [https://www.gob.pe/mincetur Ministerio de Comercio Exterior y Turismo]\n\nEstos enlaces orientan hacia instituciones; no acreditan datos específicos de esta ficha aún pendientes de documentación.\n\n[[Categoría:Destinos amazónicos]]\n\n[[Categoría:Rutas turísticas]]\nFIN DE LA FUENTE"
+    },
+    {
+      "task": "organize",
+      "elapsed_ms": 878,
+      "sources": [],
+      "text": "Título: \"Registro y Conservación de Experiencias en la Comunidad\"\n\nSección 1: Introducción\n- Explica el propósito de la experiencia y cómo se realizó.\n- Descripción breve de la experiencia.\n\nSección 2: Fuentes Revisadas\n- Lista las fuentes utilizadas para la revisión.\n- Detalla el proceso de revisión y la validación de la información.\n\nSección 3: Historial de Publicación\n- Muestra el historial de la publicación de la experiencia.\n- Explica cómo se mantienen las revisiones y actualizaciones."
+    },
+    {
+      "task": "pdf-ask",
+      "provider": "ollama",
+      "sources": [
+        {
+          "title": "Guia-de-bienvenida-demo.pdf",
+          "url": "/index.php?title=Archivo:Guia-de-bienvenida-demo.pdf"
+        }
+      ],
+      "text": "Este documento de bienvenida es una guía para los nuevos integrantes de Amazonia Expediciones S.A.C., diseñada para proporcionarles información útil y orientarlos en la plataforma MediaWiki. [1]"
+    }
+  ]
+}

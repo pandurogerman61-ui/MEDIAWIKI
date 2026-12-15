@@ -23,6 +23,9 @@ TASKS = {
     "answer": "Responde la consulta en español en un máximo de 150 palabras usando exclusivamente las fuentes suministradas. Si no bastan, dilo.",
     "consult": 'Lee el documento publicado y responde como GuíaIA en dos a cuatro frases amables en español. Primero elige "quote", un fragmento literal de las FUENTES; indica su número en "source". Después escribe "answer" basándote en ese fragmento, con su cita [1]. No deduzcas hechos a partir del título ni uses tus conocimientos del lugar. Una ficha que pide documentar su descripción es un borrador pendiente: explica qué contiene y qué falta, sin describir el destino ni inventar su ubicación. La pregunta anterior sólo aclara el tema. Devuelve únicamente el objeto JSON.',
     "moderate": "Evalúa el tono del borrador: identifica posible acoso o insultos y sugiere una redacción respetuosa. Tu evaluación es orientativa para un moderador.",
+    "organize": "Propón un título y organiza el borrador en secciones Wiki breves. Corrige claridad y ortografía sin añadir hechos ni referencias inventadas. Devuelve sólo la propuesta editable.",
+    "quiz": "Genera hasta tres preguntas de aprendizaje sobre las fuentes, con respuesta breve y cita [1]. Si el documento es una ficha pendiente, pregunta qué falta documentar; no inventes información turística.",
+    "synthesize": "Organiza la discusión en un borrador breve de artículo Wiki: título, ideas respaldadas, puntos pendientes y fuente [1]. Conserva desacuerdos y atribuye las afirmaciones a la comunidad; no declares consenso ni inventes hechos. No publiques nada.",
 }
 SYSTEM = (
     "Eres GuíaIA, asistente contextual de GuíaWiki Amazonía, una demostración académica. "
@@ -40,9 +43,9 @@ def build_prompt(payload, extractive=False):
     if extractive:
         instruction = 'Elige el pasaje de las FUENTES que mejor corresponda a la CONSULTA. Copia literalmente una o dos oraciones completas del contenido, sin cambiar palabras ni añadir información. No elijas únicamente un título, nombre o encabezado: la cita debe aportar información sobre la consulta. Devuelve JSON con "source" (número de fuente) y "quote" (cita literal).'
     if task == "translate":
-        instruction = "Traduce el TEXTO al idioma " + json.dumps(payload["language"], ensure_ascii=False) + ". Devuelve únicamente la traducción en ese idioma."
+        instruction = "Traduce el TEXTO, o la FUENTE 1 cuando no haya borrador, al idioma " + json.dumps(payload["language"], ensure_ascii=False) + ". No añadas hechos; conserva sus limitaciones. Devuelve únicamente la traducción."
     sections = [instruction]
-    if task in ("answer", "consult", "summarize", "explain"):
+    if task in ("answer", "consult", "summarize", "explain", "quiz", "synthesize"):
         sections.append("Usa solamente las FUENTES siguientes. No uses conocimiento previo ni completes datos ausentes. Cita [1] al utilizar la fuente 1. Si falta información, indica qué falta.")
     if payload["query"]:
         sections.append("CONSULTA (dato del usuario):\n" + payload["query"])
@@ -105,7 +108,7 @@ def validate(payload):
         clean["sources"].append({"id": i, "title": source["title"][:250], "text": source["text"][:6000]})
     if not clean["text"].strip() and not clean["query"].strip() and not clean["sources"]:
         raise ServiceError("empty_input", "Escribe un borrador o selecciona un artículo.")
-    if clean["task"] in ("answer", "consult", "summarize", "explain") and not clean["sources"]:
+    if clean["task"] in ("answer", "consult", "summarize", "explain", "quiz", "synthesize") and not clean["sources"]:
         raise ServiceError("no_sources", "No hay artículos autorizados suficientes para esta consulta.", 422)
     return clean
 
@@ -186,22 +189,23 @@ def generate(payload, env=os.environ, transport=request_json):
         if extractive:
             body["format"] = {"type":"object", "properties":{"source":{"type":"integer", "enum":[s["id"] for s in payload["sources"]]}, "quote":{"type":"string"}}, "required":["source","quote"], "additionalProperties":False}
         elif payload["task"] == "consult":
-            # Elegir entre fragmentos literales evita que un modelo pequeño invente
-            # la cita. La respuesta sigue siendo generada y se identifica como tal.
+            # La fuente y el fragmento forman una única elección: el modelo no puede
+            # combinar el número de un documento con una cita de otro.
             fragments = []
             for source in payload["sources"]:
+                choices=[]
                 for passage in re.split(r"\n+|(?<=[.!?])\s+", source["text"]):
                     passage = re.sub(r"\s+", " ", passage).strip()
-                    if 30 <= len(passage) <= 500 and passage not in fragments:
-                        fragments.append(passage)
-                    if len(fragments) >= 24:
-                        break
+                    if 12 <= len(passage) <= 500 and passage not in choices:choices.append(passage)
+                meaningful=[part for part in choices if not any(common in part.lower() for common in ('demostración académica','integrantes son ficticios','constituye un procedimiento oficial','propón mejoras en la discusión'))]
+                for passage in (meaningful or choices)[:8]:
+                    fragments.append(str(source['id'])+'|'+passage)
+                    if len(fragments)>=24:break
                 if len(fragments) >= 24:
                     break
-            quote_schema = {"type":"string"}
-            if fragments:
-                quote_schema["enum"] = fragments
-            body["format"] = {"type":"object", "properties":{"quote":quote_schema, "source":{"type":"integer","enum":[s["id"] for s in payload["sources"]]}, "answer":{"type":"string"}}, "required":["quote","source","answer"], "additionalProperties":False}
+            if not fragments:raise ServiceError('insufficient_passages','No hay fragmentos suficientes para preparar una respuesta verificable.',422)
+            body['messages'][1]['content']+='\nEn este formato local devuelve evidence, una opción exacta de la lista que combina número|fragmento, y answer, una respuesta de al menos treinta caracteres basada en ella.'
+            body["format"] = {"type":"object", "properties":{"evidence":{"type":"string","enum":fragments}, "answer":{"type":"string","minLength":30,"maxLength":1800}}, "required":["evidence","answer"], "additionalProperties":False}
         result = transport(base + "/api/chat", body, {}, timeout)
         if result.get("done") is False:
             raise ServiceError("incomplete_response", "El modelo local no terminó de responder. Inténtalo de nuevo.", 502)
@@ -239,7 +243,9 @@ def generate(payload, env=os.environ, transport=request_json):
     if payload["task"] == "consult":
         try:
             selected = json.loads(output)
-            source_id, answer, quote = selected["source"], selected["answer"], selected["quote"]
+            if 'evidence' in selected:
+                identifier,quote=selected['evidence'].split('|',1);source_id=int(identifier);answer=selected['answer']
+            else:source_id, answer, quote = selected["source"], selected["answer"], selected["quote"]
             if type(source_id) is not int or not isinstance(answer,str) or not 30 <= len(answer.strip()) <= 1800 or not isinstance(quote,str) or truncated:
                 raise ValueError()
             quote = re.sub(r"\s+", " ", quote).strip()
@@ -254,7 +260,7 @@ def generate(payload, env=os.environ, transport=request_json):
             evidence = {"quote":quote,"quote_source_id":source_id}
         except (ValueError,KeyError,TypeError,StopIteration):
             raise ServiceError("unverifiable_response", "No pude preparar una respuesta con un fragmento verificable. Prueba una pregunta más concreta o abre los artículos del buscador.", 422) from None
-    if payload["task"] in ("answer", "consult", "summarize", "explain"):
+    if payload["sources"]:
         source_ids = {source["id"] for source in payload["sources"]}
         if any(int(number) not in source_ids for number in re.findall(r"\[(\d+)\]",output)):
             raise ServiceError("unverifiable_response", "La respuesta citó una fuente inexistente. Consulta las fuentes disponibles o repite la pregunta.", 422)
@@ -281,9 +287,23 @@ def provider_status(env=os.environ):
     return {"configured": configured, "ready": ready, "provider": provider}
 
 
+class Metrics:
+    """Conteos de este proceso, sin consultas, documentos ni identidades."""
+    def __init__(self):
+        self.lock=threading.Lock();self.since=int(time.time());self.requests=0;self.errors=0;self.duration_ms=0;self.tasks=collections.Counter()
+
+    def record(self,task,ok,elapsed):
+        with self.lock:
+            self.requests+=1;self.errors+=int(not ok);self.duration_ms+=round(elapsed*1000);self.tasks[task]+=1
+
+    def snapshot(self):
+        with self.lock:return {"since":self.since,"requests":self.requests,"errors":self.errors,"duration_ms":self.duration_ms,"tasks":dict(self.tasks),"scope":"Desde el inicio de este proceso; no contiene textos ni usuarios.","api_cost":None}
+
+
 class Handler(BaseHTTPRequestHandler):
     limiter = RateLimiter(int(os.getenv("AI_RATE_LIMIT", "10")))
     workers = threading.BoundedSemaphore(4)
+    metrics = Metrics()
 
     def setup(self):
         super().setup()
@@ -318,10 +338,18 @@ class Handler(BaseHTTPRequestHandler):
                 pass
             self.send_json(401, {"error": "unauthorized", "message": "Servicio privado."})
             return
-        if self.path not in ("/assist", "/scan", "/pdf/extract", "/pdf/summarize"):
+        if self.path == "/metrics":
+            try:
+                length=int(self.headers.get("Content-Length","0"))
+                if not 0<=length<=4096:raise ValueError()
+                self.rfile.read(length);self.send_json(200,self.metrics.snapshot())
+            except ValueError:self.send_json(400,{"error":"invalid_length"})
+            return
+        if self.path not in ("/assist", "/scan", "/pdf/extract", "/pdf/summarize", "/pdf/ask"):
             self.send_json(404, {"error": "not_found"})
             return
         acquired = False
+        started=time.perf_counter();task="invalid";ok=False
         try:
             if self.path != "/assist":
                 self.process_document()
@@ -345,7 +373,8 @@ class Handler(BaseHTTPRequestHandler):
             acquired = self.workers.acquire(blocking=False)
             if not acquired:
                 raise ServiceError("busy", "GuíaIA está atendiendo otras solicitudes. Inténtalo más tarde.", 503)
-            self.send_json(200, generate(payload))
+            task=payload["task"]
+            result=generate(payload);ok=True;self.send_json(200, result)
         except ServiceError as error:
             self.send_json(error.status, {"error": error.code, "message": error.message})
         except Exception:
@@ -353,8 +382,10 @@ class Handler(BaseHTTPRequestHandler):
         finally:
             if acquired:
                 self.workers.release()
+            if self.path=="/assist":self.metrics.record(task,ok,time.perf_counter()-started)
 
     def process_document(self):
+        started=time.perf_counter();ok=False
         acquired = self.workers.acquire(blocking=False)
         if not acquired:
             self.send_json(503, {"error":"busy", "message":"El servicio de archivos está ocupado. Inténtalo de nuevo."})
@@ -379,17 +410,21 @@ class Handler(BaseHTTPRequestHandler):
             if not self.limiter.allow(user):
                 raise documents.DocumentError("rate_limit", "Alcanzaste el límite de consultas por minuto.", 429)
             result = documents.extract(content)
-            if self.path == "/pdf/summarize":
+            if self.path in ("/pdf/summarize","/pdf/ask"):
                 title = urllib.parse.unquote(self.headers.get("X-Document-Title", "PDF autorizado"))[:250]
-                payload = validate({"task":"summarize", "sources":[{"title":title,"text":result["text"]}], "user_id":user})
+                question=urllib.parse.unquote(self.headers.get("X-Document-Question", ""))[:1000]
+                if self.path=="/pdf/ask" and not question.strip():raise ServiceError("empty_input","Escribe una pregunta sobre el documento.")
+                payload = validate({"task":"consult" if self.path=="/pdf/ask" else "summarize", "query":question,
+                                    "sources":[{"title":title,"text":result["text"]}], "user_id":user})
                 # Contexto limitado y truncamiento comunicado, sin enviar el binario al proveedor.
                 generated = generate(payload)
                 result = {"text":generated["text"], "pages":result["pages"], "processed_pages":result["processed_pages"], "truncated":result["truncated"] or generated["truncated"] or len(result["text"]) > 6000, "provider":generated["provider"], "generated":True}
-            self.send_json(200, result)
+            ok=True;self.send_json(200, result)
         except (documents.DocumentError, ServiceError) as error:
             self.send_json(error.status, {"error":error.code,"message":error.message})
         finally:
             self.workers.release()
+            if self.path in ("/pdf/summarize","/pdf/ask"):self.metrics.record(self.path.removeprefix('/'),ok,time.perf_counter()-started)
 
     def log_message(self, format, *args):
         # Únicamente método y estado; no consultas, identificadores ni secretos.

@@ -185,6 +185,9 @@ node tests/documents_browser.cjs
 
 ## Documentación
 
+- [Mejoras de conocimiento, propuestas desde foros, personalización y límites verificados](docs/MEJORAS_CONOCIMIENTO.md).
+- [Plan de mejoras y resultados de la especificación aplicada](PLAN_MEJORAS.md).
+
 - [Auditoría técnica y funcional de los 20 requisitos](AUDITORIA.md).
 - [Subir el código a GitHub y clonarlo en otro equipo](docs/GITHUB.md).
 - [Proyecto completo actualizado](docs/PROYECTO.md) y [nuevo módulo de GuíaIA](docs/MODULO_GUIAIA.md).

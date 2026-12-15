@@ -59,12 +59,13 @@ Leer texto del PDF extrae texto localmente. Resumir PDF con GuíaIA necesita el 
 | Rol | Permisos principales |
 | --- | --- |
 | Visitante | Leer y buscar públicamente; en la demo local, editar artículos y foros sin cuenta |
-| Usuario normal / guía | Leer y buscar, usar GuíaIA autorizada, participar en discusiones y editar únicamente su propio perfil |
+| Usuario sin grupo de colaboración | Leer y buscar, usar GuíaIA autorizada, participar en discusiones y editar su propio perfil |
+| Guía | Lo anterior y crear/editar artículos mediante el editor nativo, respetando protecciones |
 | Coordinador | Lo anterior y publicar avisos/páginas institucionales autorizadas |
 | Moderador | Lo anterior y moderar mediante bloqueo, protección, borrado y reversión nativos |
 | Administrador | Editar artículos y documentos, gestionar usuarios y permisos, configuración y herramientas nativas |
 
-Las cuentas normales no pueden editar artículos; en la demo local, las personas visitantes sí pueden editar artículos y foros porque `GUIAWIKI_ALLOW_ANONYMOUS_EDITS=true`. Docker mantiene esa opción desactivada por defecto. Los usuarios normales pueden editar discusiones y su propia página de perfil; coordinadores conservan el permiso específico para páginas institucionales. El espacio de archivos, la administración y los documentos privados siguen protegidos. El panel requiere `guiawiki-admin` también en servidor y solo se concede al grupo administrador. Ocultar un enlace no concede ni retira permisos.
+Los grupos guía, coordinador y moderador pueden colaborar en artículos; las cuentas sin esos grupos conservan el acceso a discusiones y su propio perfil. En la demo local, las personas visitantes también pueden editar artículos y foros porque `GUIAWIKI_ALLOW_ANONYMOUS_EDITS=true`; Docker mantiene esa opción desactivada por defecto. Coordinadores conservan el permiso específico para páginas institucionales. El espacio de archivos, la administración y los documentos privados siguen protegidos. El panel requiere `guiawiki-admin` también en servidor y solo se concede al grupo administrador. Ocultar un enlace no concede ni retira permisos.
 
 La administración de grupos se realiza en las herramientas nativas de MediaWiki con una cuenta autorizada. Los indicadores del panel reflejan registros reales; no muestran mejoras porcentuales ni costos estimados como si fueran mediciones.
 
