@@ -29,6 +29,7 @@ const budget=2000;
   await page.waitForFunction(()=>document.body.classList.contains('gw-layout-ready'),null,{polling:50});
   const result=await page.evaluate(async()=>{
    await document.fonts.ready;
+   const photo=document.querySelector('.gw-editorial-photo img');if(photo)await photo.decode();
    const hero=document.querySelector('.gw-welcome-photo');
    if(hero){const url=getComputedStyle(hero).backgroundImage.match(/url\(["']?(.*?)["']?\)/)?.[1];if(url){const image=new Image();image.src=url;await image.decode();}}
    await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);
@@ -77,7 +78,8 @@ const budget=2000;
   for(const [name,title,params]of[
    ['biblioteca','Especial:GuiaWiki/wiki'],['naturaleza','Especial:GuiaWiki/naturaleza'],['foros','Especial:GuiaWiki/foros'],
    ['comunidad','Especial:GuiaWiki/comunidad'],['documentos','Especial:GuiaWiki/documentos'],['articulo','Lago Sandoval'],
-   ['historial','Lago Sandoval',{action:'history'}],['ayuda','Especial:GuiaWiki/ayuda']
+   ['historial','Lago Sandoval',{action:'history'}],['ayuda','Especial:GuiaWiki/ayuda'],
+   ['destinos','Especial:GuiaWiki/destinos'],['capacitacion','Especial:GuiaWiki/capacitacion'],['mi-espacio','Especial:GuiaWiki/espacio']
   ])await sample(desktop,name,title,params||{});
   const env=Object.fromEntries(fs.readFileSync(path.join(root,'.env'),'utf8').split(/\r?\n/).filter(s=>s&&!s.startsWith('#')).map(s=>{const i=s.indexOf('=');return[s.slice(0,i),s.slice(i+1)];}));
   const api=async data=>(await desktop.request.post(base+'/api.php',{form:{format:'json',...data}})).json();

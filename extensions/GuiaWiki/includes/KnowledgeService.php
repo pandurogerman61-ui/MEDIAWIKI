@@ -109,7 +109,7 @@ class KnowledgeService {
         $items = [];
         foreach ( array_slice( array_keys( $candidates ), 0, 30 ) as $name ) {
             $title = \Title::newFromText( $name );
-            if ( !$title || ( $scope === 'forums' && $title->getNamespace() !== NS_TALK ) || ( $scope === 'articles' && $title->getNamespace() !== NS_MAIN ) ) { continue; }
+            if ( !$title || ( $scope === 'forums' && $title->getNamespace() !== NS_TALK ) || ( $scope === 'articles' && $title->getNamespace() !== NS_MAIN ) || ( $scope === 'documents' && $title->getNamespace() !== NS_FILE ) ) { continue; }
             $source = $this->source( $title ); if ( !$source ) { continue; }
             $haystack = self::fold( $source['title'] . ' ' . self::plain( $source['text'] ) );
             $score = $title->getNamespace() === NS_MAIN ? 1 : 0;

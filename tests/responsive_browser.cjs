@@ -81,7 +81,7 @@ const address = title => 'http://localhost:8080/index.php?' + new URLSearchParam
         await page.setViewportSize({ width: 320, height: 640 });
         await settled();
         await page.locator('.gw-sidebar-toggle').click();
-        assert.equal(await page.locator('.gw-side-link:visible').count(), 9);
+        assert.equal(await page.locator('.gw-side-link:visible').count(), 10);
         const sidebar = await page.locator('#gw-sidebar').boundingBox();
         assert.ok(sidebar.x >= 0 && sidebar.x + sidebar.width <= 321);
         await page.getByRole('button', {name:'Cerrar menú', exact:true}).click();
@@ -103,7 +103,7 @@ const address = title => 'http://localhost:8080/index.php?' + new URLSearchParam
         await page.locator('#gw-search-results').getByRole('link', { name: 'Lago Sandoval', exact: true }).waitFor();
         await geometry('Búsqueda en portada');
         report.checks.push('Buscador de portada utilizable sin que GuíaIA tape el botón');
-        await page.locator('.gw-dock-toggle').click();
+        await page.locator('.gw-launcher').click();
         await page.locator('#gw-dialog').waitFor({ state: 'visible' });
         await page.setViewportSize({ width: 360, height: 225 });
         await settled();

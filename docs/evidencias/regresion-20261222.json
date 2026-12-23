@@ -1,0 +1,12 @@
+{
+  "executed_at": "2026-12-22",
+  "base": "http://localhost:8083",
+  "tests": 32,
+  "failures": 0,
+  "errors": 0,
+  "skipped": [
+    "test_10_disabled_provider_not_fake_answer (integration.IntegrationTests.test_10_disabled_provider_not_fake_answer)"
+  ],
+  "passed": true,
+  "scope": "Integracion MediaWiki y documentos reales; escrituras solo en copia restaurada. Host canonico de la instalacion para conservar cookies en redirecciones."
+}

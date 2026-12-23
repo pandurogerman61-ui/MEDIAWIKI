@@ -1,5 +1,6 @@
 """20 consultas contra MediaWiki y Ollama reales. Sólo lectura; respeta los límites por usuario."""
 import html,json,pathlib,re,sys,time
+from datetime import datetime,timezone
 
 ROOT=pathlib.Path(__file__).resolve().parent.parent
 sys.path.insert(0,str(ROOT/'tests'))
@@ -12,7 +13,7 @@ def main():
     client.login('Ana Bosque Demo',credentials['Ana Bosque Demo'])
     cases=json.loads((ROOT/'data/evaluation-queries.json').read_text(encoding='utf-8'))
     before=client.api(action='query',meta='siteinfo',siprop='statistics')['query']['statistics']
-    report={'passed':False,'cases':[],'scope':'MediaWiki y proveedor local reales; sólo lectura. Cobertura por título esperado y revisión existente; no mide tiempo humano, satisfacción ni exactitud semántica universal. Corpus de demostración.',
+    report={'passed':False,'executed_at':datetime.now(timezone.utc).isoformat(),'cases':[],'scope':'MediaWiki y proveedor local reales; sólo lectura. Cobertura por título esperado y revisión existente; no mide tiempo humano, satisfacción ni exactitud semántica universal. Corpus de demostración.',
             'human_study':False,'embedding_index':False,'baseline_statistics':before}
     recent=[]
     try:
@@ -41,6 +42,11 @@ def main():
             else:
                 generated=answer['guiawiki'];record['answer']=generated['text'];record['quote']=generated.get('quote','');record['generated']=generated.get('generated') is True;record['provider']=generated.get('provider');record['sources']=generated.get('sources',[])
                 record['quote_source_id']=generated.get('quote_source_id')
+                record['answer_mode']=generated.get('answer_mode')
+                record['guidance']=generated.get('guidance','')
+                if record['answer_mode']=='verified_excerpt':
+                    assert record['answer']=='«'+record['quote']+'» ['+str(record['quote_source_id'])+']'
+                    record['free_model_assertions_displayed']=False
                 record['source_revisions_verified']=True
                 for source in record['sources']:
                     revision=client.api(action='query',prop='revisions',revids=str(source['revision']),rvprop='ids')['query']['pages'][0]

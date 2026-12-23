@@ -23,8 +23,8 @@ const address=(title,params={})=>base+'/index.php?'+new URLSearchParams({title,.
   const before=await snapshot();
   await open('Especial:GuiaWiki');
   assert.ok(await page.locator('body.skin-citizen').count());
-  assert.equal(await page.locator('.gw-side-link').count(),11);
-  assert.ok(await page.locator('.gw-welcome-photo').isVisible());
+  assert.equal(await page.locator('.gw-side-link').count(),10);
+  assert.ok(await page.locator('.gw-editorial-photo').isVisible());
   assert.ok(await page.locator('.gw-knowledge-row').count()>=4);
   assert.equal(await page.locator('.citizen-preferences-dropdown:visible').count(),0);
   await capture('plantilla-inicio.png');
@@ -93,15 +93,16 @@ const address=(title,params={})=>base+'/index.php?'+new URLSearchParams({title,.
   assert.ok(await page.locator('.gw-contributor').count());await capture('plantilla-articulo.png');
   assert.ok(await page.locator('a[href*="action=history"]').count());
   report.checks.push('Artículo conserva historial, herramientas y colaboradores públicos');
-  await open('Especial:DocumentosPrivados');await page.locator('#gw-private-file').waitFor();
-  report.checks.push('Biblioteca privada accesible con cuenta; no se cargaron ni descargaron documentos');
+  await open('Especial:DocumentosPrivados');assert.equal(await page.locator('#gw-private-file').count(),0);
+  report.checks.push('Biblioteca privada accesible con cuenta; carga no concedida al guía');
   const env=Object.fromEntries(fs.readFileSync(path.join(root,'.env'),'utf8').split(/\r?\n/).filter(x=>x&&!x.startsWith('#')).map(x=>{const i=x.indexOf('=');return[x.slice(0,i),x.slice(i+1)];}));
   const adminContext=await browser.newContext({viewport:{width:1440,height:1000},locale:'es-PE'});
   try{
    const adminApi=async data=>(await adminContext.request.post(base+'/api.php',{form:{format:'json',formatversion:'2',...data}})).json();
    const tok=(await adminApi({action:'query',meta:'tokens',type:'login'})).query.tokens.logintoken;
    assert.equal((await adminApi({action:'login',lgname:env.WIKI_ADMIN,lgpassword:env.WIKI_ADMIN_PASSWORD,lgtoken:tok})).login.result,'Success');
-   const admin=await adminContext.newPage();await admin.goto(address('Especial:GuiaWiki/admin'));await admin.locator('.gw-admin').waitFor();
+   const admin=await adminContext.newPage();await admin.goto(address('Especial:DocumentosPrivados'));await admin.locator('#gw-private-file').waitFor();
+   await admin.goto(address('Especial:GuiaWiki/admin'));await admin.locator('.gw-admin').waitFor();
    await admin.locator('[data-gw-service=backend]').getByText('Disponible',{exact:true}).waitFor();
    assert.equal(await admin.locator('[data-gw-service=model]').innerText(),'Disponible');
    assert.equal(await admin.locator('[data-gw-service=scanner]').innerText(),'Disponible');

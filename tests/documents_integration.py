@@ -23,9 +23,10 @@ class DocumentTests(unittest.TestCase):
     def setUpClass(cls):
         credentials=json.loads((ROOT/".runtime/demo-credentials.json").read_text(encoding="utf-8"))
         cls.owner,cls.peer,cls.coordinator,cls.anon=Client(),Client(),Client(),Client()
-        for client,name in ((cls.owner,"Ana Bosque Demo"),(cls.peer,"Luis Río Demo"),(cls.coordinator,"Carlos Collpa Demo")):
+        for client,name in ((cls.peer,"Luis Río Demo"),(cls.coordinator,"Carlos Collpa Demo")):
             client.login(name,credentials[name])
         cls.env=local.configuration()
+        cls.owner.login(cls.env['WIKI_ADMIN'],cls.env['WIKI_ADMIN_PASSWORD'])
         cls.pdf=(ROOT/"data/documentos/Guia-de-bienvenida-demo.pdf").read_bytes()
         cls.filename="Confidencial-demo-"+uuid.uuid4().hex[:12]+".pdf"
         cls.docid=None
@@ -97,16 +98,18 @@ class DocumentTests(unittest.TestCase):
         for client in (self.anon,self.peer):
             result=client.api(action="query",titles="Archivo:"+self.filename)["query"]["pages"][0]
             self.assertTrue(result.get("missing"))
-            result=client.tool(op="search",query=self.filename)
+            result=client.tool(op="search",query=self.filename,searchmode="traditional")
             self.assertFalse(result["guiawiki"]["items"])
+            expanded=client.tool(op="search",query=self.filename)
+            self.assertNotIn(self.filename,json.dumps(expanded['guiawiki']['items'],ensure_ascii=False))
         for path in ("/.runtime/private/","/private/"+self.filename,"/images/"+self.filename):
             with self.assertRaises(urllib.error.HTTPError):
                 urllib.request.urlopen(BASE+path)
 
-    def test_06_change_acl_only_owner_and_revocation(self):
+    def test_06_change_acl_only_admin_and_revocation(self):
         fields=[("token",self.peer.csrf()),("confirmation","publish"),("operation","share"),("document",self.docid),("groups[]","guia")]
         html=self.private_post(self.peer,fields)
-        self.assertIn("no tienes permiso",html)
+        self.assertIn("Sólo la administración puede cambiar el acceso",html)
         fields=[("token",self.owner.csrf()),("confirmation","publish"),("operation","share"),("document",self.docid)]
         html=self.private_post(self.owner,fields)
         self.assertIn("La operación se completó",html)

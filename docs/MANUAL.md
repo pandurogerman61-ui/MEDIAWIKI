@@ -1,5 +1,9 @@
 # Manual de usuario y administración
 
+Desde el 22 de diciembre, GuíaIA se abre con el botón compacto de la esquina inferior. No aparece automáticamente al navegar. Puedes pausar sus consejos dentro del panel; el saludo sólo aparece una vez por sesión. Las consultas locales muestran un fragmento literal seleccionado por el modelo y su revisión verificable, con aviso cuando la ficha está incompleta. Resumen, traducción y redacción son propuestas que debes revisar.
+
+En el menú están **Rutas y destinos** y **Capacitación**. Al crear un artículo puedes elegir una estructura de destino, fauna, flora o manual; se abre un borrador sin publicar. Completa datos y fuentes, usa la vista previa y confirma el guardado. La estructura no reemplaza un artículo existente. Los filtros de archivos públicos buscan metadatos; consultar un PDF completo requiere abrir sus herramientas autorizadas.
+
 ## Entrada y cuentas
 
 Abre `main.py` y pulsa Run en el editor, o ejecuta `accesos/Iniciar.cmd`. Se iniciarán los servicios y se abrirá el portal; la lectura, la búsqueda y la edición demostrativa de artículos y foros no requieren iniciar sesión en esta instalación local. La generación de respuestas de GuíaIA, la administración y los documentos privados siguen requiriendo una cuenta autorizada. El registro público y las cargas anónimas permanecen cerrados. La edición anónima es exclusiva de la demo local; Docker la mantiene desactivada por defecto mediante `GUIAWIKI_ALLOW_ANONYMOUS_EDITS=false`.

@@ -38,14 +38,14 @@ const address = title => 'http://localhost:8080/index.php?' + new URLSearchParam
                 };
             }, { selector });
             assert.equal(state.blockingStyles, true, label + ': estilos ausentes en la cabecera HTML');
-            assert.equal(state.color.toLowerCase(), '#132e25', label + ': identidad visual antes de JavaScript');
+            assert.equal(state.color.toLowerCase(), '#102e24', label + ': identidad visual antes de JavaScript');
             assert.equal(state.display, display, label + ': composición sin diseño');
             assert.equal(state.jsReady, false, label + ': la prueba debe observar la página antes del script');
             assert.ok(held > 0, label + ': scripts retenidos');
             report.checks.push(label + ': diseño aplicado antes de JavaScript, con caché desactivada');
         }
         await page.goto(address('Especial:GuiaWiki'), { waitUntil: 'domcontentloaded' });
-        await styledBeforeScripts('Primera carga', '.gw-welcome', 'grid');
+        await styledBeforeScripts('Primera carga', '.gw-editorial-hero', 'grid');
         await page.screenshot({ path: path.join(evidence, 'carga-antes-javascript.png') });
         report.screenshots.push('carga-antes-javascript.png');
         releaseScripts();
@@ -69,8 +69,8 @@ const address = title => 'http://localhost:8080/index.php?' + new URLSearchParam
         const noScript = await browser.newContext({ javaScriptEnabled: false, viewport: { width: 390, height: 844 }, locale: 'es-PE' });
         const fallback = await noScript.newPage();
         await fallback.goto(address('Especial:GuiaWiki'));
-        assert.equal(await fallback.locator('.gw-welcome').evaluate(node => getComputedStyle(node).display), 'grid');
-        assert.equal(await fallback.locator('.gw-home-search button').evaluate(node => getComputedStyle(node).backgroundColor), 'rgb(48, 103, 77)');
+        assert.equal(await fallback.locator('.gw-editorial-hero').evaluate(node => getComputedStyle(node).display), 'grid');
+        assert.equal(await fallback.locator('.gw-home-search button').evaluate(node => getComputedStyle(node).backgroundColor), 'rgb(38, 115, 79)');
         await fallback.screenshot({ path: path.join(evidence, 'carga-sin-javascript-movil.png') });
         report.screenshots.push('carga-sin-javascript-movil.png');
         report.checks.push('Presentación con estilos también sin JavaScript en móvil');

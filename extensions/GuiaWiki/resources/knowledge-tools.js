@@ -106,6 +106,19 @@
             target.append( ui.button( 'Revisar categorías, enlaces y posibles duplicados', function () {
                 suggestions( output, ( mw.config.get( 'wgPageName' ) || '' ).replace( /_/g, ' ' ), field.value, field );
             }, true ) ); var output = e( 'div' ); target.append( output ); field.before( target );
+            var structure = new URLSearchParams( location.search ).get( 'gwstructure' );
+            if ( !mw.config.get( 'wgArticleId' ) && !field.value.trim() && mw.config.get( 'wgNamespaceNumber' ) === 0 ) {
+                var drafts = {
+                    destino: "'''Ficha académica en elaboración.''' No constituye información oficial para una visita.\n\n{{Destino\n|nombre=\n|descripcion=Por documentar con fuentes verificables.\n|fuentes=\n}}\n\n== Ubicación general ==\n<!-- Añadir sólo información respaldada; no inventar coordenadas. -->\n\n== Características y biodiversidad ==\n\n== Experiencias de la comunidad ==\n<!-- Distinguir experiencias de normas o recomendaciones oficiales. -->\n\n== Fuentes y fecha de consulta ==\n\n[[Categoría:Destinos amazónicos]]",
+                    fauna: "'''Ficha académica en elaboración.''' La identificación de la especie está pendiente de verificación.\n\n== Nombre común ==\n\n== Nombre científico y verificación ==\n<!-- No confirmar una identificación incierta; registrar fuente y limitaciones. -->\n\n== Características y hábitat ==\n\n== Observaciones de la comunidad ==\n\n== Fuentes y fecha de consulta ==\n\n[[Categoría:Fauna]]",
+                    flora: "'''Ficha académica en elaboración.''' La identificación de la especie está pendiente de verificación.\n\n== Nombre común ==\n\n== Nombre científico y verificación ==\n<!-- Registrar una fuente verificable antes de confirmar la identificación. -->\n\n== Características y hábitat ==\n\n== Observaciones de la comunidad ==\n\n== Fuentes y fecha de consulta ==\n\n[[Categoría:Flora]]",
+                    manual: "'''Material académico propuesto.''' No constituye un procedimiento empresarial aprobado.\n\n== Objetivo y alcance ==\n\n== Pasos propuestos ==\n\n== Limitaciones y revisión humana ==\n\n== Fuentes ==\n\n[[Categoría:Capacitación]]\n[[Categoría:Buenas prácticas]]"
+                };
+                if ( Object.prototype.hasOwnProperty.call( drafts, structure ) ) {
+                    field.value = drafts[ structure ]; field.dispatchEvent( new Event( 'input', { bubbles:true } ) );
+                    target.prepend( e( 'p', 'gw-notice', 'Estructura inicial sin publicar. Completa el contenido y las fuentes; previsualiza y confirma en MediaWiki. No se reemplaza ningún artículo existente.' ) );
+                }
+            }
             var nonce = new URLSearchParams( location.search ).get( 'gwDraft' );
             if ( !nonce || !/^[a-f0-9-]{36}$/.test( nonce ) ) { return; }
             try {

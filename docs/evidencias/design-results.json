@@ -3,8 +3,7 @@
   "skin": "Citizen 3.25.2",
   "admin_components": "Tabler 1.8.2 adaptado",
   "checks": [
-    "Portada editorial con cuatro fotos locales licenciadas y enlaces reales a rutas, flora, fauna y perfiles",
-    "Citizen predeterminado, navegación completa sin Apariencia y artículos reales",
+    "Citizen predeterminado, fotografía local, navegación completa sin Apariencia y artículos reales",
     "Estado real local limitado a booleanos; generación anónima denegada",
     "Buscador conectado a MediaWiki",
     "Biblioteca por título/categoría y estado vacío",
@@ -14,7 +13,7 @@
     "Consulta real con Ollama desde interfaz conversacional, propuesta identificada y fuente nativa",
     "Notificaciones Echo nativas con datos reales, sin correos ni mensajes de prueba",
     "Artículo conserva historial, herramientas y colaboradores públicos",
-    "Biblioteca privada accesible con cuenta; no se cargaron ni descargaron documentos",
+    "Biblioteca privada accesible con cuenta; carga no concedida al guía",
     "Panel Tabler restringido, cifras contrastadas con API y adaptación móvil",
     "Sin publicaciones ni cambios en estadísticas; sin errores JavaScript ni recursos faltantes"
   ],

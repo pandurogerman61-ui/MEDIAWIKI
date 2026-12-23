@@ -54,7 +54,7 @@ const base = 'http://localhost:8080';
                     dom_ready_ms: Math.round(nav.domContentLoadedEventEnd),
                     resources: resources.length,
                     bytes_transferred: resources.reduce((total, item) => total + item.transferSize, 0),
-                    image_from_cache: resources.filter(item => item.name.includes('amazonia-rio.jpg') && item.transferSize === 0).length > 0
+                    image_from_cache: resources.filter(item => item.name.includes('amazonia-rio.webp') && item.transferSize === 0).length > 0
                 };
             });
             sample.name = name; report.samples.push(sample);

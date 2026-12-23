@@ -1,0 +1,23 @@
+{
+  "encoding": "WebP quality 82, original dimensions, no content changes",
+  "images": [
+    {
+      "original": "amazonia-dosel.jpg",
+      "optimized": "amazonia-dosel.webp",
+      "original_bytes": 641937,
+      "optimized_bytes": 466032
+    },
+    {
+      "original": "amazonia-rio.jpg",
+      "optimized": "amazonia-rio.webp",
+      "original_bytes": 650466,
+      "optimized_bytes": 449808
+    },
+    {
+      "original": "amazonia-sendero.jpg",
+      "optimized": "amazonia-sendero.webp",
+      "original_bytes": 733967,
+      "optimized_bytes": 573194
+    }
+  ]
+}

@@ -133,6 +133,8 @@ class ApiGuiaWiki extends \ApiBase {
 
     private function search( string $query, bool $withText ): array {
         $found = ( new KnowledgeService( $this->getContext() ) )->search( $query, true );
+        // Una alternativa ortográfica no confirma qué quiso preguntar la persona.
+        if ( $withText && !empty( $found['corrections'] ) ) { return []; }
         return $withText ? array_slice( $found['items'], 0, 4 ) : array_map( static fn( $item )=>array_diff_key( $item, [ 'text'=>true ] ), $found['items'] );
     }
 
@@ -140,7 +142,7 @@ class ApiGuiaWiki extends \ApiBase {
         return [
             'op' => [ self::PARAM_TYPE => [ 'status', 'moderate', 'search', 'suggest', 'insights', 'assist', 'pdf' ], self::PARAM_REQUIRED => true ],
             'searchmode' => [ self::PARAM_TYPE=>[ 'traditional', 'assisted' ], self::PARAM_DFLT=>'assisted' ],
-            'scope' => [ self::PARAM_TYPE=>[ 'all', 'articles', 'forums' ], self::PARAM_DFLT=>'all' ],
+            'scope' => [ self::PARAM_TYPE=>[ 'all', 'articles', 'forums', 'documents' ], self::PARAM_DFLT=>'all' ],
             'document' => [ self::PARAM_TYPE=>'integer', self::PARAM_DFLT=>0, self::PARAM_MIN=>0 ],
             'pdfmode' => [ self::PARAM_TYPE=>[ 'extract', 'summarize', 'ask' ], self::PARAM_DFLT=>'extract' ],
             'externalok' => [ self::PARAM_TYPE=>'boolean', self::PARAM_DFLT=>false ],

@@ -1,30 +1,114 @@
 {
   "passed": true,
+  "executed_at": "2026-12-22T22:51:38.021Z",
   "checks": [
-    "Saludo y conversación directa en el panel; sin generación automática ni simulada",
-    "Preguntas de uso y publicación respondidas por reglas con pasos y confirmación nativa",
-    "Mensajes proactivos y botón hacia una fuente después de buscar; repetir el foco no duplica consejos ni usa el modelo",
-    "Visitante: búsqueda con pregunta natural y fuentes reales, sin conceder generación",
-    "Consejos en filtros, resultados vacíos, creación de temas e historial; ocultar, pausa persistente y reactivación sin inferencia",
-    "Dos respuestas reales de Ollama, fragmentos verificados y seguimiento con fuentes releídas en servidor",
-    "La conversación se conserva al abrir/cerrar herramientas; no se almacena en sessionStorage",
-    "Fallo de red provocado: mensaje y acceso a ayuda; formulario recuperado sin fingir una respuesta de IA",
-    "Editor con orientación contextual y advertencia de lenguaje, sin guardar el borrador",
-    "En móvil: consejo visible en barra compacta, apertura con su contexto y conversación dentro de la ventana"
+    "Botón compacto incluso con preferencia antigua; panel sólo a petición, saludo una vez por sesión y cierre con retorno de foco",
+    "Consejos por reglas sin abrir panel ni robar foco; pausa conservada al navegar",
+    "Destinos, naturaleza por categorías y capacitación con contenido real y 18 combinaciones de módulo/tamaño",
+    "Búsqueda de metadatos públicos por API; ninguna llamada generativa al navegar o filtrar",
+    "Destino con plantilla nativa y vista previa sin publicar; ningún reemplazo de artículos existentes",
+    "Consulta autenticada al modelo local real con fuentes y revisión"
   ],
   "real_generation": true,
-  "ai_budget_ms": 2000,
   "ai_timings": [
     {
-      "operation": "answer",
-      "duration_ms": 861,
-      "within_budget": true
-    },
-    {
-      "operation": "followup",
-      "duration_ms": 1381,
-      "within_budget": true
+      "operation": "consulta-local-real",
+      "duration_ms": 2470
     }
   ],
-  "conversation_persistence": "Sólo en memoria de la página actual; no se guarda en almacenamiento del navegador."
+  "viewports": [
+    {
+      "width": 360,
+      "section": "destinos",
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "section": "naturaleza",
+      "overflow": false
+    },
+    {
+      "width": 360,
+      "section": "capacitacion",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "section": "destinos",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "section": "naturaleza",
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "section": "capacitacion",
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "section": "destinos",
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "section": "naturaleza",
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "section": "capacitacion",
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "section": "destinos",
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "section": "naturaleza",
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "section": "capacitacion",
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "section": "destinos",
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "section": "naturaleza",
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "section": "capacitacion",
+      "overflow": false
+    },
+    {
+      "width": 1920,
+      "section": "destinos",
+      "overflow": false
+    },
+    {
+      "width": 1920,
+      "section": "naturaleza",
+      "overflow": false
+    },
+    {
+      "width": 1920,
+      "section": "capacitacion",
+      "overflow": false
+    }
+  ],
+  "writes": false,
+  "statistics_unchanged": true,
+  "javascript_errors": []
 }

@@ -1,5 +1,7 @@
 # Diseño de la experiencia amazónica
 
+Actualización del 22–23 de diciembre de 2026: [rediseño y evidencias actuales](REDISENO_20261222.md). Sustituye la columna de ayuda descrita más abajo por un botón compacto y panel a petición. Paleta actual: `#102E24`, `#26734F`, `#C4D2B2`, `#D5AE6B`, `#F7F7F0` y texto `#172D24`. Se sirven derivados WebP de las fotografías JPG originales; autores, licencias y dimensiones se conservan. Los apartados anteriores describen el diseño previo y mantienen sus fechas.
+
 La interfaz usa el skin Citizen 3.25.2 y plantillas Mustache propias para una comunidad de guías: fotografía del bosque, verde profundo, acentos arena y superficies claras. Biblioteca, conversaciones, perfiles y administración tienen composiciones distintas según su función. El panel administrativo adapta componentes de Tabler 1.8.2 sin su CSS global. La implementación conserva el núcleo, las cuentas, los artículos, los permisos, el editor y el historial de MediaWiki. Versiones, compatibilidad y licencias: [PLANTILLAS.md](PLANTILLAS.md).
 
 El panel Apariencia y su acceso no se ofrecen en esta interfaz. La distribución y el tamaño de los controles se adaptan al espacio disponible; el zoom del navegador y las preferencias de accesibilidad del dispositivo siguen funcionando. Los menús nativos de herramientas y contenido comienzan sin fijarse y conservan sus controles. No se sobrescriben las preferencias guardadas de las cuentas.

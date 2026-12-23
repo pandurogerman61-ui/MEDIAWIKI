@@ -1,5 +1,7 @@
 # Mejoras de conocimiento — 15 de diciembre de 2026
 
+Actualización: [rediseño del 22–23 de diciembre](REDISENO_20261222.md). Para evitar afirmaciones no respaldadas observadas en el modelo pequeño, la consulta local ahora presenta sólo fragmentos literales verificados seleccionados por IA, sin paráfrasis libre. El panel permanente se sustituyó por acceso compacto a petición.
+
 GuíaIA recupera contenido autorizado mediante la API nativa y muestra fuentes con revisión permanente, fecha y categorías. Búsqueda ampliada, alternativas ortográficas, categorías y posibles duplicados son reglas identificadas; la generación usa Ollama local real. No se habilitaron proveedores externos.
 
 En una discusión, **Convertir discusión en propuesta Wiki** prepara un texto editable. Tras confirmar el traslado se abre el editor nativo con atribución y enlace a la revisión de origen: todavía debes previsualizar y publicar. Nunca se publica una respuesta automáticamente. El traslado temporal usa la sesión de la pestaña, comprueba usuario/título y admite el borrador durante cinco minutos.

@@ -19,6 +19,23 @@ spec.loader.exec_module(app)
 
 
 class BackendTests(unittest.TestCase):
+    def test_small_model_cannot_append_invented_facts_to_a_valid_quote(self):
+        text='Ficha de ejemplo para organizar conocimientos de los guías. Antes de completar esta ficha, documenta sus fuentes.'
+        result=app.generate(self.payload(task='consult',sources=[{'title':'Lago','text':text}]),{'AI_PROVIDER':'ollama','AI_MODEL':'test'},lambda *args:{'message':{'content':json.dumps({'source':1,'quote':'Ficha de ejemplo para organizar conocimientos de los guías.','answer':'El lago está en un parque inventado cerca de una ciudad no documentada.'})}})
+        self.assertNotIn('parque inventado',result['text'])
+        self.assertEqual(result['text'],'«Ficha de ejemplo para organizar conocimientos de los guías.» [1]')
+        self.assertIn('incompleta',result['guidance'])
+        self.assertTrue(result['generated']);self.assertTrue(result['extractive'])
+
+    def test_provider_cannot_invent_links(self):
+        with self.assertRaises(app.ServiceError) as error:
+            app.generate(self.payload(task='summarize'), {'AI_PROVIDER':'gemini','AI_MODEL':'test','AI_API_KEY':'mock-only','AI_ALLOW_EXTERNAL':'true'}, lambda *args:{'candidates':[{'content':{'parts':[{'text':'Consulta https://invented.example/route [1]'}]}}]})
+        self.assertEqual(error.exception.code,'unverifiable_response')
+
+    def test_translation_can_preserve_authorized_link(self):
+        result=app.generate(self.payload(task='translate',text='Reference: https://example.org/source',sources=[]), {'AI_PROVIDER':'gemini','AI_MODEL':'test','AI_API_KEY':'mock-only','AI_ALLOW_EXTERNAL':'true'}, lambda *args:{'candidates':[{'content':{'parts':[{'text':'Referencia: https://example.org/source'}]}}]})
+        self.assertIn('https://example.org/source',result['text'])
+
     def test_new_knowledge_tasks_require_evidence(self):
         for task in ('quiz','synthesize'):
             with self.subTest(task=task),self.assertRaises(app.ServiceError) as error:self.payload(task=task,sources=[])
@@ -172,11 +189,12 @@ class BackendTests(unittest.TestCase):
         payload=self.payload(task="consult",previousquery="¿Cómo publico un artículo?")
         result=app.generate(payload,{"AI_PROVIDER":"ollama","AI_MODEL":"test"},transport)
         self.assertTrue(result["generated"])
-        self.assertFalse(result["extractive"])
+        self.assertTrue(result["extractive"])
+        self.assertEqual(result['answer_mode'],'verified_excerpt')
         self.assertIn("[1]",result["text"])
         self.assertEqual(result["quote"],"Revisa la vista previa.")
         self.assertIn("PREGUNTA ANTERIOR",observed["data"]["messages"][1]["content"])
-        self.assertEqual(observed["data"]["options"]["num_predict"],600)
+        self.assertEqual(observed["data"]["options"]["num_predict"],250)
 
     def test_conversation_rejects_unverifiable_or_invalid_references(self):
         import json

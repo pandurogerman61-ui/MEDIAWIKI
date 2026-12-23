@@ -2,7 +2,7 @@
 ( function () {
     'use strict';
     mw.guiaWikiAssistant = { create:function ( ui ) {
-        var turns = [], views = [], tipViews = [], nextId = 0, teaser, dock, badge, lastTip = '';
+        var turns = [], views = [], tipViews = [], nextId = 0, teaser, dock, badge, tipTimer, lastTip = '';
         var hints = true, dismissed = false, unread = false, seen = new Set(), recent = [];
         var currentTip = { text:'', actions:[], label:'' };
         try { hints = sessionStorage.getItem( 'gw-guide-hints' ) !== 'false'; } catch ( e ) { /* Preferencia opcional. */ }
@@ -34,6 +34,7 @@
             }
             if ( badge ) { badge.hidden = !unread || dismissed; }
             if ( dock ) { dock.classList.toggle( 'has-new-tip', unread && !dismissed ); }
+            if ( teaser ) { teaser.hidden = !unread || dismissed; }
         }
         function setTip( text, items, automatic, key, label ) {
             if ( automatic && !hints ) { return; }
@@ -43,6 +44,8 @@
             lastTip = text;
             currentTip = { text:text, actions:items || [], label:label || 'Para continuar', key:key };
             dismissed = false; unread = !!automatic; renderHints();
+            clearTimeout( tipTimer );
+            if ( automatic ) { tipTimer = setTimeout( function () { unread = false; renderHints(); }, 8000 ); }
             // Desplaza sólo la ayuda: el nuevo consejo sigue visible sin mover la lectura ni el foco.
             if ( automatic && dock && !dock.classList.contains( 'is-collapsed' ) ) { dock.scrollTop = 0; }
         }
@@ -109,12 +112,13 @@
                 if ( !mw.config.get( 'guiaWikiReadOnlyPreview' ) ) { response.append( ui.safeLink( 'Iniciar sesión', ui.url( 'Especial:Entrar' ) ) ); }
             } else if ( turn.kind === 'ai' ) {
                 response.classList.add( 'gw-ai-result' );
-                response.append( e( 'span', 'gw-reply-kind', turn.data.provider === 'ollama' ? 'Respuesta generada por IA local' : 'Respuesta generada por IA' ), e( 'div', 'gw-ai-output', turn.data.text ) );
+                response.append( e( 'span', 'gw-reply-kind', turn.data.answer_mode === 'verified_excerpt' ? 'Fragmento literal seleccionado por IA local' : ( turn.data.provider === 'ollama' ? 'Respuesta generada por IA local' : 'Respuesta generada por IA' ) ), e( 'div', 'gw-ai-output', turn.data.text ) );
+                if ( turn.data.guidance ) { response.append( e( 'p', 'gw-notice', turn.data.guidance ), e( 'small', 'gw-muted', 'Aviso de uso preparado por reglas; no es una conclusión generada.' ) ); }
                 if ( turn.data.quote ) { var evidence = e( 'details', 'gw-answer-evidence' ); evidence.append( e( 'summary', '', 'Ver fragmento de apoyo' ), e( 'p', '', turn.data.quote ) ); response.append( evidence ); }
                 var sources = e( 'div', 'gw-answer-sources' );
                 ( turn.data.sources || [] ).forEach( function ( source, i ) {
                     sources.append( ui.safeLink( '[' + ( i + 1 ) + '] ' + source.title, source.url ) );
-                    if ( source.revision ) { var version = ui.safeLink( 'Revisión ' + source.revision, source.revisionUrl ); version.className = 'gw-source-version'; sources.append( version, e( 'small', 'gw-muted', source.updated ) ); }
+                    if ( source.revision ) { var version = ui.safeLink( 'Revisión ' + source.revision, source.revisionUrl ); version.className = 'gw-source-version'; var date = new Date( source.updated ); sources.append( version, e( 'small', 'gw-muted', isNaN( date.getTime() ) ? '' : date.toLocaleString( 'es-PE', { timeZone:'America/Lima' } ) ) ); }
                 } );
                 response.append( sources, e( 'small', 'gw-muted', 'Puede contener errores. Revisa las fuentes antes de usar la respuesta.' ) );
                 if ( turn.data.context_truncated ) { response.append( e( 'small', 'gw-muted', 'Contexto limitado a los primeros 6000 caracteres por fuente. Consulta los documentos completos.' ) ); }
@@ -148,6 +152,10 @@
         }
         function mount( container, mode ) {
             if ( container.querySelector( '.gw-guide-chat' ) ) { return; }
+            var greeted = false;
+            try { greeted = sessionStorage.getItem( 'gw-guide-greeted' ) === 'true'; sessionStorage.setItem( 'gw-guide-greeted', 'true' ); } catch ( error ) { /* Almacenamiento opcional. */ }
+            if ( !greeted ) { container.append( e( 'p', 'gw-guide-greeting', 'Hola, soy GuíaIA. ¿Qué necesitas encontrar o preparar?' ) ); }
+            container.append( e( 'small', 'gw-muted', 'Las indicaciones de uso son preparadas. Las respuestas del modelo se identifican como IA y requieren sesión. Conversación sólo en esta página.' ) );
             var wrapper = e( 'div', 'gw-guide-chat' ), transcript = e( 'div', 'gw-transcript' );
             var form = e( 'form', 'gw-composer' ), input = e( 'textarea' ); input.required = true; input.maxLength = 250; input.rows = mode === 'dock' ? 2 : 3;
             input.id = mode === 'dock' ? 'gw-dock-query' : ( container.hasAttribute( 'data-gw-conversation' ) ? 'gw-conversation-query' : 'gw-dialog-query-' + ( ++nextId ) );
@@ -171,15 +179,11 @@
             container.querySelectorAll( '[data-gw-question]' ).forEach( function ( item ) { item.addEventListener( 'click', function () { input.value = item.dataset.gwQuestion; input.focus(); } ); } );
         }
         function mountDock( container, preview ) {
-            var name = mw.config.get( 'wgUserName' );
             teaser = preview; dock = container.closest( '.gw-assistant' );
             badge = e( 'span', 'gw-tip-badge', 'Nuevo consejo' ); badge.hidden = true;
             dock.querySelector( '.gw-guide-identity' ).append( badge );
             teaser.addEventListener( 'click', function () { ui.openPanel( 'ask' ); } );
             var current = rules.context(); setTip( current.message, current.actions, false, 'page', 'Te acompaño en ' + current.name );
-            mountHint( container );
-            container.prepend( e( 'p', 'gw-guide-greeting', name ? 'Hola, ' + name + '. ¿Cómo te va?' : 'Hola, ¿cómo te va? Soy GuíaIA.' ) );
-            mount( container, 'dock' );
         }
         function observe() {
             document.addEventListener( 'focusin', function ( event ) {

@@ -17,7 +17,9 @@
             result = { name:'la comparación de versiones', message:'Los colores muestran qué se añadió o quitó entre estas revisiones. Revisa el contexto antes de deshacer un cambio; restaurar requiere confirmar en MediaWiki.', actions:[ { label:'Ver historial completo', href:mw.util.getUrl( title, { action:'history' } ) } ] };
         } else if ( body.classList.contains( 'gw-module-foros' ) || /^Comunidad\//.test( mw.config.get( 'wgTitle' ) || '' ) || body.classList.contains( 'gw-forums' ) ) {
             result = { name:'los foros', message:'Aquí puedes leer experiencias, participar en un tema o abrir una conversación. ¿Buscas un tema o quieres compartir una pregunta?', actions:[ action( 'Abrir un tema', 'topic' ), link( 'Ver conversaciones', 'Especial:GuiaWiki/foros' ) ] };
-        } else if ( body.classList.contains( 'gw-module-wiki' ) || body.classList.contains( 'gw-module-naturaleza' ) || mw.config.get( 'wgNamespaceNumber' ) === 14 ) {
+        } else if ( body.classList.contains( 'gw-module-capacitacion' ) ) {
+            result = { name:'capacitación', message:'Abre un material publicado y revisa sus fuentes. En el artículo puedes solicitar preguntas de aprendizaje o una explicación; son orientativas, sin evaluación ni certificación.', actions:[ link( 'Explorar materiales', 'Especial:GuiaWiki/capacitacion' ), link( 'Aprender a editar', 'Ayuda:Publicar conocimientos' ) ] };
+        } else if ( body.classList.contains( 'gw-module-wiki' ) || body.classList.contains( 'gw-module-naturaleza' ) || body.classList.contains( 'gw-module-destinos' ) || mw.config.get( 'wgNamespaceNumber' ) === 14 ) {
             result = { name:'la biblioteca', message:'Aquí encuentras los artículos por título y categoría. Abre uno para leerlo, consultar sus fuentes o pedirme una explicación.', actions:[ link( 'Explorar artículos', 'Especial:GuiaWiki/wiki' ) ] };
             if ( canCreateArticles() ) { result.actions.push( action( 'Crear un artículo', 'create' ) ); }
         } else if ( body.classList.contains( 'gw-module-comunidad' ) || mw.config.get( 'wgNamespaceNumber' ) === 2 ) {
@@ -60,7 +62,7 @@
         }
         if ( /como.*(?:creo|crear|publico|publicar|escribo|editar|edito).*(?:articulo|pagina|aporte)|como.*(?:guardo|guardar)/.test( text ) ) {
             if ( !canCreateArticles() ) {
-                return { text:'Las cuentas normales pueden leer, buscar, participar en foros y actualizar su propio perfil. La edición de artículos corresponde a administración. Para proponer un cambio, compártelo en los foros.', actions:[ link( 'Abrir los foros', 'Especial:GuiaWiki/foros' ), action( 'Preparar un tema', 'topic' ) ] };
+                return { text:'Tu cuenta puede leer, buscar, participar en foros y actualizar su propio perfil. Para crear artículos necesitas un grupo de colaboración autorizado, como guía, coordinador o moderador. Puedes proponer el cambio en los foros.', actions:[ link( 'Abrir los foros', 'Especial:GuiaWiki/foros' ), action( 'Preparar un tema', 'topic' ) ] };
             }
             var publishHelp = mw.config.get( 'wgUserName' ) === null ? 'En esta demostración puedes editar y publicar sin iniciar sesión.' : 'Abre o crea un artículo para editarlo.';
             return { text:publishHelp + ' Añade fuentes, revisa «Mostrar previsualización» y confirma «Guardar cambios». Yo puedo ayudarte con el borrador, pero no lo publico por ti.', actions:[ action( 'Crear un artículo', 'create' ), link( 'Aprender a editar', 'Ayuda:Publicar conocimientos' ) ] };

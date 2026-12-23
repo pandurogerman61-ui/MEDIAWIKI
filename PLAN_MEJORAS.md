@@ -1,5 +1,26 @@
 # Plan de mejoras — GuíaWiki Amazonía
 
+## Revisión del 22 de diciembre de 2026
+
+Aplicación del documento «Diseño visual / Rediseño profesional y desarrollo integral». Esta revisión cambia la composición visual y la consulta de GuíaIA; los resultados anteriores conservan su fecha.
+
+| Componente | Decisión | Cambio |
+| --- | --- | --- |
+| MediaWiki, Citizen, VisualEditor, DiscussionTools, Echo, Cite | Conservar | Núcleo sin modificaciones; editores y permisos nativos. |
+| Columna permanente de GuíaIA y conversación duplicada | Reemplazar/eliminar | Botón compacto, panel a petición, saludo una vez por sesión, consejos breves y pausables. |
+| Portada con dos introducciones | Reemplazar | Composición editorial única, búsqueda prioritaria y datos reales. |
+| Navegación, biblioteca y naturaleza | Mejorar | Rutas de destinos/capacitación, filtros y estructuras de fichas nuevas. |
+| Capacitación | Desarrollar | Materiales publicados y práctica con herramientas por artículo. |
+| IA local | Corregir | Una cita válida acompañaba afirmaciones inventadas. Consultas locales ahora muestran sólo un fragmento literal verificado seleccionado por el modelo; aviso por reglas si la ficha está incompleta. |
+| Resumen, traducción y redacción | Conservar | Propuestas identificadas para revisión humana; sin publicación automática. |
+| Documentos y fotografías | Mejorar | Metadatos públicos filtrables; permisos administrativos; fotografías WebP con créditos. |
+| Datos e informe académico | Conservar | Ninguna reinicialización; el DOCX pendiente no forma parte de los cambios de software. |
+| Cloud, mapas, OCR y embeddings | No simular | Sin servidor ni geodatos verificados; no se añaden servicios para aparentar cobertura. |
+
+Respaldo previo: `backups/20261222-173256-524133`. Escrituras de regresión sólo en la copia restaurada en 8083. Clasificación y evidencias: [REDISENO_20261222.md](docs/REDISENO_20261222.md). No se acredita «100 %» mientras existan requisitos bloqueados o no comprobados.
+
+Validación final del 23 de diciembre: 18 muestras de carga bajo dos segundos (máximo 1561 ms); foro nativo y herramientas de IA/PDF comprobadas. La revisión automática bloqueó temporalmente una ejecución por límite de uso; el usuario indicó continuar y la comprobación pendiente pudo completarse. No se contrató ningún servicio.
+
 Fecha: 15 de diciembre de 2026. Especificación: archivo aportado por el usuario «REDISEÑO Y MEJORA INTEGRAL». El producto es una plataforma de conocimiento basada en MediaWiki; turismo es su contexto académico, no un sistema de reservas.
 
 ## Punto de restauración e inspección

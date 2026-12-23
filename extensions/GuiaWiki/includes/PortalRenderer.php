@@ -24,6 +24,8 @@ class PortalRenderer {
     private function base( string $section ): array {
         return [ 'wikiUrl'=>$this->url( 'wiki' ), 'forumsUrl'=>$this->url( 'foros' ), 'communityUrl'=>$this->url( 'comunidad' ),
             'assistantUrl'=>$this->url( 'ayuda' ), 'documentsUrl'=>$this->url( 'documentos' ), 'homeUrl'=>$this->url(),
+            'destinationsUrl'=>$this->url( 'destinos' ), 'trainingUrl'=>$this->url( 'capacitacion' ),
+            'assets'=> $this->page->getConfig()->get( 'ExtensionAssetsPath' ) . '/GuiaWiki/resources',
             'formAction'=>wfScript( 'index' ), 'formTitle'=>\SpecialPage::getTitleFor( 'GuiaWiki', $section )->getPrefixedText(),
             'registered'=>$this->page->getUser()->isRegistered(), 'loginUrl'=>\SpecialPage::getTitleFor( 'Userlogin' )->getLocalURL(),
             'stats'=>[ [ 'label'=>'Páginas', 'value'=>\MediaWiki\SiteStats\SiteStats::pages() ], [ 'label'=>'Guías y miembros', 'value'=>\MediaWiki\SiteStats\SiteStats::users() ],
@@ -37,20 +39,43 @@ class PortalRenderer {
         $data['canCreateArticles'] = $this->canCreateArticles();
         if ( $section === 'inicio' ) {
             $data['featured'] = $this->repository->pages( NS_MAIN, 4, '', [ 'Destinos amazónicos' ] );
+            $data['recentArticles'] = $this->repository->pages( NS_MAIN, 4 );
+            $data['recentFiles'] = $this->repository->pages( NS_FILE, 3 );
             $data['activity'] = $this->repository->pages( [ NS_MAIN, NS_TALK ], 5 );
-            $data['topics'] = array_slice( $this->repository->topics(), 0, 3 );
+            $allTopics = $this->repository->topics();
+            $data['topics'] = array_slice( $allTopics, 0, 3 );
             $data['categories'] = array_slice( $this->repository->categories(), 0, 8 );
-            $data['participation'] = array_values( array_filter( $data['topics'], static fn( $topic )=>!empty( $topic['commentsKnown'] ) && $topic['comments'] < 2 ) );
+            $data['participation'] = array_slice( array_values( array_filter( $allTopics, static fn( $topic )=>!empty( $topic['commentsKnown'] ) && $topic['comments'] < 2 ) ), 0, 3 );
+            $data['hasParticipation'] = (bool)$data['participation'];
             $template = 'Home';
-        } elseif ( $section === 'wiki' || $section === 'naturaleza' ) {
+        } elseif ( in_array( $section, [ 'wiki', 'naturaleza', 'destinos' ], true ) ) {
             $category = mb_substr( $this->page->getRequest()->getText( 'category' ), 0, 100 );
             $data['category'] = $category; $data['hasCategory'] = $category !== ''; $data['nature'] = $section === 'naturaleza';
             $data['canCreateArticles'] = $this->canCreateArticles();
             $data['categories'] = $this->repository->categories();
             foreach ( $data['categories'] as &$item ) { $item['selected'] = $item['title'] === $category; }
             unset( $item );
-            $data['articles'] = $this->repository->pages( NS_MAIN, 30, $query, $category ? [ $category ] : ( $data['nature'] ? [ 'Flora', 'Fauna' ] : [] ) );
+            $defaults = $data['nature'] ? [ 'Flora', 'Fauna' ] : ( $section === 'destinos' ? [ 'Destinos amazónicos', 'Rutas turísticas' ] : [] );
+            $data['articles'] = $this->repository->pages( NS_MAIN, 30, $query, $category ? [ $category ] : $defaults );
+            $data['explorer'] = $section !== 'wiki';
+            $data['explorerTitle'] = $data['nature'] ? 'Flora y fauna amazónica' : 'Rutas y destinos';
+            $data['explorerDescription'] = $data['nature'] ? 'Observaciones y fichas de la comunidad: consulta fuentes y conserva la incertidumbre al identificar una especie.' : 'Conocimientos de los guías sobre el territorio. Revisa fuentes y actualización; las fichas académicas no certifican acceso, tarifas ni condiciones actuales.';
+            $data['explorerImage'] = $data['nature'] ? 'amazonia-dosel.webp' : 'amazonia-sendero.webp';
+            $groups = $data['nature'] ? [ 'Fauna', 'Flora', 'Mamíferos', 'Aves', 'Reptiles', 'Anfibios', 'Insectos', 'Plantas', 'Árboles' ] : [ 'Destinos amazónicos', 'Rutas turísticas' ];
+            $data['explorerGroups'] = [];
+            foreach ( $groups as $group ) {
+                if ( !in_array( $group, array_column( $data['categories'], 'title' ), true ) ) { continue; }
+                $data['explorerGroups'][] = [ 'label'=>$group, 'selected'=>$category === $group, 'url'=>\SpecialPage::getTitleFor( 'GuiaWiki', $section )->getLocalURL( [ 'category'=>$group ] ) ];
+            }
+            foreach ( $data['categories'] as &$item ) { $item['filterUrl'] = \SpecialPage::getTitleFor( 'GuiaWiki', $section )->getLocalURL( [ 'category'=>$item['title'] ] ); }
+            unset( $item );
             $data['count'] = count( $data['articles'] ); $template = 'Library';
+        } elseif ( $section === 'capacitacion' ) {
+            $data['articles'] = $this->repository->pages( [ NS_MAIN, NS_HELP ], 30, $query, [ 'Capacitación', 'Manuales', 'Buenas prácticas' ] );
+            $data['count'] = count( $data['articles'] );
+            $data['editingHelpUrl'] = \Title::makeTitle( NS_HELP, 'Publicar conocimientos' )->getLocalURL();
+            $data['historyUrl'] = \SpecialPage::getTitleFor( 'Recentchanges' )->getLocalURL();
+            $template = 'Training';
         } elseif ( $section === 'foros' ) {
             $data['topics'] = $this->repository->topics( $query );
             $data['count'] = count( $data['topics'] ); $template = 'Forums';

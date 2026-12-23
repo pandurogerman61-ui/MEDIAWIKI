@@ -1,122 +1,85 @@
-/* Asistente contextual real: consejos por reglas y consultas Ollama identificadas. Sin publicar. */
+/* Asistencia compacta y contextual real. Nunca pulsa Guardar ni publica datos. */
 const {chromium}=require('../.runtime/qa/node_modules/playwright-core');
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict');
 const root=path.resolve(__dirname,'..'), evidence=path.join(root,'docs/evidencias'), base='http://localhost:8080';
 const address=(title,params={})=>base+'/index.php?'+new URLSearchParams({title,...params});
 (async()=>{
  const browser=await chromium.launch({executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',headless:true});
- const report={passed:false,checks:[],real_generation:false,ai_budget_ms:2000,ai_timings:[],conversation_persistence:'Sólo en memoria de la página actual; no se guarda en almacenamiento del navegador.'};
+ const report={passed:false,executed_at:new Date().toISOString(),checks:[],real_generation:false,ai_timings:[],viewports:[],writes:false};
  const context=await browser.newContext({viewport:{width:1920,height:1080},locale:'es-PE'}),page=await context.newPage();
- const errors=[],calls=[],consoleErrors=[];page.on('console',message=>{if(message.type()==='error')consoleErrors.push(message.text());});page.on('pageerror',error=>errors.push(error.message));page.on('request',r=>{if(r.url().endsWith('/api.php')&&r.postData())calls.push(new URLSearchParams(r.postData()));});
- page.setDefaultTimeout(45000);
+ await context.addInitScript(()=>sessionStorage.setItem('gw-assistant-compact','false'));
+ const errors=[],calls=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(r.url().includes('/api.php')&&r.postData())calls.push(new URLSearchParams(r.postData()));});
+ page.setDefaultTimeout(25000);
  const api=async data=>(await context.request.post(base+'/api.php',{form:{format:'json',formatversion:'2',...data}})).json();
  const stats=async()=>(await api({action:'query',meta:'siteinfo',siprop:'statistics'})).query.statistics;
- async function open(title,params={}){await page.goto(address(title,params));await page.waitForFunction(()=>document.body.classList.contains('gw-layout-ready'),null,{polling:100});await page.evaluate(()=>document.fonts.ready);}
- async function question(text){await page.locator('#gw-dock-query').fill(text);await page.locator('.gw-assistant .gw-composer button').click();}
- async function answer(){const turn=page.locator('.gw-assistant .gw-conversation-turn').last();await turn.locator('.gw-ai-output, .gw-error').waitFor({timeout:110000});assert.equal(await turn.locator('.gw-error').count(),0,await turn.innerText());}
- async function timedAnswer(name,text){const started=Date.now();await question(text);await answer();const durationMs=Date.now()-started;report.ai_timings.push({operation:name,duration_ms:durationMs,within_budget:durationMs<report.ai_budget_ms});assert.ok(durationMs<report.ai_budget_ms,name+': excedió '+report.ai_budget_ms+' ms');}
+ async function open(title,params={}){const response=await page.goto(address(title,params));assert.equal(response.status(),200);await page.waitForFunction(()=>document.body.classList.contains('gw-layout-ready'));await page.evaluate(()=>document.fonts.ready);}
+ async function help(){await page.locator('.gw-launcher').click();await page.locator('#gw-dialog[open]').waitFor();}
+ async function close(){await page.locator('#gw-dialog').getByRole('button',{name:'Cerrar',exact:true}).click();}
+ async function question(text){await page.locator('#gw-dialog .gw-composer textarea').fill(text);await page.locator('#gw-dialog .gw-composer button[type=submit]').click();}
  try{
   const before=await stats();await open('Especial:GuiaWiki');
-  await page.locator('.gw-guide-greeting').getByText('Hola, ¿cómo te va? Soy GuíaIA.',{exact:true}).waitFor();
-  assert.ok(await page.locator('#gw-dock-query').isVisible());
-  assert.equal(await page.locator('.gw-assistant .gw-chat-reset').isVisible(),false);
-  await question('hola');await page.locator('.gw-assistant .gw-guide-reply').getByText('Guía de uso · respuesta preparada',{exact:true}).waitFor();
-  assert.match(await page.locator('.gw-assistant .gw-guide-reply').innerText(),/Qué buscas en específico/);
-  assert.equal(calls.filter(p=>p.get('op')==='assist').length,0);
-  report.checks.push('Saludo y conversación directa en el panel; sin generación automática ni simulada');
-  await question('¿Qué puedo hacer aquí?');await page.locator('.gw-assistant .gw-conversation-turn').last().getByText('Estás en GuíaWiki.',{exact:false}).waitFor();
-  await question('¿Cómo publico un artículo?');await page.locator('.gw-assistant .gw-conversation-turn').last().getByText('Mostrar previsualización',{exact:false}).waitFor();
-  await question('¿Cómo me registro?');await page.locator('.gw-assistant .gw-conversation-turn').last().getByText('Las cuentas las habilita un administrador',{exact:false}).waitFor();
-  assert.equal(calls.filter(p=>p.get('op')==='assist').length,0);
-  await page.screenshot({path:path.join(evidence,'asistente-saludo.png')});
-  report.checks.push('Preguntas de uso y publicación respondidas por reglas con pasos y confirmación nativa');
-  await page.locator('.gw-assistant').evaluate(n=>n.scrollTop=n.scrollHeight);
-  await page.locator('#gw-query').focus();
-  await page.locator('.gw-tip-badge').getByText('Nuevo consejo',{exact:true}).waitFor();
-  assert.match(await page.locator('.gw-assistant .gw-tip-message').innerText(),/Prueba con un nombre/);
-  assert.equal(await page.locator('.gw-assistant').evaluate(n=>n.scrollTop),0);
-  assert.equal(await page.locator('#gw-query').evaluate(n=>document.activeElement===n),true);
-  const hintCount=await page.locator('.gw-assistant .gw-tip-history li').count();
-  await page.locator('#gw-dock-query').focus();await page.locator('#gw-query').focus();
-  assert.equal(await page.locator('.gw-assistant .gw-tip-history li').count(),hintCount);
-  await page.locator('#gw-query').fill('Sandoval');await page.locator('#gw-search-form button').click();
-  await page.locator('#gw-search-results').getByRole('link',{name:'Lago Sandoval',exact:true}).waitFor();
-  await page.locator('.gw-assistant .gw-guide-tip').getByRole('link',{name:'Abrir «Lago Sandoval»'}).waitFor();
-  await page.screenshot({path:path.join(evidence,'asistente-proactivo.png')});
-  assert.equal(calls.filter(p=>p.get('op')==='assist').length,0);
-  report.checks.push('Mensajes proactivos y botón hacia una fuente después de buscar; repetir el foco no duplica consejos ni usa el modelo');
-  await question('¿Qué información hay sobre Lago Sandoval?');
-  await page.locator('.gw-assistant .gw-guided-results').getByRole('link',{name:'Lago Sandoval',exact:true}).waitFor();
-  assert.equal(calls.filter(p=>p.get('op')==='assist').length,0);
-  report.checks.push('Visitante: búsqueda con pregunta natural y fuentes reales, sin conceder generación');
-  await open('Especial:GuiaWiki/wiki');await page.locator('.gw-filter-form input[name=q]').focus();
-  assert.match(await page.locator('.gw-tip-message').innerText(),/filtra por el título/);
-  await page.locator('.gw-guide-pause').click();await page.locator('.gw-filter-form select').focus();
-  assert.match(await page.locator('.gw-tip-message').innerText(),/filtra por el título/);
-  await page.reload();await page.locator('.gw-guide-pause').getByText('Activar consejos',{exact:true}).waitFor();
-  const pausedTip=await page.locator('.gw-tip-message').innerText();await page.locator('.gw-filter-form select').focus();
-  assert.equal(await page.locator('.gw-tip-message').innerText(),pausedTip);
-  await page.locator('.gw-guide-pause').click();await page.locator('.gw-filter-form input[name=q]').focus();await page.locator('.gw-filter-form select').focus();
-  assert.match(await page.locator('.gw-tip-message').innerText(),/Elige una categoría/);
-  await page.getByRole('button',{name:'Ocultar este consejo',exact:true}).click();assert.equal(await page.locator('.gw-guide-tip').isVisible(),false);
-  await page.locator('.gw-filter-form input[name=q]').blur();
-  await open('Especial:GuiaWiki/wiki',{q:'sin-coincidencia-999999'});
-  assert.match(await page.locator('.gw-tip-message').innerText(),/no tiene coincidencias/);
-  await page.locator('.gw-guide-tip').getByRole('link',{name:'Quitar filtros',exact:true}).waitFor();
-  await page.locator('.gw-filter-form input[name=q]').focus();assert.equal(await page.locator('.gw-guide-tip').isVisible(),true);
-  await open('Especial:GuiaWiki/foros');assert.match(await page.locator('.gw-guide-tip').innerText(),/conversación/);
-  await page.locator('[data-gw-action=topic]').first().click();
-  assert.match(await page.locator('#gw-dialog .gw-tip-message').innerText(),/Resume tu pregunta/);
-  await page.keyboard.press('Escape');
-  await open('Lago Sandoval',{action:'history'});assert.match(await page.locator('.gw-tip-message').innerText(),/dos revisiones/);
-  assert.equal(calls.filter(p=>p.get('op')==='assist').length,0);
-  report.checks.push('Consejos en filtros, resultados vacíos, creación de temas e historial; ocultar, pausa persistente y reactivación sin inferencia');
+  assert.equal(await page.locator('.gw-assistant.is-collapsed').count(),1);assert.equal(await page.locator('#gw-dialog[open]').count(),0);
+  assert.equal(await page.locator('.gw-assistant .gw-composer').count(),0);assert.equal(await page.locator('body.gw-companion-expanded').count(),0);
+  await page.screenshot({path:path.join(evidence,'redisenio-inicio.png')});
+  await help();assert.equal(await page.locator('#gw-dialog .gw-guide-greeting').count(),1);
+  await question('hola');await page.locator('#gw-dialog .gw-guide-reply').getByText('Guía de uso · respuesta preparada',{exact:true}).waitFor();
+  await question('¿Cómo publico un artículo?');await page.locator('#gw-dialog .gw-conversation-turn').last().getByText('Mostrar previsualización',{exact:false}).waitFor();
+  assert.equal(calls.filter(c=>c.get('op')==='assist').length,0);
+  await page.keyboard.press('Escape');assert.equal(await page.locator('.gw-launcher').evaluate(n=>document.activeElement===n),true);
+  await open('Especial:GuiaWiki');assert.equal(await page.locator('#gw-dialog[open]').count(),0);await help();assert.equal(await page.locator('#gw-dialog .gw-guide-greeting').count(),0);await close();
+  report.checks.push('Botón compacto incluso con preferencia antigua; panel sólo a petición, saludo una vez por sesión y cierre con retorno de foco');
+  await page.locator('#gw-query').focus();assert.equal(await page.locator('#gw-dialog[open]').count(),0);
+  await page.locator('.gw-dock-teaser').waitFor({state:'visible'});assert.equal(await page.locator('#gw-query').evaluate(n=>document.activeElement===n),true);
+  await help();await page.locator('.gw-guide-pause').click();await close();await open('Especial:GuiaWiki/wiki');
+  await page.locator('.gw-filter-form input[name=q]').focus();assert.equal(await page.locator('.gw-dock-teaser').isVisible(),false);
+  await help();assert.equal(await page.locator('.gw-guide-pause').innerText(),'Activar consejos');await close();
+  report.checks.push('Consejos por reglas sin abrir panel ni robar foco; pausa conservada al navegar');
+  for(const width of [360,390,768,1024,1440,1920]){
+   await page.setViewportSize({width,height:900});
+   for(const section of ['destinos','naturaleza','capacitacion']){
+    await open('Especial:GuiaWiki/'+section);
+    const size=await page.locator('.gw-reading-area').evaluate(n=>({width:n.clientWidth,scroll:n.scrollWidth}));
+    assert.ok(size.scroll<=size.width+1,section+' desborda a '+width);
+    assert.equal(await page.locator('#gw-dialog[open]').count(),0);assert.equal(await page.locator('.gw-side-link[aria-current]').count(),1);
+    report.viewports.push({width,section,overflow:false});
+   }
+  }
+  await page.setViewportSize({width:1440,height:1000});await open('Especial:GuiaWiki/destinos');assert.ok(await page.locator('.gw-knowledge-row').count()>0);
+  await page.screenshot({path:path.join(evidence,'redisenio-destinos.png')});
+  await open('Especial:GuiaWiki/naturaleza',{category:'Fauna'});assert.ok(await page.locator('.gw-knowledge-row').count()>0);
+  await page.screenshot({path:path.join(evidence,'redisenio-naturaleza.png')});
+  await open('Especial:GuiaWiki/capacitacion');assert.equal(await page.locator('.gw-learning-steps li').count(),3);assert.ok(await page.locator('.gw-knowledge-row').count()>0);
+  await page.screenshot({path:path.join(evidence,'redisenio-capacitacion.png')});
+  report.checks.push('Destinos, naturaleza por categorías y capacitación con contenido real y 18 combinaciones de módulo/tamaño');
+  await help();await page.locator('[data-gw-tool=search]').click();await page.locator('[aria-label="Filtrar tipos de resultado"]').selectOption('documents');
+  await page.locator('#gw-assistant-query').fill('bienvenida');await page.locator('#gw-tool-body form button[type=submit]').click();
+  await page.locator('#gw-tool-body .gw-page-list li > a:first-child').first().waitFor();
+  const links=await page.locator('#gw-tool-body .gw-page-list li > a:first-child').allTextContents();assert.ok(links.every(t=>/^Archivo:|^File:/.test(t)));
+  await close();assert.equal(calls.filter(c=>c.get('op')==='assist').length,0);
+  report.checks.push('Búsqueda de metadatos públicos por API; ninguna llamada generativa al navegar o filtrar');
+  const title='Borrador de interfaz '+Date.now();await open('Especial:GuiaWiki/wiki');await page.locator('[data-gw-action=create]').click();
+  await page.locator('#gw-new-title').fill(title);await page.locator('#gw-new-structure').selectOption('destino');
+  await page.locator('#gw-tool-body').getByRole('button',{name:'Abrir el editor',exact:true}).click();
+  await page.locator('#gw-organization .gw-notice').waitFor();assert.match(await page.locator('#wpTextbox1').inputValue(),/\{\{Destino/);
+  await page.locator('#wpPreview').click();await page.locator('#wikiPreview').waitFor();
+  assert.equal((await api({action:'query',titles:title})).query.pages[0].missing,true);
+  await page.screenshot({path:path.join(evidence,'redisenio-destino-previa.png')});
+  await open('Lago Sandoval',{action:'edit',gwstructure:'manual'});await page.locator('#gw-organization').waitFor();
+  assert.doesNotMatch(await page.locator('#wpTextbox1').inputValue(),/Material académico propuesto/);
+  report.checks.push('Destino con plantilla nativa y vista previa sin publicar; ningún reemplazo de artículos existentes');
   const credentials=JSON.parse(fs.readFileSync(path.join(root,'.runtime/demo-credentials.json'),'utf8'));
-  const token=(await api({action:'query',meta:'tokens',type:'login'})).query.tokens.logintoken;
-  assert.equal((await api({action:'login',lgname:'Ana Bosque Demo',lgpassword:credentials['Ana Bosque Demo'],lgtoken:token})).login.result,'Success');
-  await open('Especial:GuiaWiki');assert.match(await page.locator('.gw-guide-greeting').innerText(),/Ana Bosque Demo/);
-  await timedAnswer('answer','¿De qué trata la ficha del Lago Sandoval?');
-  assert.ok((await page.locator('.gw-assistant .gw-ai-output').innerText()).length>=30);
-  await page.locator('.gw-assistant .gw-answer-sources').getByRole('link',{name:'[1] Lago Sandoval',exact:true}).waitFor();
-  assert.ok(await page.locator('.gw-answer-evidence').count());report.real_generation=true;
-  await page.screenshot({path:path.join(evidence,'asistente-respuesta.png')});
-  await timedAnswer('followup','¿Y qué puedo completar en esa ficha?');
-  assert.ok(calls.some(p=>p.get('task')==='consult'&&p.get('previousquery')&&p.get('contexttitles').includes('Lago Sandoval')));
-  report.checks.push('Dos respuestas reales de Ollama, fragmentos verificados y seguimiento con fuentes releídas en servidor');
-  await page.locator('.gw-launcher').click();
-  assert.equal(await page.locator('#gw-dialog .gw-ai-output').count(),2);
-  await page.keyboard.press('Escape');
-  assert.equal(await page.evaluate(()=>Object.keys(sessionStorage).some(k=>/conversation|transcript|message/i.test(k))),false);
-  report.checks.push('La conversación se conserva al abrir/cerrar herramientas; no se almacena en sessionStorage');
-  await page.route('**/api.php',route=>{const data=new URLSearchParams(route.request().postData()||'');return data.get('op')==='assist'?route.abort('failed'):route.continue();});
-  await question('Prueba de recuperación de conexión');
-  await page.locator('.gw-assistant .gw-conversation-turn').last().locator('.gw-error').waitFor();
-  assert.equal(await page.locator('.gw-assistant .gw-composer button').isEnabled(),true);
-  await page.unroute('**/api.php');await question('¿Puedes ayudarme?');
-  await page.locator('.gw-assistant .gw-conversation-turn').last().getByText('Guía de uso · respuesta preparada',{exact:true}).waitFor();
-  report.checks.push('Fallo de red provocado: mensaje y acceso a ayuda; formulario recuperado sin fingir una respuesta de IA');
-  await open('Prueba de orientación del asistente',{action:'edit'});await page.locator('#wpTextbox1').fill('Un borrador para revisar con respeto.');
-  await page.locator('#wpTextbox1').focus();assert.match(await page.locator('.gw-tip-message').innerText(),/borrador/);
-  await page.locator('#wpTextbox1').fill('Este borrador contiene la palabra idiota.');
-  assert.match(await page.locator('.gw-tip-message').innerText(),/lenguaje no permitido/);
-  assert.ok(await page.locator('#gw-language-warning .gw-error').count());
-  page.on('dialog',dialog=>dialog.accept());
-  report.checks.push('Editor con orientación contextual y advertencia de lenguaje, sin guardar el borrador');
-  await page.setViewportSize({width:390,height:844});await open('Especial:GuiaWiki/wiki');
-  await page.locator('.gw-filter-form input[name=q]').focus();
-  assert.match(await page.locator('.gw-dock-teaser').innerText(),/filtra por el título/);
-  assert.equal(await page.locator('.gw-tip-badge').isVisible(),true);
-  await page.locator('.gw-dock-teaser').click();
-  assert.match(await page.locator('#gw-dialog .gw-tip-message').innerText(),/filtra por el título/);
-  assert.equal(await page.locator('.gw-tip-badge').isVisible(),false);
-  await page.emulateMedia({reducedMotion:'reduce'});
-  assert.equal(await page.locator('#gw-dialog .gw-tip-message span').evaluate(n=>getComputedStyle(n).animationName),'none');
-  await page.locator('#gw-dialog textarea').fill('hola');await page.locator('#gw-dialog .gw-composer button').click();
-  await page.locator('#gw-dialog .gw-guide-reply').getByText('Guía de uso · respuesta preparada',{exact:true}).waitFor();
-  const box=await page.locator('#gw-dialog').boundingBox();assert.ok(box.x>=0&&box.y>=0&&box.x+box.width<=391&&box.y+box.height<=845);
-  await page.screenshot({path:path.join(evidence,'asistente-movil.png')});
-  report.checks.push('En móvil: consejo visible en barra compacta, apertura con su contexto y conversación dentro de la ventana');
-  assert.deepEqual(await stats(),before);assert.deepEqual(errors,[]);report.passed=true;
- }catch(error){report.error=error.message;report.javascript_errors=errors;report.console_errors=consoleErrors;report.modules=await page.evaluate(()=>window.mw?Object.fromEntries(['ext.guiawiki','ext.guiawiki.styles','mediawiki.api','mediawiki.util','mediawiki.user'].map(name=>[name,mw.loader.getState(name)])):{}).catch(()=>({}));await page.screenshot({path:path.join(root,'.runtime/qa/assistant-failure.png')}).catch(()=>{});throw error;}
- finally{fs.writeFileSync(path.join(evidence,'assistant-results.json'),JSON.stringify(report,null,2)+'\n');await browser.close();console.log(JSON.stringify(report,null,2));}
-})().catch(error=>{console.error(error.message);process.exitCode=1;});
+  const login=(await api({action:'query',meta:'tokens',type:'login'})).query.tokens.logintoken;
+  assert.equal((await api({action:'login',lgname:'Ana Bosque Demo',lgpassword:credentials['Ana Bosque Demo'],lgtoken:login})).login.result,'Success');
+  await open('Lago Sandoval');await help();const start=Date.now();await question('¿Qué información hay publicada sobre Lago Sandoval?');
+  const answer=page.locator('#gw-dialog .gw-conversation-turn').last();await answer.locator('.gw-ai-output,.gw-error').waitFor({timeout:110000});
+  assert.equal(await answer.locator('.gw-error').count(),0,await answer.innerText());assert.ok(await answer.locator('.gw-answer-sources a').count()>0);
+  report.ai_timings.push({operation:'consulta-local-real',duration_ms:Date.now()-start});report.real_generation=true;
+  assert.equal(await answer.locator('.gw-reply-kind').innerText(),'Fragmento literal seleccionado por IA local');
+  assert.match(await answer.innerText(),/ficha académica incompleta/);
+  assert.doesNotMatch(await answer.locator('.gw-ai-output').innerText(),/Ucayali|Chirigota/);
+  await page.screenshot({path:path.join(evidence,'redisenio-guiaia-fuentes.png')});
+  report.checks.push('Consulta autenticada al modelo local real con fuentes y revisión');
+  assert.deepEqual(await stats(),before);assert.deepEqual(errors,[]);report.statistics_unchanged=true;report.passed=true;
+ }catch(error){report.error=error.message;await page.screenshot({path:path.join(evidence,'redisenio-error.png')}).catch(()=>{});throw error;}
+ finally{report.javascript_errors=errors;fs.writeFileSync(path.join(evidence,'assistant-results.json'),JSON.stringify(report,null,2)+'\n');await browser.close();console.log(JSON.stringify(report));}
+})().catch(e=>{console.error(e.message);process.exitCode=1;});

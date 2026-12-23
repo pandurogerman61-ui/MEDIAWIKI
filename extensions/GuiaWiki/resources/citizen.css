@@ -1,10 +1,10 @@
 /* Citizen 3.25.2 + plantillas propias. Adaptación Tabler aislada al final. */
 :root {
-    --gw-forest:#132e25; --gw-emerald:#30674d; --gw-soft:#a5b99a; --gw-mint:#edf3ed;
-    --gw-ink:#182c24; --gw-muted:#56675c; --gw-line:#dce4dc; --gw-paper:#fff;
-    --gw-cream:#f8f9f5; --gw-sand:#e9dcc3; --gw-lime:#e9dcc3;
+    --gw-forest:#102e24; --gw-emerald:#26734f; --gw-soft:#c4d2b2; --gw-mint:#edf2e7;
+    --gw-ink:#172d24; --gw-muted:#536357; --gw-line:#dce3d8; --gw-paper:#fff;
+    --gw-cream:#f7f7f0; --gw-sand:#d5ae6b; --gw-lime:#d5ae6b;
 }
-.skin-citizen { --color-primary:#30674d; --color-progressive:#30674d; --color-link:#30674d; --padding-page:clamp(.875rem,3vw,2.75rem); --width-layout:72rem; --width-page:90rem; }
+.skin-citizen { --color-primary:#26734f; --color-progressive:#26734f; --color-link:#26734f; --padding-page:clamp(.875rem,3vw,2.75rem); --width-layout:72rem; --width-page:90rem; }
 body.skin-citizen { font-family:var(--font-family-base,"Segoe UI",sans-serif)!important; background:var(--gw-cream); }
 html:has(> body.skin-citizen.gw-layout-ready) { height:100%; overflow:clip; }
 .skin-citizen .mw-body { background:transparent; }
@@ -146,7 +146,7 @@ html:has(> body.skin-citizen.gw-layout-ready) { height:100%; overflow:clip; }
 .gw-welcome h2 em { font-style:normal; color:var(--gw-emerald); }
 .gw-welcome p { max-width:29rem; font-size:.9375rem; color:var(--gw-muted); }
 .gw-welcome .gw-actions { margin:1.5rem 0 0; gap:.625rem; }
-.gw-welcome-photo { min-height:12rem; height:100%; border-radius:.5rem; background:linear-gradient(0deg,#142f27b3,transparent 60%),url('images/amazonia-rio.jpg') center / cover; display:flex; align-items:end; padding:1.25rem; box-sizing:border-box; }
+.gw-welcome-photo { min-height:12rem; height:100%; border-radius:.5rem; background:linear-gradient(0deg,#142f27b3,transparent 60%),url('images/amazonia-rio.webp') center / cover; display:flex; align-items:end; padding:1.25rem; box-sizing:border-box; }
 .gw-welcome-photo span { color:white; font-size:.8rem; max-width:15rem; }
 .gw-home-search { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; background:var(--gw-paper); border:1px solid var(--gw-line); padding:.5rem; border-radius:.5rem; box-shadow:none; }
 .gw-home-search input { flex:1 1 12rem; min-width:0; width:auto; padding:.5rem; font:inherit; border:0; background:transparent; color:var(--gw-ink); }

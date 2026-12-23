@@ -185,6 +185,8 @@ node tests/documents_browser.cjs
 
 ## Documentación
 
+- [Rediseño del 22 de diciembre: GuíaIA compacta, destinos, capacitación y 27 requisitos](docs/REDISENO_20261222.md).
+
 - [Mejoras de conocimiento, propuestas desde foros, personalización y límites verificados](docs/MEJORAS_CONOCIMIENTO.md).
 - [Plan de mejoras y resultados de la especificación aplicada](PLAN_MEJORAS.md).
 
