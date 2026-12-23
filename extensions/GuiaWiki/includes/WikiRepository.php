@@ -118,7 +118,20 @@ class WikiRepository {
             $item['languages'] = 'Idiomas no publicados';
             if ( preg_match( "/Especialidad[^:\n]*:\s*'{0,3}\s*([^\n]+)/u", $text, $match ) ) { $item['specialty'] = mb_substr( trim( str_replace( "'''", '', $match[1] ) ), 0, 160 ); }
             if ( preg_match( "/Idiomas[^:\n]*:\s*'{0,3}\s*([^\n]+)/u", $text, $match ) ) { $item['languages'] = mb_substr( trim( str_replace( "'''", '', $match[1] ) ), 0, 100 ); }
-            $item['demo'] = str_contains( $text, 'Perfil ficticio' );
+            $professional = str_contains( $text, '<!-- gw-professional-profile -->' );
+            $item['demo'] = $professional || str_contains( $text, 'Perfil ficticio' );
+            $item['displayName'] = $professional ? preg_replace( '/ Demo$/u', '', $item['title'] ) : $item['title'];
+            $item['role'] = 'Integrante de la comunidad'; $item['experience'] = ''; $item['bio'] = '';
+            foreach ( [ 'Cargo'=>'role', 'Trayectoria'=>'experience' ] as $label=>$field ) {
+                if ( preg_match( '/' . $label . "[^:\n]*:\s*'{0,3}\s*([^\n]+)/u", $text, $match ) ) { $item[$field] = mb_substr( KnowledgeService::plain( $match[1] ), 0, 140 ); }
+            }
+            if ( preg_match( '/<div class="gw-card-summary">([^<]+)<\/div>/u', $text, $match ) ) { $item['bio'] = mb_substr( $match[1], 0, 190 ); }
+            $item['skills'] = [];
+            if ( preg_match( '/(?:^|\n)== Habilidades ==\n(.*?)(?=\n==|\z)/su', $text, $match ) ) {
+                preg_match_all( '/^\*\s+(.+)$/mu', $match[1], $skills );
+                foreach ( array_slice( $skills[1], 0, 4 ) as $skill ) { $item['skills'][] = [ 'label'=>mb_substr( KnowledgeService::plain( $skill ), 0, 64 ) ]; }
+            }
+            $item['hasSkills'] = (bool)$item['skills'];
             $item['contributions'] = $user->getEditCount();
             $item['contributionsUrl'] = \SpecialPage::getTitleFor( 'Contributions', $user->getName() )->getLocalURL();
             $item['initial'] = mb_strtoupper( mb_substr( $item['title'], 0, 1 ) );

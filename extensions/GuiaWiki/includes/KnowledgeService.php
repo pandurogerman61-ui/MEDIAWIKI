@@ -51,7 +51,7 @@ class KnowledgeService {
             'url'=>$title->getLocalURL(), 'revisionUrl'=>\SpecialPage::getTitleFor( 'PermanentLink', $revision->getId() )->getLocalURL(),
             'updated'=>wfTimestamp( TS_ISO_8601, $revision->getTimestamp() ), 'categories'=>array_map( static fn( $name )=>str_replace( '_', ' ', $name ), $categories ),
             'text'=>mb_substr( $raw, 0, 6000 ), 'truncated'=>mb_strlen( $raw ) > 6000, 'snippet'=>mb_substr( self::plain( $raw ), 0, 280 ),
-            'notice'=>in_array( 'Casos_de_práctica', $categories, true ) ? 'Caso ficticio de demostración: no acredita experiencias, actividades ni observaciones reales.' : ( in_array( 'Fuentes_aportadas', $categories, true ) ? 'Fuente aportada sin fecha de publicación identificada; no confirma vigencia ni aprobación oficial.' : '' ) ];
+            'notice'=>str_contains( $raw, '<!-- gw-professional-profile -->' ) ? 'Perfil laboral ficticio del caso académico; su biografía, habilidades e idiomas no son acreditaciones reales.' : ( in_array( 'Casos_de_práctica', $categories, true ) ? 'Caso ficticio de demostración: no acredita experiencias, actividades ni observaciones reales.' : ( in_array( 'Fuentes_aportadas', $categories, true ) ? 'Fuente aportada sin fecha de publicación identificada; no confirma vigencia ni aprobación oficial.' : '' ) ) ];
     }
 
     private function native( string $query, string $what ): array {

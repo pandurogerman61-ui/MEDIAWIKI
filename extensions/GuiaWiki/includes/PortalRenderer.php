@@ -106,6 +106,7 @@ class PortalRenderer {
             $data['count'] = count( $data['topics'] ); $template = 'Forums';
         } elseif ( $section === 'comunidad' ) {
             $data['profiles'] = $this->repository->profiles( $query );
+            $data['hasDemoProfiles'] = (bool)array_filter( $data['profiles'], static fn( $profile )=>!empty( $profile['demo'] ) );
             $data['count'] = count( $data['profiles'] ); $template = 'Community';
         } elseif ( $section === 'documentos' ) {
             $data['files'] = $this->repository->pages( NS_FILE, 30, $query );

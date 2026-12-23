@@ -1,5 +1,15 @@
 # Progreso
 
+## Perfiles profesionales del equipo — 23 de diciembre de 2026
+
+Se ampliaron los ocho perfiles con biografía diferenciada, cargo, especialidad, idiomas, trayectoria, habilidades, responsabilidades y enlaces a sus aportes. Se sustituyó el encabezado «Perfil ficticio» por una presentación profesional con iniciales, manteniendo una nota académica visible al pie. El directorio muestra habilidades y cargos; identifica una sola vez el carácter ficticio de los datos laborales. Las cuentas, permisos, nombres de usuario e historiales se conservan y los contadores de contribuciones siguen procediendo de MediaWiki, sin mezclarlos con la trayectoria biográfica inventada.
+
+Respaldo previo: `backups/20261223-171109-388594`. Se previsualizaron ocho páginas y se publicaron ocho revisiones con la cuenta de cada integrante, CSRF y revisión base, verificando la huella de los textos anteriores. El paquete `professional-profiles.json` se incorpora después de la semilla comunitaria sin duplicarla. Se probó en la base restaurada aislada: ocho escrituras iniciales, cuarenta páginas previas conservadas y cero escrituras al repetir; se preservaron las 48 entradas. La recuperación de GuíaIA identifica estas biografías como datos laborales ficticios, sin afirmar acreditaciones profesionales reales.
+
+Verificación: ocho perfiles publicados coinciden con el paquete y su autor nativo; el directorio muestra 32 etiquetas de habilidades, una única nota académica y las contribuciones reales. Pasaron ocho estados de pantalla entre directorio y perfil, en móvil y escritorio, sin desbordamiento ni errores JavaScript y sin publicaciones durante las pruebas. Pasó sintaxis PHP, Python y JSON. La medición local pasó 18 muestras bajo 2000 ms, máximo 1847 ms; cuatro acciones, máximo 566 ms, con servicios preparados y sin incluir generación. Evidencias `professional-profiles-results.json`, `professional-profiles-published.json`, `professional-profiles-seed.json`, `performance-budget.json` y capturas `perfil-pedro-*`/`perfiles-directorio.png` en `docs/evidencias`.
+
+La conversación sobre GitHub, Vercel y Azure se trató como consulta: no se inició un despliegue ni se contrató infraestructura. Se mantiene la entrega local acordada.
+
 ## Referencias en una pestaña nueva — 23 de diciembre de 2026
 
 Se activó la opción nativa `ExternalLinkTarget = '_blank'` para las fuentes, licencias y documentos citados mediante URL. MediaWiki añade `noopener` y `noreferrer`; la lectura de la wiki permanece abierta. Se renovó la caché de 127 páginas sin modificar sus revisiones.

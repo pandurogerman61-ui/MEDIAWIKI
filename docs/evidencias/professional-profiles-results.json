@@ -1,0 +1,59 @@
+{
+  "passed": true,
+  "writes": false,
+  "profiles": [
+    "Usuario:Ana Bosque Demo",
+    "Usuario:Luis Río Demo",
+    "Usuario:María Sendero Demo",
+    "Usuario:Carlos Collpa Demo",
+    "Usuario:Elena Hoja Demo",
+    "Usuario:Pedro Guacamayo Demo",
+    "Usuario:Rosa Tambopata Demo",
+    "Usuario:Diego Selva Demo"
+  ],
+  "viewports": [
+    {
+      "module": "directorio",
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "module": "directorio",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "module": "directorio",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "module": "directorio",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "module": "directorio",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "module": "directorio",
+      "width": 1920,
+      "overflow": false
+    },
+    {
+      "module": "perfil",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "module": "perfil",
+      "width": 1440,
+      "overflow": false
+    }
+  ],
+  "statistics_unchanged": true,
+  "ai_source_notice_verified": true,
+  "javascript_errors": []
+}

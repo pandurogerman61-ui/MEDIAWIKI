@@ -6,9 +6,9 @@ sys.path.insert(0,str(ROOT/'tests'));sys.path.insert(0,str(ROOT/'scripts'))
 from integration import Client,BASE
 import local
 if BASE!='http://127.0.0.1:8080':raise SystemExit('La ampliación sólo admite la instalación principal 127.0.0.1:8080.')
-parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--apply',action='store_true');parser.add_argument('--confirm',default='');args=parser.parse_args()
+parser=argparse.ArgumentParser(description=__doc__);parser.add_argument('--apply',action='store_true');parser.add_argument('--confirm',default='');parser.add_argument('--pack',choices=['community-demo.json','professional-profiles.json'],default='community-demo.json');args=parser.parse_args()
 if args.apply and args.confirm!='PUBLICAR DEMOSTRACION FICTICIA':parser.error('Falta confirmación de publicación del contenido de práctica.')
-pack=json.loads((ROOT/'data/community-demo.json').read_text(encoding='utf-8'))
+pack=json.loads((ROOT/'data'/args.pack).read_text(encoding='utf-8'))
 credentials=json.loads((ROOT/'.runtime/demo-credentials.json').read_text(encoding='utf-8'))
 env=local.configuration();clients={}
 def client(name):
@@ -43,6 +43,7 @@ for entry in pack['entries']:
   row['stages'].append(saved)
  row['status']='published' if args.apply else 'previewed';report['entries'].append(row)
  print(row['status']+': '+entry['title'],flush=True)
-name='community-demo-published.json' if args.apply else 'community-demo-preview.json'
+prefix='professional-profiles' if args.pack=='professional-profiles.json' else 'community-demo'
+name=prefix+('-published.json' if args.apply else '-preview.json')
 (ROOT/'docs/evidencias'/name).write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 print(json.dumps({'applied':args.apply,'entries':len(report['entries']),'writes':report['writes'],'modified_preserved':report['skipped_modified']}))

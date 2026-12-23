@@ -6,6 +6,8 @@ class SeedCommunity extends Maintenance {
     public function execute() {
         $services = $this->getServiceContainer();
         $pack = json_decode( file_get_contents( dirname( __DIR__ ) . '/data/community-demo.json' ), true, 512, JSON_THROW_ON_ERROR );
+        $professional = dirname( __DIR__ ) . '/data/professional-profiles.json';
+        if ( is_file( $professional ) ) { $extra = json_decode( file_get_contents( $professional ), true, 512, JSON_THROW_ON_ERROR ); $pack['entries'] = array_merge( $pack['entries'], $extra['entries'] ); }
         $writes = 0; $preserved = 0;
         foreach ( $pack['entries'] as $entry ) {
             $title = $services->getTitleFactory()->newFromText( $entry['title'] );

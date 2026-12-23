@@ -27,4 +27,6 @@ Un texto inicial sólo se amplía si coincide con la huella de la semilla origin
 
 Los instaladores local y Docker importan las fotos y ejecutan `scripts/seed-community.php` después de la semilla base. Esta variante utiliza los servicios y permisos nativos, transforma las firmas con el autor correspondiente y conserva contenidos existentes. Se verificó en una base restaurada aislada y se repitió sin nuevas escrituras. Esto no constituye una reconstrucción nueva de Docker.
 
+Los ocho perfiles tienen además un formato profesional: cargo, biografía, trayectoria, habilidades, idiomas y responsabilidades. Una nota visible al pie identifica los datos laborales como ficticios, sin repetir advertencias en cada sección. El directorio muestra habilidades y mantiene el contador de contribuciones nativas separado de la trayectoria inventada. El paquete `data/professional-profiles.json` se genera con `scripts/build-professional-profiles.py`; el publicador acepta `--pack professional-profiles.json` y la semilla incorpora esta ampliación después de los casos iniciales. Conserva las páginas de usuario, sus cuentas y su historial.
+
 Las notas de experiencias no son instrucciones oficiales de operación, seguridad ni visitas a comunidades. La información factual enlaza las fuentes consultadas, mientras los relatos y conversaciones se presentan como ejercicios.
