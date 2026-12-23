@@ -1,0 +1,9 @@
+{
+  "passed": true,
+  "writes": false,
+  "external_destination_intercepted": true,
+  "checks": [
+    "Fuente y licencia nativas con _blank/noopener/noreferrer; clic abre pestaña y conserva la página original",
+    "Fuentes institucionales y PDF citado abren aparte; no se publicaron revisiones"
+  ]
+}

@@ -1,5 +1,11 @@
 # Progreso
 
+## Referencias en una pestaña nueva — 23 de diciembre de 2026
+
+Se activó la opción nativa `ExternalLinkTarget = '_blank'` para las fuentes, licencias y documentos citados mediante URL. MediaWiki añade `noopener` y `noreferrer`; la lectura de la wiki permanece abierta. Se renovó la caché de 127 páginas sin modificar sus revisiones.
+
+Verificación real en Edge: fuente de Wikimedia Commons, licencia Creative Commons, referencia institucional y PDF del catálogo con destino nuevo. Un clic abrió otra pestaña, conservó la dirección original y dejó `window.opener` desconectado. El destino externo se interceptó únicamente durante la prueba para comprobar la apertura sin depender del sitio remoto; no se acredita su disponibilidad con esa prueba. Sintaxis PHP correcta. Evidencia: `docs/evidencias/reference-new-tabs.json`.
+
 ## Demostración poblada y bitácora ilustrada — 23 de diciembre de 2026
 
 El usuario pidió una demostración más completa, con experiencias de trabajadores ficticios e imágenes de Internet. Se prepararon y previsualizaron 40 páginas: ocho experiencias nuevas con dos autores, una categoría, ocho artículos iniciales ampliados, quince conversaciones con tres participantes cada una y ocho perfiles ficticios enriquecidos. La publicación por API realizó 78 ediciones con las cuentas locales, permisos de servidor, CSRF y revisión base. No se fabricaron fechas antiguas; las firmas y el historial son nativos. Los relatos no representan actividades reales.

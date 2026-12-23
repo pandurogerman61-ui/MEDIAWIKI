@@ -7,6 +7,9 @@ $wgArticlePath = '/index.php?title=$1';
 $wgServer = getenv( 'WIKI_SERVER' ) ?: 'http://localhost:8080';
 $wgLanguageCode = 'es';
 $wgLocaltimezone = 'America/Lima';
+// Fuentes, licencias y documentos enlazados por URL conservan abierta la lectura de la wiki.
+// MediaWiki añade noreferrer y noopener al utilizar _blank.
+$wgExternalLinkTarget = '_blank';
 $wgDBtype = 'mysql';
 $wgDBserver = getenv( 'DB_HOST' ) ?: 'db';
 $wgDBport = (int)( getenv( 'DB_PORT' ) ?: 3306 );
