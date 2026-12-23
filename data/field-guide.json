@@ -1,0 +1,325 @@
+{
+  "version": 1,
+  "reviewed_at": "2026-12-23",
+  "directory": [
+    {
+      "label": "SERNANP · Reserva Nacional Tambopata",
+      "url": "https://visitaareasnaturales.sernanp.gob.pe/anps/reserva-nacional-tambopata/",
+      "kind": "Oficial · Perú"
+    },
+    {
+      "label": "Ministerio de Cultura · BDPI",
+      "url": "https://bdpi.cultura.gob.pe/",
+      "kind": "Oficial · Perú"
+    },
+    {
+      "label": "GBIF · datos de biodiversidad",
+      "url": "https://www.gbif.org/",
+      "kind": "Infraestructura científica"
+    },
+    {
+      "label": "Kew · Plants of the World Online",
+      "url": "https://powo.science.kew.org/",
+      "kind": "Institución científica"
+    },
+    {
+      "label": "Universidad Nacional de Trujillo · Museo de Zoología",
+      "url": "https://museozoo.unitru.edu.pe/index.php?Itemid=75&id=60&option=com_content&view=article",
+      "kind": "Universidad pública · Perú"
+    }
+  ],
+  "entries": [
+    {
+      "title": "Anhinga anhinga — pato aguja",
+      "name": "Pato aguja / anhinga americana",
+      "scientific": "Anhinga anhinga",
+      "aliases": [
+        "pato aguja",
+        "ave aguja",
+        "pájaro aguja",
+        "pajaro aguja",
+        "anhinga",
+        "anhinga americana",
+        "anhinga anhinga"
+      ],
+      "summary": "Ave acuática de cuello largo y pico fino y puntiagudo. Se alimenta de presas acuáticas, entre ellas peces.",
+      "facts": [
+        "Grupo: aves; familia Anhingidae.",
+        "Ambiente de referencia: aguas someras, tranquilas y resguardadas.",
+        "Suele extender las alas al posarse."
+      ],
+      "sources": [
+        {
+          "label": "Universidad Nacional de Trujillo · Museo de Zoología",
+          "url": "https://museozoo.unitru.edu.pe/index.php?Itemid=75&id=60&option=com_content&view=article",
+          "kind": "Universidad pública · Perú"
+        },
+        {
+          "label": "National Park Service · perfil de Anhinga",
+          "url": "https://www.nps.gov/ever/learn/nature/anhinga.htm",
+          "kind": "Organismo oficial · EE. UU."
+        },
+        {
+          "label": "GBIF · taxonomía de Anhinga anhinga",
+          "url": "https://api.gbif.org/v1/species/match?name=Anhinga%20anhinga",
+          "kind": "Infraestructura científica"
+        }
+      ],
+      "image": {
+        "file": "Archivo:Referencia-Anhinga-anhinga.jpg",
+        "sha1": "a38d4591308df6c406c340f0868a0eef1c4c56b1",
+        "credit": "Daniel Schwen · CC BY-SA 4.0 · reducida a JPEG; foto de referencia, no acredita un avistamiento local.",
+        "source": "https://commons.wikimedia.org/wiki/File:Anhinga.jpg",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "caution": "“Ave aguja” es un nombre común ambiguo: esta es una posible coincidencia con pato aguja. La foto fue tomada en Florida; no confirma presencia ni avistamiento en una ruta de Madre de Dios.",
+      "reviewed_at": "2026-12-23",
+      "content_sha256": "b904bbddcc42428c2dbe3a8af485e8999c7b744b3430984b5e1271fc7c177bd2"
+    },
+    {
+      "title": "Ara macao — ficha taxonómica",
+      "name": "Guacamayo escarlata",
+      "scientific": "Ara macao",
+      "aliases": [
+        "ara macao",
+        "guacamayo escarlata",
+        "guacamayo rojo"
+      ],
+      "summary": "Referencia taxonómica: nombre aceptado y familia documentados en GBIF.",
+      "facts": [
+        "Nombre científico: Ara macao.",
+        "Familia: Psittacidae.",
+        "No identifica automáticamente un ejemplar ni garantiza avistamientos."
+      ],
+      "sources": [
+        {
+          "label": "GBIF · Ara macao",
+          "url": "https://api.gbif.org/v1/species/match?name=Ara+macao",
+          "kind": "Infraestructura científica"
+        },
+        {
+          "label": "SERNANP · Reserva Nacional Tambopata",
+          "url": "https://visitaareasnaturales.sernanp.gob.pe/anps/reserva-nacional-tambopata/",
+          "kind": "Oficial · Perú"
+        }
+      ],
+      "image": {
+        "file": "Archivo:Referencia-Ara-macao.jpg",
+        "sha1": "bb6befe1877d41b3f015db7c2578424a53b88f34",
+        "credit": "Charles J. Sharp · CC BY-SA 4.0 · reducida a JPEG; foto de referencia, no acredita un avistamiento local.",
+        "source": "https://commons.wikimedia.org/wiki/File:Scarlet_macaw_(Ara_macao_cyanopterus)_Copan.jpg",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "caution": "",
+      "reviewed_at": "2026-12-23",
+      "content_sha256": "77750147a8e1460850ce27a922719f219ca59c481fa831f81b542ea6ef066b72"
+    },
+    {
+      "title": "Panthera onca — ficha taxonómica",
+      "name": "Jaguar / otorongo",
+      "scientific": "Panthera onca",
+      "aliases": [
+        "panthera onca",
+        "jaguar",
+        "otorongo"
+      ],
+      "summary": "Referencia taxonómica: nombre aceptado y familia documentados en GBIF.",
+      "facts": [
+        "Nombre científico: Panthera onca.",
+        "Familia: Felidae.",
+        "No identifica automáticamente un ejemplar ni garantiza avistamientos."
+      ],
+      "sources": [
+        {
+          "label": "GBIF · Panthera onca",
+          "url": "https://api.gbif.org/v1/species/match?name=Panthera+onca",
+          "kind": "Infraestructura científica"
+        },
+        {
+          "label": "SERNANP · Reserva Nacional Tambopata",
+          "url": "https://visitaareasnaturales.sernanp.gob.pe/anps/reserva-nacional-tambopata/",
+          "kind": "Oficial · Perú"
+        }
+      ],
+      "image": {
+        "file": "Archivo:Referencia-Panthera-onca.jpg",
+        "sha1": "c89bf701b2855ab4a014adc071a521a700a18b73",
+        "credit": "Lea Maimone · CC BY-SA 2.5 · reducida a JPEG; foto de referencia, no acredita un avistamiento local.",
+        "source": "https://commons.wikimedia.org/wiki/File:Panthera_onca.jpg",
+        "license": "https://creativecommons.org/licenses/by-sa/2.5"
+      },
+      "caution": "",
+      "reviewed_at": "2026-12-23",
+      "content_sha256": "560c44ed052b0585393c11fd4e194b0f91640ae26cf0025613d868c694c12146"
+    },
+    {
+      "title": "Pteronura brasiliensis — ficha taxonómica",
+      "name": "Lobo de río / nutria gigante",
+      "scientific": "Pteronura brasiliensis",
+      "aliases": [
+        "pteronura brasiliensis",
+        "lobo de río",
+        "lobos de río",
+        "nutria gigante"
+      ],
+      "summary": "Referencia taxonómica: nombre aceptado y familia documentados en GBIF.",
+      "facts": [
+        "Nombre científico: Pteronura brasiliensis.",
+        "Familia: Mustelidae.",
+        "No identifica automáticamente un ejemplar ni garantiza avistamientos."
+      ],
+      "sources": [
+        {
+          "label": "GBIF · Pteronura brasiliensis",
+          "url": "https://api.gbif.org/v1/species/match?name=Pteronura+brasiliensis",
+          "kind": "Infraestructura científica"
+        },
+        {
+          "label": "SERNANP · Reserva Nacional Tambopata",
+          "url": "https://visitaareasnaturales.sernanp.gob.pe/anps/reserva-nacional-tambopata/",
+          "kind": "Oficial · Perú"
+        }
+      ],
+      "image": {
+        "file": "Archivo:Referencia-Pteronura-brasiliensis.jpg",
+        "sha1": "39823a705d5dd17bf1cfd9d6c70c1f750cdb59a5",
+        "credit": "Charles J. Sharp · CC BY-SA 4.0 · reducida a JPEG; foto de referencia, no acredita un avistamiento local.",
+        "source": "https://commons.wikimedia.org/wiki/File:Giant_otters_(Pteronura_brasiliensis).jpg",
+        "license": "https://creativecommons.org/licenses/by-sa/4.0"
+      },
+      "caution": "",
+      "reviewed_at": "2026-12-23",
+      "content_sha256": "6322e0e48964f397481bfb283f0d1385b1079592293104fdd8ac8c4b0d1d01f0"
+    },
+    {
+      "title": "Mauritia flexuosa — ficha botánica",
+      "name": "Aguaje",
+      "scientific": "Mauritia flexuosa",
+      "aliases": [
+        "aguaje",
+        "mauritia flexuosa"
+      ],
+      "summary": "Kew registra esta planta en Arecaceae y recoge Perú en su distribución nativa.",
+      "facts": [
+        "Grupo: plantas; familia Arecaceae.",
+        "Bioma: tropical húmedo.",
+        "La fotografía muestra frutos de referencia."
+      ],
+      "sources": [
+        {
+          "label": "Royal Botanic Gardens, Kew · Mauritia flexuosa",
+          "url": "https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:668158-1",
+          "kind": "Institución científica"
+        }
+      ],
+      "image": {
+        "file": "Archivo:Referencia-Mauritia-flexuosa.jpg",
+        "sha1": "e04cfb24a238e64a08cc384eff2d872e92a398fc",
+        "credit": "Didier Descouens · CC BY-SA 3.0 · reducida a JPEG; foto de referencia, no acredita un avistamiento local.",
+        "source": "https://commons.wikimedia.org/wiki/File:Mauritia_flexuosa_MHNT.BOT.2005.0.974.jpg",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "caution": "",
+      "reviewed_at": "2026-12-23",
+      "content_sha256": "35ffaf9449b9582a653a5a1353328f0253fcdde8c4aa5eedbd4fca9c0e672d90"
+    },
+    {
+      "title": "Lago Sandoval — referencia documentada",
+      "name": "Lago Sandoval",
+      "scientific": "",
+      "aliases": [
+        "lago sandoval",
+        "sandoval",
+        "cocha sandoval"
+      ],
+      "summary": "El portal oficial de SERNANP incluye el lago Sandoval en los recorridos de Tambopata.",
+      "facts": [
+        "Departamento: Madre de Dios.",
+        "Área: Reserva Nacional Tambopata.",
+        "Verificar acceso y condiciones vigentes con el responsable del área."
+      ],
+      "sources": [
+        {
+          "label": "SERNANP · Reserva Nacional Tambopata",
+          "url": "https://visitaareasnaturales.sernanp.gob.pe/anps/reserva-nacional-tambopata/",
+          "kind": "Oficial · Perú"
+        }
+      ],
+      "image": {
+        "file": "Archivo:Referencia-Lago-Sandoval.jpg",
+        "sha1": "8dbc384028584833acbc43419053a453f81221a7",
+        "credit": "Namiac · CC BY-SA 3.0 · reducida a JPEG; foto de referencia, no acredita un avistamiento local.",
+        "source": "https://commons.wikimedia.org/wiki/File:Lago_Sandoval_4.JPG",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "caution": "",
+      "reviewed_at": "2026-12-23",
+      "content_sha256": "d627ab89c2d8e2b1939c80b4619bd96e9727ad33e5d466e4f03d2abed85c2d4b"
+    },
+    {
+      "title": "Reserva Nacional Tambopata — referencia documentada",
+      "name": "Reserva Nacional Tambopata",
+      "scientific": "",
+      "aliases": [
+        "reserva nacional tambopata",
+        "reserva tambopata"
+      ],
+      "summary": "Área natural protegida presentada por SERNANP para la consulta de sectores turísticos y naturaleza.",
+      "facts": [
+        "Provincia: Tambopata; departamento: Madre de Dios.",
+        "Sectores: Sandoval, Medio Tambopata y Alto Tambopata.",
+        "La fotografía ilustra el lago Sandoval, dentro de la reserva."
+      ],
+      "sources": [
+        {
+          "label": "SERNANP · Reserva Nacional Tambopata",
+          "url": "https://visitaareasnaturales.sernanp.gob.pe/anps/reserva-nacional-tambopata/",
+          "kind": "Oficial · Perú"
+        }
+      ],
+      "image": {
+        "file": "Archivo:Referencia-Lago-Sandoval.jpg",
+        "sha1": "8dbc384028584833acbc43419053a453f81221a7",
+        "credit": "Namiac · CC BY-SA 3.0 · reducida a JPEG; foto de referencia, no acredita un avistamiento local.",
+        "source": "https://commons.wikimedia.org/wiki/File:Lago_Sandoval_4.JPG",
+        "license": "https://creativecommons.org/licenses/by-sa/3.0"
+      },
+      "caution": "",
+      "reviewed_at": "2026-12-23",
+      "content_sha256": "edbee1ed2c419959daebe38c3bc300aae64ed8001544d82d892b69398ee9e675"
+    },
+    {
+      "title": "Pueblo Ese Eja — referencia institucional",
+      "name": "Pueblo Ese Eja",
+      "scientific": "",
+      "aliases": [
+        "ese eja",
+        "pueblo ese eja",
+        "comunidades nativas",
+        "comunidad nativa"
+      ],
+      "summary": "La BDPI del Ministerio de Cultura documenta el pueblo Ese Eja y su relación histórica con las cuencas de Madre de Dios y Beni.",
+      "facts": [
+        "Fuente: Ministerio de Cultura del Perú.",
+        "Consulta de información cultural; no es un catálogo de comunidades abiertas al turismo.",
+        "Una visita necesita coordinación y autorización de la comunidad."
+      ],
+      "sources": [
+        {
+          "label": "Ministerio de Cultura · pueblo Ese Eja",
+          "url": "https://bdpi.cultura.gob.pe/index.php/pueblos/ese-eja",
+          "kind": "Oficial · Perú"
+        },
+        {
+          "label": "Ministerio de Cultura · BDPI",
+          "url": "https://bdpi.cultura.gob.pe/",
+          "kind": "Oficial · Perú"
+        }
+      ],
+      "image": null,
+      "caution": "No confundir pertenencia a un pueblo con autorización de ingreso, oferta turística ni disponibilidad de una comunidad concreta.",
+      "reviewed_at": "2026-12-23",
+      "content_sha256": "c06ea2ec023b9e3f1898ef50973cec096c1efaf1001463058722bac7d3f41017"
+    }
+  ]
+}

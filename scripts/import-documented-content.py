@@ -7,7 +7,7 @@ ROOT=Path(__file__).resolve().parent.parent
 parser=argparse.ArgumentParser(description=__doc__)
 parser.add_argument('--base',choices=['http://127.0.0.1:8080','http://127.0.0.1:8083'],default='http://127.0.0.1:8080')
 parser.add_argument('--apply',action='store_true');parser.add_argument('--confirm',default='')
-parser.add_argument('--pack',choices=['documented-content.json','catalogue-content.json'],default='documented-content.json')
+parser.add_argument('--pack',choices=['documented-content.json','catalogue-content.json','field-content.json'],default='documented-content.json')
 args=parser.parse_args()
 if args.apply and args.confirm!='PUBLICAR SOLO PAGINAS NUEVAS':parser.error('Falta confirmación explícita de publicación de páginas nuevas.')
 env=local.configuration();opener=urllib.request.build_opener(urllib.request.HTTPCookieProcessor(http.cookiejar.CookieJar()))
@@ -33,7 +33,7 @@ for item in pack['pages']:
         saved=api(action='edit',title=item['title'],text=item['text'],createonly=1,token=csrf,summary='Bibliografía académica documentada; fuentes consultadas, sin sustituir contenidos existentes.')['edit']
         assert saved['result']=='Success';row.update(status='created',revision=saved['newrevid'])
     report['pages'].append(row)
-prefix='catalogo-' if args.pack=='catalogue-content.json' else 'contenido-'
+prefix={'catalogue-content.json':'catalogo-','field-content.json':'fichas-'}.get(args.pack,'contenido-')
 output=ROOT/'docs/evidencias'/(prefix+('publicado.json' if args.apply else 'vista-previa.json'))
 output.write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
 print(json.dumps({'pages':len(report['pages']),'created':sum(p['status']=='created' for p in report['pages']),'applied':args.apply,'overwritten':0}))

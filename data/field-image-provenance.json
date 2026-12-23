@@ -1,0 +1,107 @@
+[
+  {
+    "local": "Referencia-Anhinga-anhinga.jpg",
+    "commons": "File:Anhinga.jpg",
+    "description": "Male Anhinga in Loxahatchee National Wildlife Refuge",
+    "image": {
+      "file": "Archivo:Referencia-Anhinga-anhinga.jpg",
+      "sha1": "a38d4591308df6c406c340f0868a0eef1c4c56b1",
+      "credit": "Daniel Schwen · CC BY-SA 4.0 · reducida a JPEG; foto de referencia, no acredita un avistamiento local.",
+      "source": "https://commons.wikimedia.org/wiki/File:Anhinga.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "retrieved_at": "2026-12-23"
+  },
+  {
+    "local": "Referencia-Ara-macao.jpg",
+    "commons": "File:Scarlet macaw (Ara macao cyanopterus) Copan.jpg",
+    "description": "Scarlet macaw (Ara macao) Copan, Honduras",
+    "image": {
+      "file": "Archivo:Referencia-Ara-macao.jpg",
+      "sha1": "bb6befe1877d41b3f015db7c2578424a53b88f34",
+      "credit": "Charles J. Sharp · CC BY-SA 4.0 · reducida a JPEG; foto de referencia, no acredita un avistamiento local.",
+      "source": "https://commons.wikimedia.org/wiki/File:Scarlet_macaw_(Ara_macao_cyanopterus)_Copan.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "retrieved_at": "2026-12-23"
+  },
+  {
+    "local": "Referencia-Panthera-onca.jpg",
+    "commons": "File:Panthera onca.jpg",
+    "description": "A jaguar (Panthera onca), in a wildlife rescue & rehabilitation centre in Formosa Province, Argentina. August, 1998.",
+    "image": {
+      "file": "Archivo:Referencia-Panthera-onca.jpg",
+      "sha1": "c89bf701b2855ab4a014adc071a521a700a18b73",
+      "credit": "Lea Maimone · CC BY-SA 2.5 · reducida a JPEG; foto de referencia, no acredita un avistamiento local.",
+      "source": "https://commons.wikimedia.org/wiki/File:Panthera_onca.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/2.5"
+    },
+    "retrieved_at": "2026-12-23"
+  },
+  {
+    "local": "Referencia-Pteronura-brasiliensis.jpg",
+    "commons": "File:Giant otters (Pteronura brasiliensis).jpg",
+    "description": "Giant otters (Pteronura brasiliensis), Three Brothers River, Near Porto Jofre, Pantanal, Brazil",
+    "image": {
+      "file": "Archivo:Referencia-Pteronura-brasiliensis.jpg",
+      "sha1": "39823a705d5dd17bf1cfd9d6c70c1f750cdb59a5",
+      "credit": "Charles J. Sharp · CC BY-SA 4.0 · reducida a JPEG; foto de referencia, no acredita un avistamiento local.",
+      "source": "https://commons.wikimedia.org/wiki/File:Giant_otters_(Pteronura_brasiliensis).jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/4.0"
+    },
+    "retrieved_at": "2026-12-23"
+  },
+  {
+    "local": "Referencia-Mauritia-flexuosa.jpg",
+    "commons": "File:Mauritia flexuosa MHNT.BOT.2005.0.974.jpg",
+    "description": "Fruits of  Moriche Palm.",
+    "image": {
+      "file": "Archivo:Referencia-Mauritia-flexuosa.jpg",
+      "sha1": "e04cfb24a238e64a08cc384eff2d872e92a398fc",
+      "credit": "Didier Descouens · CC BY-SA 3.0 · reducida a JPEG; foto de referencia, no acredita un avistamiento local.",
+      "source": "https://commons.wikimedia.org/wiki/File:Mauritia_flexuosa_MHNT.BOT.2005.0.974.jpg",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "retrieved_at": "2026-12-23"
+  },
+  {
+    "local": "Referencia-Lago-Sandoval.jpg",
+    "commons": "File:Lago Sandoval 4.JPG",
+    "description": "Lake Sandoval",
+    "image": {
+      "file": "Archivo:Referencia-Lago-Sandoval.jpg",
+      "sha1": "8dbc384028584833acbc43419053a453f81221a7",
+      "credit": "Namiac · CC BY-SA 3.0 · reducida a JPEG; foto de referencia, no acredita un avistamiento local.",
+      "source": "https://commons.wikimedia.org/wiki/File:Lago_Sandoval_4.JPG",
+      "license": "https://creativecommons.org/licenses/by-sa/3.0"
+    },
+    "retrieved_at": "2026-12-23"
+  },
+  {
+    "source": "https://api.gbif.org/v1/species/match?name=Anhinga%20anhinga",
+    "retrieved_at": "2026-12-23",
+    "record": {
+      "usageKey": 2482082,
+      "scientificName": "Anhinga anhinga (Linnaeus, 1766)",
+      "canonicalName": "Anhinga anhinga",
+      "rank": "SPECIES",
+      "status": "ACCEPTED",
+      "confidence": 99,
+      "matchType": "EXACT",
+      "kingdom": "Animalia",
+      "phylum": "Chordata",
+      "order": "Suliformes",
+      "family": "Anhingidae",
+      "genus": "Anhinga",
+      "species": "Anhinga anhinga",
+      "kingdomKey": 1,
+      "phylumKey": 44,
+      "classKey": 212,
+      "orderKey": 7192775,
+      "familyKey": 2989,
+      "genusKey": 2482079,
+      "speciesKey": 2482082,
+      "class": "Aves"
+    }
+  }
+]

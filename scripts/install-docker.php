@@ -29,7 +29,7 @@ if ( $tables->num_rows === 0 ) {
         if ( !$restored ) { throw new RuntimeException( 'No se pudo recuperar la configuración de ejecución.' ); }
     }
 } else { echo "Instalación existente conservada.\n"; }
-foreach ( [ [ 'maintenance/run.php', 'update', '--quick' ], [ "$project/scripts/seed.php" ], [ 'maintenance/run.php', 'importImages', "$project/data/documentos", '--user=' . ( getenv( 'WIKI_ADMIN' ) ?: 'Administrador' ), '--comment=Documento académico de demostración.' ], [ 'maintenance/run.php', 'runJobs', '--maxjobs=1000' ], [ 'maintenance/run.php', 'initSiteStats', '--update' ] ] as $command ) {
+foreach ( [ [ 'maintenance/run.php', 'update', '--quick' ], [ "$project/scripts/seed.php" ], [ 'maintenance/run.php', 'importImages', "$project/data/documentos", '--user=' . ( getenv( 'WIKI_ADMIN' ) ?: 'Administrador' ), '--comment=Documento académico de demostración.' ], [ 'maintenance/run.php', 'importImages', "$project/data/field-images", '--user=' . ( getenv( 'WIKI_ADMIN' ) ?: 'Administrador' ), '--comment-ext=txt', '--extensions=jpg' ], [ 'maintenance/run.php', 'runJobs', '--maxjobs=1000' ], [ 'maintenance/run.php', 'initSiteStats', '--update' ] ] as $command ) {
     $process = proc_open( array_merge( [ PHP_BINARY ], $command ), [ 0 => STDIN, 1 => STDOUT, 2 => STDERR ], $pipes, $root );
     $code = proc_close( $process );
     if ( $code !== 0 ) { exit( $code ); }

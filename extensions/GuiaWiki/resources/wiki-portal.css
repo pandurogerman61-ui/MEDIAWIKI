@@ -22,3 +22,15 @@
 .gw-catalogue-topic footer { display:flex; flex-wrap:wrap; gap:.75rem; font-size:.8rem; }
 @container gw-app (max-width:45rem) { .gw-editorial-hero { grid-template-columns:minmax(0,1fr); } .gw-editorial-photo img { height:16rem; } .gw-catalogue-grid { grid-template-columns:minmax(0,1fr); } .gw-catalogue-topic { display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); gap:1rem; } }
 @media (max-width:40rem) { .gw-editorial-hero { grid-template-columns:minmax(0,1fr); } .gw-catalogue-grid,.gw-catalogue-topic { display:block; } .gw-catalogue-topic { margin-block:1.5rem; } .gw-editorial-photo img { height:16rem; } }
+/* Fichas de referencia: fotografías completas y enlaces de procedencia legibles. */
+.gw-reference-card { margin-block: 1rem; padding: clamp(1rem, 3vw, 1.5rem); border: 1px solid var(--gw-border, #d8e1db); border-radius: 12px; background: var(--gw-surface, #fff); overflow-wrap: anywhere; max-width: 100%; }
+.gw-reference-card h3 { margin-block: .5rem; }
+.gw-reference-card figure { margin: 1rem 0; }
+.gw-reference-card img { display: block; width: 100%; max-width: 640px; height: auto; max-height: 340px; object-fit: contain; background: #edf2ed; border-radius: 8px; }
+.gw-reference-card figcaption { font-size: .78rem; line-height: 1.5; margin-block-start: .5rem; color: #52645a; }
+.gw-reference-scientific { font-style: italic; }
+.gw-reference-facts, .gw-institution-sources { padding-inline-start: 1.3rem; }
+.gw-institution-sources li { margin-block: .6rem; }
+.gw-institution-sources small { display: block; }
+.gw-reference-directory { margin-block: 1rem; padding: 1rem; border: 1px solid #d8e1db; border-radius: 8px; }
+.gw-reference-directory summary { cursor: pointer; font-weight: 600; }

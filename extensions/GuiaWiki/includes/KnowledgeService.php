@@ -11,10 +11,12 @@ use MediaWiki\Revision\SlotRecord;
 class KnowledgeService {
     private $context;
     private $services;
+    private FieldGuide $fieldGuide;
 
     public function __construct( $context ) {
         $this->context = $context;
         $this->services = MediaWikiServices::getInstance();
+        $this->fieldGuide = new FieldGuide();
     }
 
     public static function fold( string $text ): string {
@@ -45,7 +47,7 @@ class KnowledgeService {
         $categories = $db->newSelectQueryBuilder()->select( 'cl_to' )->from( 'categorylinks' )->where( [ 'cl_from'=>$title->getArticleID() ] )->limit( 20 )->caller( __METHOD__ )->fetchFieldValues();
         $categories = array_values( array_filter( $categories, fn( $name )=>$this->services->getPermissionManager()->userCan( 'read', $user, \Title::makeTitle( NS_CATEGORY, $name ) ) ) );
         $raw = $content->serialize();
-        return [ 'pageid'=>$title->getArticleID(), 'revision'=>$revision->getId(), 'title'=>$title->getPrefixedText(),
+        return [ 'reference'=>$this->fieldGuide->card( $title, $raw, $this->context ), 'pageid'=>$title->getArticleID(), 'revision'=>$revision->getId(), 'title'=>$title->getPrefixedText(),
             'url'=>$title->getLocalURL(), 'revisionUrl'=>\SpecialPage::getTitleFor( 'PermanentLink', $revision->getId() )->getLocalURL(),
             'updated'=>wfTimestamp( TS_ISO_8601, $revision->getTimestamp() ), 'categories'=>array_map( static fn( $name )=>str_replace( '_', ' ', $name ), $categories ),
             'text'=>mb_substr( $raw, 0, 6000 ), 'truncated'=>mb_strlen( $raw ) > 6000, 'snippet'=>mb_substr( self::plain( $raw ), 0, 280 ),
@@ -82,7 +84,8 @@ class KnowledgeService {
             foreach ( array_slice( $lookup, 0, 4 ) as $term ) { $queries[] = $term; }
         }
         $queries = array_slice( array_values( array_unique( array_filter( $queries ) ) ), 0, 7 );
-        $candidates = [];
+        $matches = $expanded ? $this->fieldGuide->matches( $query ) : [];
+        $candidates = array_fill_keys( $matches, true );
         foreach ( $queries as $term ) {
             foreach ( $this->native( $term, 'title' ) as $row ) { $candidates[$row['title']] = true; }
             foreach ( $this->native( $term, 'text' ) as $row ) { $candidates[$row['title']] = true; }
@@ -114,6 +117,7 @@ class KnowledgeService {
             $source = $this->source( $title ); if ( !$source ) { continue; }
             $haystack = self::fold( $source['title'] . ' ' . self::plain( $source['text'] ) );
             $score = $title->getNamespace() === NS_MAIN ? 1 : 0;
+            if ( in_array( $name, $matches, true ) ) { $score += 40; }
             foreach ( array_unique( $rankTerms ) as $term ) { $score += str_contains( self::fold( $source['title'] ), $term ) ? 4 : ( str_contains( $haystack, $term ) ? 1 : 0 ); }
             if ( self::fold( $source['title'] ) === self::fold( $query ) ) { $score += 20; }
             $source['incomplete_hint'] = (bool)preg_match( '/antes de completar esta ficha|ficha de (?:ejemplo|demostraci[oó]n)|por documentar/iu', $source['text'] );
@@ -124,7 +128,7 @@ class KnowledgeService {
             $items[] = $source;
         }
         usort( $items, static fn( $a, $b )=> ( $b['score'] <=> $a['score'] ) ?: strcmp( $a['title'], $b['title'] ) );
-        return [ 'items'=>array_slice( $items, 0, 12 ), 'terms'=>$terms, 'queries'=>$queries, 'corrections'=>array_values( array_unique( $corrections ) ),
+        return [ 'directory'=>$this->fieldGuide->directory(), 'items'=>array_slice( $items, 0, 12 ), 'terms'=>$terms, 'queries'=>$queries, 'corrections'=>array_values( array_unique( $corrections ) ),
             'method'=>$expanded ? 'API de MediaWiki + expansión y similitud léxica por reglas' : 'Búsqueda tradicional de MediaWiki', 'semantic'=>false ];
     }
 

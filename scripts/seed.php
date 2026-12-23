@@ -12,7 +12,7 @@ class GuiaWikiSeed extends Maintenance {
         if ( !$admin || !$admin->isRegistered() ) { $this->fatalError( 'No existe la cuenta administradora configurada.' ); }
         $root = dirname( __DIR__ );
         $data = json_decode( file_get_contents( "$root/data/demo.json" ), true, 512, JSON_THROW_ON_ERROR );
-        foreach ( [ 'documented-content.json', 'catalogue-content.json' ] as $pack ) {
+        foreach ( [ 'documented-content.json', 'catalogue-content.json', 'field-content.json' ] as $pack ) {
             if ( !is_file( "$root/data/$pack" ) ) { continue; }
             $documented = json_decode( file_get_contents( "$root/data/$pack" ), true, 512, JSON_THROW_ON_ERROR );
             foreach ( $documented['pages'] as $entry ) { $entry['bibliographic'] = true; $data['pages'][] = $entry; }

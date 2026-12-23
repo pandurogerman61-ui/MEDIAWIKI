@@ -1,5 +1,7 @@
 # GuíaWiki Amazonía
 
+La consulta para trabajadores incluye fichas bibliográficas ilustradas, nombres comunes y enlaces institucionales. Prueba «ave aguja», «otorongo», «aguaje» o «Lago Sandoval» en la búsqueda o en GuíaIA. Alcance, fuentes y mantenimiento: [guía de consulta](docs/GUIA_CONSULTA_TRABAJADORES.md).
+
 Plataforma académica para **Amazonía Expediciones S.A.C., empresa ficticia**, construida sobre MediaWiki real. Conserva artículos, revisiones, discusiones, usuarios y documentos en MariaDB.
 
 **Alcance de entrega:** ejecución local, suficiente según la aclaración del usuario sobre el criterio del docente. La versión local está preparada para demostrar Wikis, Foros y Comunidades con sus funciones verificadas. El despliegue cloud queda como ampliación futura y no es necesario para esta entrega.

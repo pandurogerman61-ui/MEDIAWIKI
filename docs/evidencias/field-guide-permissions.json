@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "writes": false,
+  "checks": [
+    "foto nativa vigente",
+    "alias con acentos y lÃ­mites",
+    "ambigÃ¼edad sin coincidencia forzada",
+    "invalida ficha si cambia revisiÃ³n",
+    "omite foto si cambia su huella",
+    "lista HTTPS de fuentes",
+    "omite archivo no autorizado",
+    "omite artÃ­culo no autorizado incluso mediante alias"
+  ]
+}

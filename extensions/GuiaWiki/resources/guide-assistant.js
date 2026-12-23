@@ -96,6 +96,7 @@
             var response = e( 'section', 'gw-guide-reply' ); response.setAttribute( 'aria-live', 'polite' );
             if ( turn.kind === 'loading' ) {
                 response.setAttribute( 'aria-busy', 'true' ); response.append( e( 'p', 'gw-notice', 'Estoy consultando los artículos de la wiki…' ) );
+                ( turn.preview || [] ).slice( 0, 1 ).forEach( function ( item ) { response.append( ui.safeLink( item.title, item.url ) ); mw.guiaWikiReferences.card( response, item ); } );
                 response.append( ui.button( 'Cancelar espera', function () {
                     turn.cancelled = true; turn.kind = 'cancelled'; turn.text = 'Espera cancelada. La tarea podría finalizar en el servidor; no se aplicó ningún cambio.';
                     if ( turn.operation && turn.operation.abort ) { turn.operation.abort(); } refresh();
@@ -106,8 +107,9 @@
             } else if ( turn.kind === 'search' ) {
                 response.append( e( 'span', 'gw-reply-kind', 'Búsqueda en la wiki · sin generación' ), e( 'p', '', turn.items.length ? 'Encontré estos artículos que puedes consultar:' : 'No encontré un artículo con esas palabras. Prueba un nombre o un tema más concreto.' ) );
                 var list = e( 'ul', 'gw-guided-results' );
-                turn.items.slice( 0, 4 ).forEach( function ( item ) { var li = e( 'li' ); li.append( ui.safeLink( item.title, item.url ) ); if ( item.snippet ) { li.append( e( 'small', 'gw-muted', item.snippet ) ); } list.append( li ); } );
+                turn.items.slice( 0, 4 ).forEach( function ( item ) { var li = e( 'li' ); li.append( ui.safeLink( item.title, item.url ) ); mw.guiaWikiReferences.card( li, item ); if ( item.snippet && !item.reference ) { li.append( e( 'small', 'gw-muted', item.snippet ) ); } list.append( li ); } );
                 response.append( list );
+                mw.guiaWikiReferences.directory( response, turn.directory );
                 response.append( e( 'small', 'gw-muted', mw.config.get( 'guiaWikiReadOnlyPreview' ) ? 'En esta vista compartida puedo orientarte y buscar. La generación se usa con sesión en la instalación local.' : 'Para que el modelo prepare una respuesta con estas fuentes, inicia sesión.' ) );
                 if ( !mw.config.get( 'guiaWikiReadOnlyPreview' ) ) { response.append( ui.safeLink( 'Iniciar sesión', ui.url( 'Especial:Entrar' ) ) ); }
             } else if ( turn.kind === 'ai' ) {
@@ -118,6 +120,7 @@
                 var sources = e( 'div', 'gw-answer-sources' );
                 ( turn.data.sources || [] ).forEach( function ( source, i ) {
                     sources.append( ui.safeLink( '[' + ( i + 1 ) + '] ' + source.title, source.url ) );
+                    if ( i === 0 ) { mw.guiaWikiReferences.card( sources, source ); }
                     if ( source.notice ) { sources.append( e( 'small', 'gw-muted', source.notice ) ); }
                     if ( source.revision ) { var version = ui.safeLink( 'Revisión ' + source.revision, source.revisionUrl ); version.className = 'gw-source-version'; var date = new Date( source.updated ); sources.append( version, e( 'small', 'gw-muted', isNaN( date.getTime() ) ? '' : date.toLocaleString( 'es-PE', { timeZone:'America/Lima' } ) ) ); }
                 } );
@@ -129,6 +132,8 @@
                 response.append( e( 'p', 'gw-notice gw-error', turn.text ) );
                 var recovery = e( 'div', 'gw-guide-links' ); actions( recovery, [ { label:'Buscar en la wiki', mode:'search' }, { label:'Ayuda de uso', mode:'help' } ] ); response.append( recovery );
             }
+            if ( turn.kind === 'error' ) { ( turn.preview || [] ).slice( 0, 1 ).forEach( function ( item ) { response.append( ui.safeLink( item.title, item.url ) ); mw.guiaWikiReferences.card( response, item ); } ); }
+            if ( turn.kind !== 'search' ) { mw.guiaWikiReferences.directory( response, turn.directory ); }
             node.append( response ); return node;
         }
         function ask( query ) {
@@ -140,11 +145,13 @@
             turns.push( turn ); if ( turns.length > 8 ) { turns.shift(); } refresh();
             if ( prepared ) { return; }
             if ( !mw.config.get( 'guiaWikiCanAI' ) ) {
-                ui.request( { op:'search', query:query } ).done( function ( data ) { turn.kind = 'search'; turn.items = data.guiawiki.items || []; refresh(); } )
+                ui.request( { op:'search', query:query } ).done( function ( data ) { turn.kind = 'search'; turn.items = data.guiawiki.items || []; turn.directory = data.guiawiki.directory || []; refresh(); } )
                     .fail( function () { turn.kind = 'error'; turn.text = 'No pude consultar el buscador. Puedes volver a intentarlo o abrir Buscar en el menú.'; refresh(); } );
                 return;
             }
             var context = { previousquery:previous ? previous.query : '', contexttitles:previous ? ( previous.data.sources || [] ).slice( 0, 3 ).map( function ( source ) { return source.title; } ).join( '\n' ) : '' };
+            // La referencia determinista puede verse mientras el modelo trabaja; no se presenta como IA.
+            ui.request( { op:'search', query:query } ).done( function ( data ) { turn.preview = data.guiawiki.items || []; turn.directory = data.guiawiki.directory || []; refresh(); } );
             var operation = ui.assist( 'consult', e( 'div' ), '', query, context );
             if ( !operation ) { turn.kind = 'error'; turn.text = 'No pude iniciar la consulta. Revisa la sesión y vuelve a intentarlo.'; refresh(); return; }
             turn.operation = operation;

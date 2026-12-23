@@ -33,7 +33,7 @@
       "remoteExtPath": "GuiaWiki"
     },
     "ext.guiawiki": {
-      "scripts": ["resources/guide-context.js", "resources/guide-assistant.js", "resources/knowledge-tools.js", "resources/guiawiki.js"],
+      "scripts": ["resources/reference-cards.js", "resources/guide-context.js", "resources/guide-assistant.js", "resources/knowledge-tools.js", "resources/guiawiki.js"],
       "dependencies": ["ext.guiawiki.styles", "mediawiki.api", "mediawiki.util", "mediawiki.user", "mediawiki.Title"],
       "localBasePath": "",
       "remoteExtPath": "GuiaWiki"
@@ -42,7 +42,8 @@
   "config": {
     "GuiaWikiAIUrl": {"value": "http://guiaia:8000"},
     "GuiaWikiAIToken": {"value": ""},
-    "GuiaWikiPrivateDir": {"value": ""}
+    "GuiaWikiPrivateDir": {"value": ""},
+    "GuiaWikiReferenceData": {"value": ""}
   },
   "manifest_version": 2
 }

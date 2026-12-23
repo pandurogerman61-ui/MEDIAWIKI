@@ -1,6 +1,6 @@
 {
   "passed": true,
-  "executed_at": "2026-12-23T14:20:19.302Z",
+  "executed_at": "2026-12-23T21:29:04.462Z",
   "checks": [
     "Botón compacto incluso con preferencia antigua; panel sólo a petición, saludo una vez por sesión y cierre con retorno de foco",
     "Consejos por reglas sin abrir panel ni robar foco; pausa conservada al navegar",
@@ -13,7 +13,7 @@
   "ai_timings": [
     {
       "operation": "consulta-local-real",
-      "duration_ms": 888
+      "duration_ms": 1474
     }
   ],
   "viewports": [

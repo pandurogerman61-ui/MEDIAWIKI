@@ -105,6 +105,8 @@ wfLoadExtension( 'GuiaWiki', getenv( 'GUIAWIKI_EXTENSION_JSON' ) ?: "$IP/extensi
 $wgGuiaWikiAIUrl = getenv( 'GUIAIA_URL' ) ?: 'http://guiaia:8000';
 $wgGuiaWikiAIToken = getenv( 'GUIAIA_SHARED_TOKEN' ) ?: '';
 $wgGuiaWikiPrivateDir = getenv( 'GUIAWIKI_PRIVATE_DIR' ) ?: '/opt/guiawiki/private';
+$wgGuiaWikiReferenceData = is_file( dirname( __DIR__ ) . '/data/field-guide.json' )
+    ? dirname( __DIR__ ) . '/data/field-guide.json' : '/opt/guiawiki/data/field-guide.json';
 $wgGroupPermissions['sysop']['guiawiki-private-admin'] = true;
 $wgLogTypes[] = 'guiawiki-private';
 $wgLogRestrictions['guiawiki-private'] = 'guiawiki-private-admin';

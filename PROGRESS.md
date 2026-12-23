@@ -1,5 +1,21 @@
 # Progreso
 
+## Consulta ilustrada y fuentes institucionales para trabajadores — 23 de diciembre de 2026
+
+Se amplió la búsqueda y GuíaIA con ocho fichas revisadas: Anhinga anhinga/pato aguja, Ara macao, Panthera onca, Pteronura brasiliensis, Mauritia flexuosa, lago Sandoval, Reserva Nacional Tambopata y pueblo Ese Eja. Siete fichas ilustradas utilizan seis fotografías JPEG locales de Wikimedia Commons. Cada archivo conserva autor, licencia, cambios y enlace original en su página Archivo nativa; no se presentan como avistamientos en Madre de Dios. La expresión «ave aguja» ofrece Anhinga como posible coincidencia, con aviso de ambigüedad.
+
+Fuentes diferenciadas por naturaleza: SERNANP y Ministerio de Cultura del Perú, Universidad Nacional de Trujillo, NPS estadounidense, GBIF y Kew. El directorio y los enlaces abren fuentes por elección del trabajador; no se envían automáticamente sus consultas a esos portales ni se habilitó un proveedor de IA externo. Las fichas y sus alias se identifican como búsqueda determinista. Con sesión se mantiene la consulta real mediante backend/Ollama, fragmento verificado y fuente nativa. La ficha puede verse mientras termina el modelo.
+
+Antes de escribir se creó `backups/20261223-161205-135452`. Se previsualizaron tres páginas nuevas y se publicaron mediante API nativa con sesión, CSRF y `createonly`; se importaron seis imágenes mediante `importImages` sin sobrescritura y con descripción por archivo. Se repitió la importación del paquete de páginas: cero creaciones y cero sobrescrituras. La instalación principal conserva 120 páginas, 132 ediciones, 10 archivos públicos y 10 usuarios según la API nativa. No se eliminó información existente.
+
+La ficha sólo se entrega después de comprobar lectura y contenido visible de la revisión vigente. Su resumen se desactiva si el texto cambia respecto a la revisión bibliográfica; el artículo actualizado sigue consultable. La fotografía exige lectura del archivo, contenido visible y huella del JPEG vigente. Las fuentes externas se limitan a hosts HTTPS explícitos, sin redirecciones automáticas. Los paquetes y la importación de imágenes se incluyeron en los instaladores local y Docker; no se reconstruyó Docker para esta ampliación. La entrega sigue siendo local.
+
+Pruebas ejecutadas: ocho comprobaciones nativas de permisos, alias, vigencia e imágenes; ocho búsquedas y tres páginas publicadas verificadas; fotos reales decodificadas, seis tamaños sin desbordamiento, enlaces y directorio sin coincidencias; consulta real con sesión a Ollama en la interfaz, 2440 ms y fuente Anhinga. Sin errores JavaScript, sin peticiones del navegador a terceros y sin nuevas revisiones durante las pruebas. Pasaron la regresión del asistente (18 combinaciones módulo/tamaño y consulta real), las 11 páginas documentadas previas y los 32 tests unitarios del backend. Sintaxis PHP, Python, JavaScript y JSON correcta.
+
+Presupuesto local: 18 muestras de carga por debajo de 2000 ms, máximo 1738 ms; cuatro acciones, máximo 615 ms. La búsqueda ilustrada «ave aguja», incluida la decodificación de su foto, quedó en 359 ms. Estos resultados corresponden a este equipo con servicios preparados; el tiempo generativo se mide aparte. Revisión final de 386 archivos versionables: cero coincidencias con seis secretos locales.
+
+Alcance y mantenimiento en [guía para trabajadores](docs/GUIA_CONSULTA_TRABAJADORES.md). Evidencias: `field-guide-results.json`, `field-guide-permissions.json`, `fichas-publicado.json`, `performance-budget.json` y capturas `ficha-aguja-*`, dentro de `docs/evidencias`. Es una colección inicial de ocho referencias, no un inventario exhaustivo de especies, una identificación automática ni una autorización de visitas a comunidades. Se conservaron los documentos Word del usuario ajenos a esta tarea.
+
 ## Guion de exposición y portal Wiki con catálogo aportado — 23 de diciembre de 2026
 
 **Cierre:** las 18 muestras finales de carga quedaron bajo 2000 ms, máximo 1866 ms; cuatro acciones, máximo 602 ms, con servicios preparados. Se revisó visualmente la galería corregida y se abrió la versión Word del guion. La comprobación final de archivos encontró cero coincidencias con seis secretos locales. Se mantiene activo el sistema habitual en 8080; las evidencias y los créditos no incluyen el PDF completo ni los metadatos personales de su autor.

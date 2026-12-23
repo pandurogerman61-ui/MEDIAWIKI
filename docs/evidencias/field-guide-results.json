@@ -1,0 +1,97 @@
+{
+  "passed": true,
+  "executed_at": "2026-12-23T21:28:41.025Z",
+  "writes": false,
+  "lookups": [
+    {
+      "query": "pato aguja",
+      "title": "Anhinga anhinga — pato aguja",
+      "image": true,
+      "duration_ms": 766
+    },
+    {
+      "query": "ara macao",
+      "title": "Ara macao — ficha taxonómica",
+      "image": true,
+      "duration_ms": 959
+    },
+    {
+      "query": "panthera onca",
+      "title": "Panthera onca — ficha taxonómica",
+      "image": true,
+      "duration_ms": 802
+    },
+    {
+      "query": "pteronura brasiliensis",
+      "title": "Pteronura brasiliensis — ficha taxonómica",
+      "image": true,
+      "duration_ms": 795
+    },
+    {
+      "query": "aguaje",
+      "title": "Mauritia flexuosa — ficha botánica",
+      "image": true,
+      "duration_ms": 746
+    },
+    {
+      "query": "lago sandoval",
+      "title": "Lago Sandoval — referencia documentada",
+      "image": true,
+      "duration_ms": 918
+    },
+    {
+      "query": "reserva nacional tambopata",
+      "title": "Reserva Nacional Tambopata — referencia documentada",
+      "image": true,
+      "duration_ms": 929
+    },
+    {
+      "query": "ese eja",
+      "title": "Pueblo Ese Eja — referencia institucional",
+      "image": false,
+      "duration_ms": 461
+    }
+  ],
+  "viewports": [
+    {
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "width": 1920,
+      "overflow": false
+    }
+  ],
+  "checks": [
+    "Ocho fichas por API, siete con foto nativa; frase del usuario y ambigüedad visibles en GuíaIA",
+    "Seis tamaños sin desbordamiento; consulta vacía de resultados ofrece directorio; imágenes decodificadas y enlaces voluntarios",
+    "Tres páginas nuevas coinciden con la revisión publicada; foto y fuentes también visibles tras respuesta real con sesión"
+  ],
+  "home_lookup_ready_ms": 359,
+  "ai": {
+    "provider": "ollama",
+    "mode": "verified_excerpt",
+    "duration_ms": 2440,
+    "text": "«El perfil del National Park Service describe aguas tranquilas y someras y la postura con las alas extendidas.» [1]",
+    "source": "Anhinga anhinga — pato aguja"
+  },
+  "statistics_unchanged": true,
+  "javascript_errors": [],
+  "remote_browser_hosts": []
+}
