@@ -85,9 +85,15 @@ services:
       WIKI_UPGRADE_KEY: ${WIKI_UPGRADE_KEY}
       GUIAWIKI_JOB_RUN_RATE: "0"
     command: ["sh", "-c", "while true; do php maintenance/run.php runJobs --maxjobs=100; sleep 30; done"]
+    healthcheck:
+      test: ["CMD", "php", "maintenance/run.php", "showJobs"]
+      interval: 30s
+      timeout: 10s
+      start_period: 60s
     volumes: ["uploads:/var/www/html/images"]
     depends_on:
       db: {condition: service_healthy}
+      wiki: {condition: service_healthy}
     networks: [data, services]
 networks:
   data: {internal: true}

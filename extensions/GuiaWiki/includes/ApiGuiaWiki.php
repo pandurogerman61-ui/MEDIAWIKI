@@ -95,9 +95,10 @@ class ApiGuiaWiki extends \ApiBase {
                 if ( !$sources ) { $add( $this->source( \Title::newFromText( $params['title'] ) ) ); }
                 foreach ( $sources as &$source ) {
                     $text = preg_replace( '/\{\{[^{}]*\}\}/u', ' ', $source['text'] );
+                    $text = preg_replace( '/<!--.*?-->|<ref\b[^>]*>.*?<\/ref\s*>|<ref\b[^>]*\/\s*>|<references\b[^>]*\/\s*>/isu', ' ', $text );
                     $text = preg_replace( '/\[\[(?:[^\]|]+\|)?([^\]]+)\]\]/u', '$1', $text );
                     $text = preg_replace( '/\[https?:\/\/[^\s\]]+\s+([^\]]+)\]/u', '$1', $text );
-                    $source['text'] = trim( preg_replace( "/'{2,}|={2,}/u", '', $text ) );
+                    $source['text'] = trim( html_entity_decode( strip_tags( preg_replace( "/'{2,}|={2,}/u", '', $text ) ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
                 }
                 unset( $source );
             }

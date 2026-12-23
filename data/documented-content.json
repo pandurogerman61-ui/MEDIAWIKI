@@ -1,0 +1,51 @@
+{
+  "version": 1,
+  "reviewed_at": "2026-12-23",
+  "scope": "Bibliografía introductoria; empresa ficticia, sin observaciones inventadas ni condiciones operativas. Sólo páginas nuevas.",
+  "pages": [
+    {
+      "title": "Plantilla:Ficha de especie",
+      "text": "{| class=\"wikitable\"\n! Nombre científico\n| {{{cientifico|No documentado}}}\n|-\n! Familia\n| {{{familia|No documentada}}}\n|-\n! Grupo\n| {{{grupo|No documentado}}}\n|-\n! Alcance de la ficha\n| Referencia bibliográfica; no confirma una observación de campo.\n|}\n"
+    },
+    {
+      "title": "Categoría:Contenido documentado",
+      "text": "Material bibliográfico de la comunidad. Comprueba las referencias y sus fechas; la pertenencia a esta categoría no equivale a una certificación científica.\n"
+    },
+    {
+      "title": "Categoría:Mamíferos",
+      "text": "Material bibliográfico de la comunidad. Comprueba las referencias y sus fechas; la pertenencia a esta categoría no equivale a una certificación científica.\n[[Categoría:Fauna]]\n"
+    },
+    {
+      "title": "Categoría:Aves",
+      "text": "Material bibliográfico de la comunidad. Comprueba las referencias y sus fechas; la pertenencia a esta categoría no equivale a una certificación científica.\n[[Categoría:Fauna]]\n"
+    },
+    {
+      "title": "Categoría:Plantas",
+      "text": "Material bibliográfico de la comunidad. Comprueba las referencias y sus fechas; la pertenencia a esta categoría no equivale a una certificación científica.\n[[Categoría:Flora]]\n"
+    },
+    {
+      "title": "Lago Sandoval — referencia documentada",
+      "text": "'''Material académico de GuíaWiki Amazonía.''' La empresa es ficticia; los datos bibliográficos siguientes se distinguen de las experiencias de los guías.\n\nEl portal de SERNANP incluye el lago Sandoval entre las rutas del sector Sandoval de la Reserva Nacional Tambopata.<ref>[https://visitaareasnaturales.sernanp.gob.pe/anps/reserva-nacional-tambopata/ SERNANP: Reserva Nacional Tambopata]. Consulta: 2026-12-23.</ref>\n\n== Contexto territorial ==\nLa reserva se encuentra en la provincia de Tambopata, departamento de Madre de Dios. Su presentación oficial relaciona el territorio con bosques, cochas y diversidad de fauna.\n\n== Uso en la comunidad ==\nUtiliza esta ficha para iniciar una explicación y enlaza [[Reserva Nacional Tambopata — referencia documentada]]. Registra las experiencias en la discusión, diferenciándolas de la bibliografía.\n\n== Condiciones de una visita ==\nConsulta al responsable del área las condiciones vigentes antes de planificar una salida. Esta ficha no mantiene tarifas, horarios, coordenadas ni itinerarios operativos.\n\n== Referencias ==\n<references/>\n[[Categoría:Destinos amazónicos]]\n[[Categoría:Rutas turísticas]]\n[[Categoría:Contenido documentado]]\n"
+    },
+    {
+      "title": "Reserva Nacional Tambopata — referencia documentada",
+      "text": "'''Material académico de GuíaWiki Amazonía.''' La empresa es ficticia; los datos bibliográficos siguientes se distinguen de las experiencias de los guías.\n\nSERNANP sitúa la Reserva Nacional Tambopata en la provincia de Tambopata, Madre de Dios. Su portal distingue los sectores turísticos Sandoval, Medio Tambopata y Alto Tambopata.<ref>[https://visitaareasnaturales.sernanp.gob.pe/anps/reserva-nacional-tambopata/ SERNANP: información y sectores de Tambopata]. Consulta: 2026-12-23.</ref>\n\n== Naturaleza y lectura del territorio ==\nLa presentación oficial menciona cochas, collpas y fauna como lobos de río, jaguares, monos y guacamayos. Una descripción general no garantiza avistamientos en una salida concreta.\n\n== Colaboración ==\nRelaciona los aportes con [[Lago Sandoval — referencia documentada]]. Añade fuente y fecha al proponer información nueva; conserva el historial y utiliza la discusión para contrastar observaciones.\n\n== Referencias ==\n<references/>\n[[Categoría:Destinos amazónicos]]\n[[Categoría:Contenido documentado]]\n"
+    },
+    {
+      "title": "Ara macao — ficha taxonómica",
+      "text": "'''Material académico de GuíaWiki Amazonía.''' La empresa es ficticia; los datos bibliográficos siguientes se distinguen de las experiencias de los guías.\n\n{{Ficha de especie|cientifico=Ara macao (Linnaeus, 1758)|familia=Psittacidae|grupo=Aves}}\n\nLa consulta taxonómica de GBIF registra Ara macao como especie aceptada y la sitúa en la familia Psittacidae.<ref>[https://api.gbif.org/v1/species/match?name=Ara+macao GBIF: consulta taxonómica de Ara macao]. Consulta: 2026-12-23.</ref>\n\n== Interpretación y límites ==\nEsta ficha comprueba el nombre bibliográfico, no la identidad de un animal observado ni su presencia en una ruta específica. Registra por separado fecha, evidencia y lugar de una observación y solicita revisión especializada cuando sea necesaria.\n\n== Relación con la Wiki ==\nConsulta [[Reserva Nacional Tambopata — referencia documentada]] y contrasta las experiencias en su discusión.\n\n== Referencias ==\n<references/>\n[[Categoría:Fauna]]\n[[Categoría:Aves]]\n[[Categoría:Contenido documentado]]\n"
+    },
+    {
+      "title": "Pteronura brasiliensis — ficha taxonómica",
+      "text": "'''Material académico de GuíaWiki Amazonía.''' La empresa es ficticia; los datos bibliográficos siguientes se distinguen de las experiencias de los guías.\n\n{{Ficha de especie|cientifico=Pteronura brasiliensis Zimmermann, 1780|familia=Mustelidae|grupo=Mamíferos}}\n\nLa consulta taxonómica de GBIF registra Pteronura brasiliensis como especie aceptada y la sitúa en la familia Mustelidae.<ref>[https://api.gbif.org/v1/species/match?name=Pteronura+brasiliensis GBIF: consulta taxonómica de Pteronura brasiliensis]. Consulta: 2026-12-23.</ref>\n\n== Interpretación y límites ==\nEsta ficha comprueba el nombre bibliográfico, no la identidad de un animal observado ni su presencia en una ruta específica. Registra por separado fecha, evidencia y lugar de una observación y solicita revisión especializada cuando sea necesaria.\n\n== Relación con la Wiki ==\nConsulta [[Reserva Nacional Tambopata — referencia documentada]] y contrasta las experiencias en su discusión.\n\n== Referencias ==\n<references/>\n[[Categoría:Fauna]]\n[[Categoría:Mamíferos]]\n[[Categoría:Contenido documentado]]\n"
+    },
+    {
+      "title": "Panthera onca — ficha taxonómica",
+      "text": "'''Material académico de GuíaWiki Amazonía.''' La empresa es ficticia; los datos bibliográficos siguientes se distinguen de las experiencias de los guías.\n\n{{Ficha de especie|cientifico=Panthera onca (Linnaeus, 1758)|familia=Felidae|grupo=Mamíferos}}\n\nLa consulta taxonómica de GBIF registra Panthera onca como especie aceptada y la sitúa en la familia Felidae.<ref>[https://api.gbif.org/v1/species/match?name=Panthera+onca GBIF: consulta taxonómica de Panthera onca]. Consulta: 2026-12-23.</ref>\n\n== Interpretación y límites ==\nEsta ficha comprueba el nombre bibliográfico, no la identidad de un animal observado ni su presencia en una ruta específica. Registra por separado fecha, evidencia y lugar de una observación y solicita revisión especializada cuando sea necesaria.\n\n== Relación con la Wiki ==\nConsulta [[Reserva Nacional Tambopata — referencia documentada]] y contrasta las experiencias en su discusión.\n\n== Referencias ==\n<references/>\n[[Categoría:Fauna]]\n[[Categoría:Mamíferos]]\n[[Categoría:Contenido documentado]]\n"
+    },
+    {
+      "title": "Mauritia flexuosa — ficha botánica",
+      "text": "'''Material académico de GuíaWiki Amazonía.''' La empresa es ficticia; los datos bibliográficos siguientes se distinguen de las experiencias de los guías.\n\n{{Ficha de especie|cientifico=Mauritia flexuosa L.f.|familia=Arecaceae|grupo=Plantas}}\n\nPlants of the World Online, de Kew, acepta el nombre Mauritia flexuosa L.f. y la incluye en Arecaceae. La fuente describe un árbol del bioma tropical húmedo y recoge Perú entre sus países de distribución nativa.<ref>[https://powo.science.kew.org/taxon/urn:lsid:ipni.org:names:668158-1 Kew: Mauritia flexuosa]. Consulta: 2026-12-23.</ref>\n\n== Uso de esta referencia ==\nEl registro bibliográfico no identifica automáticamente una planta fotografiada ni demuestra presencia en un punto de visita. Separa la referencia taxonómica de las observaciones de campo.\n\n== Referencias ==\n<references/>\n[[Categoría:Flora]]\n[[Categoría:Plantas]]\n[[Categoría:Contenido documentado]]\n"
+    }
+  ]
+}

@@ -1,0 +1,62 @@
+{
+  "base": "http://127.0.0.1:8080",
+  "applied": false,
+  "pages": [
+    {
+      "title": "Plantilla:Ficha de especie",
+      "status": "previewed",
+      "sha256": "dbb96f3749354ac54fdb52dd44ac2a06982d349fb36c7cacb455b6d69e961cca"
+    },
+    {
+      "title": "Categoría:Contenido documentado",
+      "status": "previewed",
+      "sha256": "5ba7cb72492f68e5627f0ad63ef099edf46275432125ca5a99d13f187d2ba9be"
+    },
+    {
+      "title": "Categoría:Mamíferos",
+      "status": "previewed",
+      "sha256": "cb97dfa5d0e172a93b9f168338bd45d1159c16a11ca0c25bc8c131b70a0f4e0d"
+    },
+    {
+      "title": "Categoría:Aves",
+      "status": "previewed",
+      "sha256": "cb97dfa5d0e172a93b9f168338bd45d1159c16a11ca0c25bc8c131b70a0f4e0d"
+    },
+    {
+      "title": "Categoría:Plantas",
+      "status": "previewed",
+      "sha256": "680862d98db6b424d7480f5e5468070e15ebb96cff1ba28e7067fc94b0a92768"
+    },
+    {
+      "title": "Lago Sandoval — referencia documentada",
+      "status": "previewed",
+      "sha256": "a6b0333e225b62617cf3b6212e9d8da3938d19a4a480756d2518dd6c5fb22519"
+    },
+    {
+      "title": "Reserva Nacional Tambopata — referencia documentada",
+      "status": "previewed",
+      "sha256": "8972e99712d2fbd4804eb0000ed6773db9513a56ef51bbe2b2bb82c4be2a9e6d"
+    },
+    {
+      "title": "Ara macao — ficha taxonómica",
+      "status": "previewed",
+      "sha256": "4464d4a1bc39a88075bf332d011fb1d308f261a614c5c522c9252ccf3b560c07"
+    },
+    {
+      "title": "Pteronura brasiliensis — ficha taxonómica",
+      "status": "previewed",
+      "sha256": "98b1c386cffba9d6dcac1ae51aa84fbc7aa42b4dff149c15dc15406d37481312"
+    },
+    {
+      "title": "Panthera onca — ficha taxonómica",
+      "status": "previewed",
+      "sha256": "b607016a79a26804448d8fcd096d9da22e403fb17d6f20b19c77dcfb1117f4e6"
+    },
+    {
+      "title": "Mauritia flexuosa — ficha botánica",
+      "status": "previewed",
+      "sha256": "16fefe4b9ce0899c2083cbc2b8e44667ed6c71c8a894d23f68cef13fc760e1bf"
+    }
+  ],
+  "overwritten": 0
+}

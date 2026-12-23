@@ -1,0 +1,111 @@
+{
+  "passed": true,
+  "base": "http://127.0.0.1:8084",
+  "checks": [
+    "Inicio de sesión, vista previa, publicación con CSRF, dos autores, historial y comparación nativos",
+    "Generación anónima y administración del guía denegadas en servidor",
+    "Consulta real desde Docker al proveedor local, fragmento literal y fuentes verificables",
+    "Reinicio real de MariaDB y wiki: revisión, sesión y archivo público persistentes",
+    "Respuesta Apache con X-Content-Type-Options: nosniff"
+  ],
+  "project": "guiawiki-verificacion",
+  "main_untouched": true,
+  "generator": "MediaWiki 1.43.13",
+  "ai_sources": [
+    {
+      "pageid": 85,
+      "revision": 85,
+      "title": "Lago Sandoval — referencia documentada",
+      "url": "/index.php?title=Lago_Sandoval_%E2%80%94_referencia_documentada",
+      "revisionUrl": "/index.php?title=Especial:EnlacePermanente/85",
+      "updated": "2026-12-23T14:12:39Z",
+      "categories": [
+        "Contenido documentado",
+        "Destinos amazónicos",
+        "Rutas turísticas"
+      ],
+      "truncated": false,
+      "snippet": "Material académico de GuíaWiki Amazonía. La empresa es ficticia; los datos bibliográficos siguientes se distinguen de las experiencias de los guías. El portal de SERNANP incluye el lago Sandoval entre las rutas del sector Sandoval de la Reserva Nacional Tambopata.SERNANP: Reserva",
+      "incomplete_hint": false,
+      "kind": "Página Wiki"
+    },
+    {
+      "pageid": 81,
+      "revision": 81,
+      "title": "Categoría:Contenido documentado",
+      "url": "/index.php?title=Categor%C3%ADa:Contenido_documentado",
+      "revisionUrl": "/index.php?title=Especial:EnlacePermanente/81",
+      "updated": "2026-12-23T14:12:38Z",
+      "categories": [],
+      "truncated": false,
+      "snippet": "Material bibliográfico de la comunidad. Comprueba las referencias y sus fechas; la pertenencia a esta categoría no equivale a una certificación científica.",
+      "incomplete_hint": false,
+      "kind": "Página Wiki"
+    },
+    {
+      "pageid": 86,
+      "revision": 86,
+      "title": "Reserva Nacional Tambopata — referencia documentada",
+      "url": "/index.php?title=Reserva_Nacional_Tambopata_%E2%80%94_referencia_documentada",
+      "revisionUrl": "/index.php?title=Especial:EnlacePermanente/86",
+      "updated": "2026-12-23T14:12:39Z",
+      "categories": [
+        "Contenido documentado",
+        "Destinos amazónicos"
+      ],
+      "truncated": false,
+      "snippet": "Material académico de GuíaWiki Amazonía. La empresa es ficticia; los datos bibliográficos siguientes se distinguen de las experiencias de los guías. SERNANP sitúa la Reserva Nacional Tambopata en la provincia de Tambopata, Madre de Dios. Su portal distingue los sectores turístico",
+      "incomplete_hint": false,
+      "kind": "Página Wiki"
+    },
+    {
+      "pageid": 87,
+      "revision": 87,
+      "title": "Ara macao — ficha taxonómica",
+      "url": "/index.php?title=Ara_macao_%E2%80%94_ficha_taxon%C3%B3mica",
+      "revisionUrl": "/index.php?title=Especial:EnlacePermanente/87",
+      "updated": "2026-12-23T14:12:39Z",
+      "categories": [
+        "Aves",
+        "Contenido documentado",
+        "Fauna"
+      ],
+      "truncated": false,
+      "snippet": "Material académico de GuíaWiki Amazonía. La empresa es ficticia; los datos bibliográficos siguientes se distinguen de las experiencias de los guías. La consulta taxonómica de GBIF registra Ara macao como especie aceptada y la sitúa en la familia Psittacidae.GBIF: consulta taxonóm",
+      "incomplete_hint": false,
+      "kind": "Página Wiki"
+    }
+  ],
+  "document_hash_before": "4b88cf9d35b156e9e9859290657d21af43056ada81cb5cc0c40de3b60c082066",
+  "document_hash_after": "4b88cf9d35b156e9e9859290657d21af43056ada81cb5cc0c40de3b60c082066",
+  "services": [
+    {
+      "service": "antivirus",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "db",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "guiaia",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "jobs",
+      "state": "running",
+      "health": "healthy"
+    },
+    {
+      "service": "wiki",
+      "state": "running",
+      "health": "healthy"
+    }
+  ],
+  "installer_idempotent": true,
+  "installer_repeat_evidence": "API quantities pages/edits/users/images unchanged after repeat",
+  "scope": "Entrega local; proyecto y volumenes de prueba independientes. Ollama del equipo por host.docker.internal."
+}

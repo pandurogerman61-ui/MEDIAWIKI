@@ -16,8 +16,8 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import local
 BASE = os.getenv("GUIAWIKI_TEST_BASE_URL", "http://127.0.0.1:8080").rstrip("/")
 _address = urllib.parse.urlparse(BASE)
-if _address.scheme != "http" or _address.hostname not in ("localhost", "127.0.0.1") or _address.port not in (8080,8083) or _address.username or _address.password or _address.path or _address.query or _address.fragment:
-    raise RuntimeError("Las pruebas con credenciales sólo admiten las instalaciones loopback 8080 y 8083.")
+if _address.scheme != "http" or _address.hostname not in ("localhost", "127.0.0.1") or _address.port not in (8080,8083,8084) or _address.username or _address.password or _address.path or _address.query or _address.fragment:
+    raise RuntimeError("Las pruebas con credenciales sólo admiten las instalaciones loopback 8080, 8083 y 8084.")
 
 
 class Client:

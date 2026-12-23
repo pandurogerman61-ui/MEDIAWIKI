@@ -76,11 +76,11 @@ Los binarios se descargan y verifican por SHA256 en `.runtime`. El instalador no
 | Vista temporal HTTPS | Cloudflare Quick Tunnel verificado, sólo lectura y dependiente de la laptop |
 | Alojamiento permanente | Configuración Linux preparada; falta servidor autorizado |
 
-El estado y los límites de las verificaciones están en [PROGRESS.md](PROGRESS.md) y [docs/PRUEBAS.md](docs/PRUEBAS.md). La vista HTTPS temporal está comprobada y requiere la laptop encendida. No hay un servidor remoto permanente.
+La entrega acordada es local: consulta [criterios y evidencias actuales](docs/ENTREGA_LOCAL.md), [PROGRESS.md](PROGRESS.md) y [pruebas](docs/PRUEBAS.md). Compartir por enlace temporal es opcional y requiere la laptop encendida; no hay un servidor remoto permanente ni forma parte del alcance solicitado al cerrar la entrega.
 
 ## IA gratuita sin clave
 
-La opción seleccionada es **Qwen2.5 1.5B Instruct con Ollama local**. Usa `python main.py install-ai` o **accesos/Instalar-IA.cmd** para descargar el motor y el modelo oficiales verificados; después inicia con **main.py**. La instalación conserva las contraseñas existentes y configura `AI_PROVIDER=ollama`, `AI_MODEL=qwen2.5:1.5b` y `AI_ALLOW_EXTERNAL=false`. Se usa CPU en este entorno. No necesitas rellenar `AI_API_KEY`.
+La opción gratuita es **Ollama local con un modelo Qwen configurado en `AI_MODEL`**. Usa `python main.py install-ai` o **accesos/Instalar-IA.cmd** para instalar el motor y el modelo verificados; después inicia con **main.py**. El instalador conserva contraseñas y ofrece `qwen2.5:1.5b` como valor inicial; las verificaciones recientes de este equipo utilizaron `qwen2.5:0.5b` con aceleración local. `AI_ALLOW_EXTERNAL=false` mantiene deshabilitados los proveedores externos. No necesitas rellenar `AI_API_KEY`. Las consultas locales presentan fragmentos verificados seleccionados por el modelo; redacción y traducción son propuestas para revisar.
 
 Consulta [docs/IA_LOCAL.md](docs/IA_LOCAL.md) para recursos, límites y Docker. `python scripts/verify-local-ai.py` prueba cinco operaciones reales a través de MediaWiki y registra la evidencia sólo si todas responden. Las consultas usan el equipo encendido; alojar el proyecto para funcionar sin la laptop requiere un servidor independiente y comprobar sus recursos.
 
@@ -184,6 +184,8 @@ node tests/documents_browser.cjs
 ```
 
 ## Documentación
+
+- [Entrega local acordada: uso, criterios de aceptación y evidencias actuales](docs/ENTREGA_LOCAL.md).
 
 - [Rediseño del 22 de diciembre: GuíaIA compacta, destinos, capacitación y 27 requisitos](docs/REDISENO_20261222.md).
 

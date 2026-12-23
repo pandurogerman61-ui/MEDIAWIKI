@@ -1,0 +1,51 @@
+{
+  "base": "http://127.0.0.1:8080",
+  "applied": true,
+  "pages": [
+    {
+      "title": "Plantilla:Ficha de especie",
+      "status": "existing-preserved"
+    },
+    {
+      "title": "Categoría:Contenido documentado",
+      "status": "existing-preserved"
+    },
+    {
+      "title": "Categoría:Mamíferos",
+      "status": "existing-preserved"
+    },
+    {
+      "title": "Categoría:Aves",
+      "status": "existing-preserved"
+    },
+    {
+      "title": "Categoría:Plantas",
+      "status": "existing-preserved"
+    },
+    {
+      "title": "Lago Sandoval — referencia documentada",
+      "status": "existing-preserved"
+    },
+    {
+      "title": "Reserva Nacional Tambopata — referencia documentada",
+      "status": "existing-preserved"
+    },
+    {
+      "title": "Ara macao — ficha taxonómica",
+      "status": "existing-preserved"
+    },
+    {
+      "title": "Pteronura brasiliensis — ficha taxonómica",
+      "status": "existing-preserved"
+    },
+    {
+      "title": "Panthera onca — ficha taxonómica",
+      "status": "existing-preserved"
+    },
+    {
+      "title": "Mauritia flexuosa — ficha botánica",
+      "status": "existing-preserved"
+    }
+  ],
+  "overwritten": 0
+}

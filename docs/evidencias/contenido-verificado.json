@@ -1,0 +1,94 @@
+{
+  "passed": true,
+  "pages": [
+    {
+      "title": "Plantilla:Ficha de especie",
+      "pageid": 96,
+      "revision": 108,
+      "timestamp": "2026-12-23T14:06:13Z",
+      "sha256": "bccc8f51e700f308c021fe54121a5b88887d7eec80c74b8d27764dd904e85132"
+    },
+    {
+      "title": "Categoría:Contenido documentado",
+      "pageid": 97,
+      "revision": 109,
+      "timestamp": "2026-12-23T14:06:14Z",
+      "sha256": "6f31e6fa3930013b2e53a767c92088ca42bc965c405121a572809c17d9775302"
+    },
+    {
+      "title": "Categoría:Mamíferos",
+      "pageid": 98,
+      "revision": 110,
+      "timestamp": "2026-12-23T14:06:14Z",
+      "sha256": "72932cea79bbbb26f6954fbdd57c30323dcdde1ac8451bfa716f0992b6442ed5"
+    },
+    {
+      "title": "Categoría:Aves",
+      "pageid": 99,
+      "revision": 111,
+      "timestamp": "2026-12-23T14:06:15Z",
+      "sha256": "72932cea79bbbb26f6954fbdd57c30323dcdde1ac8451bfa716f0992b6442ed5"
+    },
+    {
+      "title": "Categoría:Plantas",
+      "pageid": 100,
+      "revision": 112,
+      "timestamp": "2026-12-23T14:06:15Z",
+      "sha256": "bdf4ecff685e2f886db284d3e0823cc8eb4990c55d285398e0d3f042d813cac4"
+    },
+    {
+      "title": "Lago Sandoval — referencia documentada",
+      "pageid": 101,
+      "revision": 113,
+      "timestamp": "2026-12-23T14:06:15Z",
+      "sha256": "d627ab89c2d8e2b1939c80b4619bd96e9727ad33e5d466e4f03d2abed85c2d4b"
+    },
+    {
+      "title": "Reserva Nacional Tambopata — referencia documentada",
+      "pageid": 102,
+      "revision": 114,
+      "timestamp": "2026-12-23T14:06:16Z",
+      "sha256": "edbee1ed2c419959daebe38c3bc300aae64ed8001544d82d892b69398ee9e675"
+    },
+    {
+      "title": "Ara macao — ficha taxonómica",
+      "pageid": 103,
+      "revision": 115,
+      "timestamp": "2026-12-23T14:06:16Z",
+      "sha256": "77750147a8e1460850ce27a922719f219ca59c481fa831f81b542ea6ef066b72"
+    },
+    {
+      "title": "Pteronura brasiliensis — ficha taxonómica",
+      "pageid": 104,
+      "revision": 116,
+      "timestamp": "2026-12-23T14:06:16Z",
+      "sha256": "6322e0e48964f397481bfb283f0d1385b1079592293104fdd8ac8c4b0d1d01f0"
+    },
+    {
+      "title": "Panthera onca — ficha taxonómica",
+      "pageid": 105,
+      "revision": 117,
+      "timestamp": "2026-12-23T14:06:17Z",
+      "sha256": "560c44ed052b0585393c11fd4e194b0f91640ae26cf0025613d868c694c12146"
+    },
+    {
+      "title": "Mauritia flexuosa — ficha botánica",
+      "pageid": 106,
+      "revision": 118,
+      "timestamp": "2026-12-23T14:06:17Z",
+      "sha256": "35ffaf9449b9582a653a5a1353328f0253fcdde8c4aa5eedbd4fca9c0e672d90"
+    }
+  ],
+  "writes": false,
+  "search_prefers_documented_reference": true,
+  "statistics": {
+    "pages": 106,
+    "articles": 9,
+    "edits": 118,
+    "images": 4,
+    "users": 10,
+    "activeusers": 10,
+    "admins": 1,
+    "jobs": 0
+  }
+}

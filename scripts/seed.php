@@ -12,6 +12,10 @@ class GuiaWikiSeed extends Maintenance {
         if ( !$admin || !$admin->isRegistered() ) { $this->fatalError( 'No existe la cuenta administradora configurada.' ); }
         $root = dirname( __DIR__ );
         $data = json_decode( file_get_contents( "$root/data/demo.json" ), true, 512, JSON_THROW_ON_ERROR );
+        if ( is_file( "$root/data/documented-content.json" ) ) {
+            $documented = json_decode( file_get_contents( "$root/data/documented-content.json" ), true, 512, JSON_THROW_ON_ERROR );
+            foreach ( $documented['pages'] as $entry ) { $entry['bibliographic'] = true; $data['pages'][] = $entry; }
+        }
         $credentialsFile = "$root/.runtime/demo-credentials.json";
         $credentials = is_file( $credentialsFile ) ? json_decode( file_get_contents( $credentialsFile ), true ) : [];
         $authors = [ $admin ];
@@ -38,7 +42,7 @@ class GuiaWikiSeed extends Maintenance {
             if ( !$title ) { $this->fatalError( 'Título no válido en la semilla.' ); }
             if ( $title->exists() ) { $skipped++; continue; }
             $page = $services->getWikiPageFactory()->newFromTitle( $title );
-            $author = $authors[$index % count( $authors )];
+            $author = !empty( $entry['bibliographic'] ) ? $admin : $authors[$index % count( $authors )];
             $updater = $page->newPageUpdater( $author );
             $updater->setContent( \MediaWiki\Revision\SlotRecord::MAIN, new \WikitextContent( $entry['text'] ) );
             $updater->saveRevision( \MediaWiki\CommentStore\CommentStoreComment::newUnsavedComment( 'Contenido académico inicial; empresa y usuarios ficticios.' ), EDIT_NEW );

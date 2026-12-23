@@ -42,7 +42,8 @@ const address=(title,params={})=>base+'/index.php?'+new URLSearchParams({title,.
   const total=await page.locator('.gw-knowledge-row').count();assert.ok(total>5);
   await page.locator('input[name=q]').fill('Sandoval');await page.locator('.gw-filter-form button').click();
   await page.locator('.gw-knowledge-row').getByRole('link',{name:'Lago Sandoval',exact:true}).waitFor();
-  assert.equal(await page.locator('.gw-knowledge-row').count(),1);
+  assert.ok(await page.locator('.gw-knowledge-row').count()>=2);
+  assert.ok(await page.getByRole('link',{name:'Lago Sandoval — referencia documentada',exact:true}).count()>0);
   await capture('plantilla-biblioteca.png');
   await open('Especial:GuiaWiki/wiki',{category:'Flora'});assert.ok(await page.locator('.gw-knowledge-row').count()>0);
   await open('Especial:GuiaWiki/wiki',{q:'zzzxsincoincidencias'});await page.locator('.gw-empty').waitFor();
@@ -80,7 +81,7 @@ const address=(title,params={})=>base+'/index.php?'+new URLSearchParams({title,.
   await page.locator('[data-gw-conversation] .gw-composer button').click();
   await page.locator('[data-gw-conversation] .gw-transcript .gw-ai-output').waitFor({timeout:110000});
   assert.ok((await page.locator('[data-gw-conversation] .gw-ai-output').innerText()).trim().length>=30);
-  await page.locator('[data-gw-conversation] .gw-ai-result').getByRole('link',{name:'[1] Lago Sandoval',exact:true}).waitFor();
+  await page.locator('[data-gw-conversation] .gw-ai-result').getByRole('link',{name:/^\[1\] Lago Sandoval/}).waitFor();
   assert.ok((await page.locator('[data-gw-conversation] .gw-ai-result').innerText()).includes('IA'));
   report.real_generation=true;await capture('plantilla-guiaia.png');
   report.checks.push('Consulta real con Ollama desde interfaz conversacional, propuesta identificada y fuente nativa');

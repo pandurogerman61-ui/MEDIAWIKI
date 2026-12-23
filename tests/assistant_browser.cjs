@@ -75,7 +75,7 @@ const address=(title,params={})=>base+'/index.php?'+new URLSearchParams({title,.
   assert.equal(await answer.locator('.gw-error').count(),0,await answer.innerText());assert.ok(await answer.locator('.gw-answer-sources a').count()>0);
   report.ai_timings.push({operation:'consulta-local-real',duration_ms:Date.now()-start});report.real_generation=true;
   assert.equal(await answer.locator('.gw-reply-kind').innerText(),'Fragmento literal seleccionado por IA local');
-  assert.match(await answer.innerText(),/ficha académica incompleta/);
+  assert.ok(await answer.locator('.gw-answer-sources').getByRole('link',{name:/Lago Sandoval — referencia documentada/}).count()>0);
   assert.doesNotMatch(await answer.locator('.gw-ai-output').innerText(),/Ucayali|Chirigota/);
   await page.screenshot({path:path.join(evidence,'redisenio-guiaia-fuentes.png')});
   report.checks.push('Consulta autenticada al modelo local real con fuentes y revisión');

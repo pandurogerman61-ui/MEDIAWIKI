@@ -1,5 +1,11 @@
 # Plan de mejoras — GuíaWiki Amazonía
 
+## Cierre del alcance local — 23 de diciembre de 2026
+
+El usuario confirmó «Entrega local completa, como pidió el ingeniero». Cloud deja de ser un requisito de esta entrega. Se incorporaron once páginas bibliográficas sin sobrescribir datos, con taxonomía consultada en GBIF, botánica de Kew y destinos respaldados por SERNANP. La importación se previsualizó por API y se comprobó idempotencia.
+
+Docker Desktop pudo iniciarse: se construyeron las imágenes, se detectaron/corrigieron problemas del instalador y la salud del trabajador, se instaló una base nueva en el proyecto aislado `guiawiki-verificacion` (8084) y se verificaron autenticación, colaboración, permisos, IA real y persistencia tras reinicio. Los cinco servicios alcanzaron estado saludable. Repetir la instalación conservó usuarios, páginas, revisiones y archivos. Resultado y límites: [ENTREGA_LOCAL.md](docs/ENTREGA_LOCAL.md).
+
 ## Revisión del 22 de diciembre de 2026
 
 Aplicación del documento «Diseño visual / Rediseño profesional y desarrollo integral». Esta revisión cambia la composición visual y la consulta de GuíaIA; los resultados anteriores conservan su fecha.

@@ -115,6 +115,10 @@ class KnowledgeService {
             $score = $title->getNamespace() === NS_MAIN ? 1 : 0;
             foreach ( array_unique( $rankTerms ) as $term ) { $score += str_contains( self::fold( $source['title'] ), $term ) ? 4 : ( str_contains( $haystack, $term ) ? 1 : 0 ); }
             if ( self::fold( $source['title'] ) === self::fold( $query ) ) { $score += 20; }
+            $source['incomplete_hint'] = (bool)preg_match( '/antes de completar esta ficha|ficha de (?:ejemplo|demostraci[oó]n)|por documentar/iu', $source['text'] );
+            // Ordenación por reglas: una ficha explícitamente pendiente no desplaza
+            // referencias más completas sólo por coincidir exactamente en el título.
+            if ( $expanded && $source['incomplete_hint'] ) { $score -= 24; }
             $source['score'] = $score; $source['kind'] = $title->getNamespace() === NS_TALK ? 'Discusión' : ( $title->getNamespace() === NS_FILE ? 'Documento público' : 'Página Wiki' );
             $items[] = $source;
         }
