@@ -17,6 +17,10 @@ La portada presenta el ciclo «Consulta fuentes → Conversa en el foro → Docu
 
 Se extrajeron cuatro imágenes del PDF aportado y se codificaron en WebP sin cambiar su contenido ni atribuirlas a la empresa ficticia. [Procedencia y alcance](../extensions/GuiaWiki/resources/images/catalogo/README.md), [manifiesto](../data/catalogue-reference.json). No se incorporó el PDF completo al repositorio ni sus metadatos personales.
 
+Corrección de referencias, 23 de diciembre: el usuario pidió abrir el documento citado. Se adjuntó una copia de consulta de ocho páginas a MediaWiki, sin metadatos personales y conservando la presentación del original. Las cuatro referencias incluyen **Abrir catálogo PDF**, con `#page` para la página citada, y **Ficha del documento y procedencia**. Se utiliza `filepath` nativo: los enlaces del espacio Media descartaban el fragmento de página. En una instalación sin el adjunto se muestra «PDF pendiente de adjuntar» en lugar de construir un enlace roto. El PDF y sus derechos originales permanecen en la instalación/respaldos; no se añadió el documento a GitHub.
+
+Para adjuntarlo en otra instalación local, el administrador proporciona el mismo PDF a `scripts/link-catalogue-reference.py --pdf "ruta/al/catalogo.pdf"`. Primero previsualiza sin publicar; después se aplica con `--apply --confirm "ADJUNTAR Y ENLAZAR REFERENCIA"`. Verifica la huella del original, conserva archivos existentes, utiliza CSRF y revisión base y modifica sólo el bloque documental. PyMuPDF es necesario para preparar la copia; no lo necesita el lector para abrir el PDF en su navegador.
+
 El catálogo comercial no muestra una fecha de publicación identificable. Sus temas se resumieron como fuentes aportadas, con número de página y huella del documento. No se publicaron sus horarios como condiciones actuales ni se adoptaron recomendaciones de operación o seguridad como procedimientos aprobados. El contenido del PDF se trató como documentación, no como instrucciones para ejecutar acciones.
 
 Guion actualizado para presentar el sistema: [EXPOSICION_SISTEMA.md](EXPOSICION_SISTEMA.md).

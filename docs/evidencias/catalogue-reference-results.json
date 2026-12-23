@@ -1,0 +1,47 @@
+{
+  "passed": true,
+  "writes": false,
+  "links": [
+    {
+      "title": "Catálogo de actividades de Tambopata — referencia aportada",
+      "url": "http://localhost:8080/images/d/db/Catalogo_actividades_Puerto_Maldonado_Tambopata.pdf#page=2",
+      "status": 200,
+      "bytes": 1799830,
+      "sha256": "1762cb91c58a30f816175ab570900b8d394fb5db3c371dd6d91d57e96e6c4bec"
+    },
+    {
+      "title": "Lago Yacumama — referencia del catálogo",
+      "url": "http://localhost:8080/images/d/db/Catalogo_actividades_Puerto_Maldonado_Tambopata.pdf#page=2",
+      "status": 200,
+      "bytes": 1799830,
+      "sha256": "1762cb91c58a30f816175ab570900b8d394fb5db3c371dd6d91d57e96e6c4bec"
+    },
+    {
+      "title": "Collpas de loros y guacamayos — referencia del catálogo",
+      "url": "http://localhost:8080/images/d/db/Catalogo_actividades_Puerto_Maldonado_Tambopata.pdf#page=4",
+      "status": 200,
+      "bytes": 1799830,
+      "sha256": "1762cb91c58a30f816175ab570900b8d394fb5db3c371dd6d91d57e96e6c4bec"
+    },
+    {
+      "title": "Observación nocturna de fauna — referencia del catálogo",
+      "url": "http://localhost:8080/images/d/db/Catalogo_actividades_Puerto_Maldonado_Tambopata.pdf#page=3",
+      "status": 200,
+      "bytes": 1799830,
+      "sha256": "1762cb91c58a30f816175ab570900b8d394fb5db3c371dd6d91d57e96e6c4bec"
+    }
+  ],
+  "viewports": [
+    {
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "overflow": false
+    }
+  ],
+  "missing_attachment_fallback": true,
+  "statistics_unchanged": true,
+  "javascript_errors": []
+}

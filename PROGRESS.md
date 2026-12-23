@@ -1,5 +1,13 @@
 # Progreso
 
+## Referencia documental con acceso al PDF — 23 de diciembre de 2026
+
+El usuario señaló que el catálogo citado aparecía como texto sin enlace. Se adjuntó a MediaWiki una copia de consulta del PDF aportado, con sus ocho páginas y sin metadatos personales. Se conserva el original sin cambios; el documento de tercero no se añadió a GitHub ni se relicenció. Respaldo previo: `backups/20261223-163501-826873`.
+
+Las cuatro páginas del catálogo ahora ofrecen «Abrir catálogo PDF» y «Ficha del documento y procedencia». La dirección del PDF incluye `#page` para las páginas citadas. La prueba inicial detectó que los enlaces del espacio Media descartaban ese fragmento; se corrigió utilizando `filepath` y ParserFunctions nativos, sin modificar el motor. El paquete de semillas muestra un aviso si el PDF aún no está adjunto, en lugar de generar una dirección rota.
+
+`scripts/link-catalogue-reference.py` comprueba la huella del original, previsualiza con la API y publica mediante cuenta administradora, CSRF y revisión base; actualiza sólo el bloque documental, conserva el resto del artículo y no reemplaza archivos existentes. La copia permanece en archivos persistentes nativos. Verificación de navegador: cuatro enlaces con HTTP 200 y tipo `application/pdf`, ficha de procedencia accesible, pantallas de 390 y 1440 sin desbordamiento y ninguna revisión creada por las pruebas. El PDF descargado tiene ocho páginas, coincide visualmente con el original al comparar su renderizado y no conserva los metadatos personales comprobados. Evidencias: `catalogue-reference-results.json` y `catalogue-pdf-validation.json`, dentro de `docs/evidencias`.
+
 ## Consulta ilustrada y fuentes institucionales para trabajadores — 23 de diciembre de 2026
 
 Se amplió la búsqueda y GuíaIA con ocho fichas revisadas: Anhinga anhinga/pato aguja, Ara macao, Panthera onca, Pteronura brasiliensis, Mauritia flexuosa, lago Sandoval, Reserva Nacional Tambopata y pueblo Ese Eja. Siete fichas ilustradas utilizan seis fotografías JPEG locales de Wikimedia Commons. Cada archivo conserva autor, licencia, cambios y enlace original en su página Archivo nativa; no se presentan como avistamientos en Madre de Dios. La expresión «ave aguja» ofrece Anhinga como posible coincidencia, con aviso de ambigüedad.

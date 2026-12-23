@@ -1,0 +1,30 @@
+{
+  "applied": false,
+  "previewed": 4,
+  "original_sha256": "ac2182d5fe2a52b53d3debc73ca143b1afbddd3d8694b14f2920150f8a4abbbd",
+  "pages": [
+    {
+      "title": "Catálogo de actividades de Tambopata — referencia aportada",
+      "base_revision": 120,
+      "status": "previewed"
+    },
+    {
+      "title": "Lago Yacumama — referencia del catálogo",
+      "base_revision": 121,
+      "status": "previewed"
+    },
+    {
+      "title": "Collpas de loros y guacamayos — referencia del catálogo",
+      "base_revision": 122,
+      "status": "previewed"
+    },
+    {
+      "title": "Observación nocturna de fauna — referencia del catálogo",
+      "base_revision": 123,
+      "status": "previewed"
+    }
+  ],
+  "pdf_pages": 8,
+  "metadata_removed": true,
+  "repository_upload": false
+}

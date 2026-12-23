@@ -5,7 +5,8 @@ ROOT=Path(__file__).resolve().parent.parent
 source=json.loads((ROOT/'data/catalogue-reference.json').read_text(encoding='utf-8'))
 notice="'''Fuente aportada para uso académico.''' Resumen del catálogo comercial facilitado por el usuario, sin fecha de publicación identificada. No es un procedimiento aprobado de la empresa ficticia ni confirma disponibilidad, condiciones actuales o avistamientos.\n\n"
 def references(pages):
-    return '\n\n== Referencia documental ==\nCATALOGO DE ACTIVIDAES - PUERTO MALDONADO - TAMBOPATA.pdf. Denominación visible: Tambopata Rainforest Tour. Páginas '+pages+'. Documento aportado por el usuario; consultado el 23 de diciembre de 2026. Identificador SHA-256: <code>'+source['source_sha256']+'</code>.\n\n[[Categoría:Fuentes aportadas]]'
+    link='{{#if:{{filepath:Catalogo actividades Puerto Maldonado Tambopata.pdf}}|[{{filepath:Catalogo actividades Puerto Maldonado Tambopata.pdf}}#page='+pages.split('–')[0]+' Abrir catálogo PDF (páginas '+pages+')]|PDF pendiente de adjuntar.}}'
+    return '\n\n== Referencia documental ==\n'+link+' · [[:Archivo:Catalogo actividades Puerto Maldonado Tambopata.pdf|Ficha del documento y procedencia]].\n\nCATALOGO DE ACTIVIDAES - PUERTO MALDONADO - TAMBOPATA.pdf. Denominación visible: Tambopata Rainforest Tour. Páginas '+pages+'. Documento aportado por el usuario; consultado el 23 de diciembre de 2026. Identificador SHA-256 del original: <code>'+source['source_sha256']+'</code>. La copia de consulta conserva las ocho páginas y omite metadatos personales.\n\n[[Categoría:Fuentes aportadas]]'
 pages=[{'title':'Categoría:Fuentes aportadas','text':'Documentos proporcionados a la comunidad. Su inclusión permite estudiar y discutir contenidos, sin convertirlos automáticamente en información oficial o vigente.'}]
 entries=[
  ('Catálogo de actividades de Tambopata — referencia aportada',
