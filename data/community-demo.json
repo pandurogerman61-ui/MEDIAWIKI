@@ -1,0 +1,615 @@
+{
+  "version": 1,
+  "scope": "Experiencias y conversaciones ficticias; autores, firmas y revisiones nativos, sin fechas fabricadas.",
+  "entries": [
+    {
+      "key": "case-sandoval",
+      "title": "Una pausa para interpretar el lago Sandoval",
+      "base_sha256": null,
+      "stages": [
+        {
+          "author": "Ana Bosque Demo",
+          "text": "<div class=\"gw-practice-note\">Caso de práctica · Amazonía Expediciones S.A.C. y los trabajadores son ficticios. El relato no acredita una salida ni un avistamiento real.</div>\n\n<div class=\"gw-card-summary\">Ana comparte cómo transformó una pregunta de visitantes en una pequeña actividad de lectura del paisaje y una ficha para la comunidad.</div>\n\n[[Archivo:Referencia-Lago-Sandoval.jpg|miniaturadeimagen|420px|Interpretación del paisaje. Fotografía de referencia; créditos y licencia en la ficha del archivo.]]\n\n== Situación del caso ==\nEn esta salida simulada, el grupo preguntó por qué el paisaje de la laguna era diferente al del río. En lugar de improvisar una explicación cerrada, propuse describir primero lo que podíamos observar: la forma del agua, la vegetación de la orilla y los sonidos del entorno.\n\n== Lo que hice en la práctica ==\n# Invité al grupo a formular una pregunta y separar la observación de su interpretación.\n# Anoté las expresiones del grupo sin convertirlas en nombres de especies ni en datos científicos.\n# Al regresar al ejercicio de oficina, enlacé la ficha documentada de Sandoval y dejé las dudas en el foro.\n\n== Qué aprendimos ==\nUna explicación clara puede empezar con una pregunta. La ficha debe distinguir qué se vio en el caso ficticio, qué se consultó y qué falta contrastar.\n\n{| class=\"wikitable\"\n! Elemento de la ficha !! Ejemplo del caso\n|-\n| Autor del relato || [[Usuario:Ana Bosque Demo|Ana Bosque Demo]] (perfil ficticio)\n|-\n| Tipo de aporte || Interpretación del paisaje\n|-\n| Estado || Caso redactado; revisión entre compañeros en el historial.\n|-\n| Pendiente || Contrastar cualquier dato real antes de utilizarlo fuera del ejercicio.\n|}\n\n== Para seguir trabajando ==\n[[Lago Sandoval]] · [[Discusión:Comunidad/Experiencias profesionales]]\n\n[[Categoría:Experiencias de los guías]]\n[[Categoría:Casos de práctica]]\n[[Categoría:Destinos amazónicos]]\n"
+        },
+        {
+          "author": "Luis Río Demo",
+          "append": "\n== Revisión de un compañero ==\nAñadí la relación con [[Lago Sandoval — referencia documentada]]. Evitemos usar una fotografía de archivo como si la hubiera tomado el equipo durante esta salida.\n<!-- gw-community:case-sandoval:final -->\n"
+        }
+      ]
+    },
+    {
+      "key": "case-aves",
+      "title": "Cuando un nombre común no basta para identificar un ave",
+      "base_sha256": null,
+      "stages": [
+        {
+          "author": "Luis Río Demo",
+          "text": "<div class=\"gw-practice-note\">Caso de práctica · Amazonía Expediciones S.A.C. y los trabajadores son ficticios. El relato no acredita una salida ni un avistamiento real.</div>\n\n<div class=\"gw-card-summary\">Luis propone una forma de registrar la duda “¿es el ave aguja?” sin convertir una identificación tentativa en un dato confirmado.</div>\n\n[[Archivo:Referencia-Anhinga-anhinga.jpg|miniaturadeimagen|420px|Observación y fuentes. Fotografía de referencia; créditos y licencia en la ficha del archivo.]]\n\n== Situación del caso ==\nEn la práctica, un visitante utilizó el nombre “ave aguja”. El equipo tenía una fotografía de referencia de Anhinga anhinga, pero no una evidencia verificable del ejemplar del relato. Mantuvimos la identificación como una pregunta.\n\n== Lo que hice en la práctica ==\n# Busqué el nombre común y abrí la ficha del pato aguja con su nombre científico.\n# Separé la fotografía bibliográfica de cualquier supuesto registro de campo.\n# Propuse guardar la duda y pedir revisión de la identificación antes de completar una ficha.\n\n== Qué aprendimos ==\nEl nombre común ayuda a buscar, pero no identifica por sí mismo a un ejemplar. Una incertidumbre bien descrita también es conocimiento útil para el siguiente guía.\n\n{| class=\"wikitable\"\n! Elemento de la ficha !! Ejemplo del caso\n|-\n| Autor del relato || [[Usuario:Luis Río Demo|Luis Río Demo]] (perfil ficticio)\n|-\n| Tipo de aporte || Observación y fuentes\n|-\n| Estado || Caso redactado; revisión entre compañeros en el historial.\n|-\n| Pendiente || Contrastar cualquier dato real antes de utilizarlo fuera del ejercicio.\n|}\n\n== Para seguir trabajando ==\n[[Compartir observaciones de fauna]] · [[Discusión:Comunidad/Flora y fauna]]\n\n[[Categoría:Experiencias de los guías]]\n[[Categoría:Casos de práctica]]\n[[Categoría:Fauna]]\n"
+        },
+        {
+          "author": "Ana Bosque Demo",
+          "append": "\n== Revisión de un compañero ==\nLa ficha [[Anhinga anhinga — pato aguja]] enlaza fuentes y señala la ambigüedad del nombre. En el caso no afirmamos que el ejemplar haya sido observado en una ruta concreta.\n<!-- gw-community:case-aves:final -->\n"
+        }
+      ]
+    },
+    {
+      "key": "case-equipo",
+      "title": "El relevo de equipo que dejó una lista más clara",
+      "base_sha256": null,
+      "stages": [
+        {
+          "author": "Carlos Collpa Demo",
+          "text": "<div class=\"gw-practice-note\">Caso de práctica · Amazonía Expediciones S.A.C. y los trabajadores son ficticios. El relato no acredita una salida ni un avistamiento real.</div>\n\n<div class=\"gw-card-summary\">Carlos convierte una confusión de documentación en una lista de entrega con responsable, versión y observaciones.</div>\n\n[[Archivo:Comunidad-Puerto-Maldonado.jpg|miniaturadeimagen|420px|Coordinación del equipo. Fotografía de referencia; créditos y licencia en la ficha del archivo.]]\n\n== Situación del caso ==\nEn la reunión ficticia de relevo aparecieron dos copias distintas de una lista de materiales. Una tenía notas manuscritas y la otra no indicaba quién la había revisado. El problema del ejercicio fue documental, no una evaluación técnica del equipo.\n\n== Lo que hice en la práctica ==\n# Elegimos una única página de la wiki como punto de consulta de la lista.\n# Añadimos columnas para responsable, estado documental y observación pendiente.\n# Vinculamos los cambios con el historial en lugar de distribuir nuevas copias sin fecha.\n\n== Qué aprendimos ==\nUna lista compartida sirve si el siguiente trabajador entiende qué versión está leyendo y a quién debe consultar. La revisión documental no sustituye la inspección técnica competente.\n\n{| class=\"wikitable\"\n! Elemento de la ficha !! Ejemplo del caso\n|-\n| Autor del relato || [[Usuario:Carlos Collpa Demo|Carlos Collpa Demo]] (perfil ficticio)\n|-\n| Tipo de aporte || Coordinación del equipo\n|-\n| Estado || Caso redactado; revisión entre compañeros en el historial.\n|-\n| Pendiente || Contrastar cualquier dato real antes de utilizarlo fuera del ejercicio.\n|}\n\n== Para seguir trabajando ==\n[[Organizar los procedimientos]] · [[Discusión:Comunidad/Equipamiento turístico]]\n\n[[Categoría:Experiencias de los guías]]\n[[Categoría:Casos de práctica]]\n[[Categoría:Equipamiento]]\n"
+        },
+        {
+          "author": "Diego Selva Demo",
+          "append": "\n== Revisión de un compañero ==\nDejé un ejemplo en [[Lista colaborativa de equipamiento]]. Los estados propuestos son de práctica y no acreditan disponibilidad real ni aprobación de uso.\n<!-- gw-community:case-equipo:final -->\n"
+        }
+      ]
+    },
+    {
+      "key": "case-visitantes",
+      "title": "Una bienvenida que comenzó escuchando al visitante",
+      "base_sha256": null,
+      "stages": [
+        {
+          "author": "María Sendero Demo",
+          "text": "<div class=\"gw-practice-note\">Caso de práctica · Amazonía Expediciones S.A.C. y los trabajadores son ficticios. El relato no acredita una salida ni un avistamiento real.</div>\n\n<div class=\"gw-card-summary\">María comparte un guion de conversación para conocer intereses, aclarar dudas y evitar promesas que el equipo no ha verificado.</div>\n\n[[Archivo:Comunidad-Aves-del-rio.jpg|miniaturadeimagen|420px|Atención al visitante. Fotografía de referencia; créditos y licencia en la ficha del archivo.]]\n\n== Situación del caso ==\nEn la simulación, dos visitantes esperaban experiencias diferentes: uno quería observar el paisaje y otro buscaba aprender sobre aves. La bienvenida demasiado general no permitía reconocer esa diferencia.\n\n== Lo que hice en la práctica ==\n# Pregunté qué les interesaba conocer y qué información querían comprender primero.\n# Repetí la consulta con mis propias palabras para comprobar que la había entendido.\n# Dejé por escrito qué respuestas necesitaban contraste con el responsable correspondiente.\n\n== Qué aprendimos ==\nEscuchar permite orientar la consulta sin prometer avistamientos, acceso o servicios. Una pregunta pendiente puede registrarse y derivarse, en vez de responder con una suposición.\n\n{| class=\"wikitable\"\n! Elemento de la ficha !! Ejemplo del caso\n|-\n| Autor del relato || [[Usuario:María Sendero Demo|María Sendero Demo]] (perfil ficticio)\n|-\n| Tipo de aporte || Atención al visitante\n|-\n| Estado || Caso redactado; revisión entre compañeros en el historial.\n|-\n| Pendiente || Contrastar cualquier dato real antes de utilizarlo fuera del ejercicio.\n|}\n\n== Para seguir trabajando ==\n[[Comunicación respetuosa]] · [[Discusión:Comunidad/Atención a visitantes]]\n\n[[Categoría:Experiencias de los guías]]\n[[Categoría:Casos de práctica]]\n[[Categoría:Atención al turista]]\n"
+        },
+        {
+          "author": "Elena Hoja Demo",
+          "append": "\n== Revisión de un compañero ==\nConvertimos el relato en un ejercicio de preguntas abiertas para [[Responder consultas de visitantes]]. Cada respuesta de práctica debe conservar su condición de ejemplo.\n<!-- gw-community:case-visitantes:final -->\n"
+        }
+      ]
+    },
+    {
+      "key": "case-cultura",
+      "title": "Preparar una consulta respetuosa sobre comunidades nativas",
+      "base_sha256": null,
+      "stages": [
+        {
+          "author": "Rosa Tambopata Demo",
+          "text": "<div class=\"gw-practice-note\">Caso de práctica · Amazonía Expediciones S.A.C. y los trabajadores son ficticios. El relato no acredita una salida ni un avistamiento real.</div>\n\n<div class=\"gw-card-summary\">Rosa documenta cómo separar una consulta cultural de una supuesta autorización para visitar una comunidad.</div>\n\n[[Archivo:Comunidad-Vegetacion-Tambopata.jpg|miniaturadeimagen|420px|Cultura y respeto. Fotografía de referencia; créditos y licencia en la ficha del archivo.]]\n\n== Situación del caso ==\nEn este caso de oficina, llegó una consulta sobre comunidades nativas. La primera propuesta mezclaba información sobre un pueblo indígena con una actividad turística que nadie había confirmado. Reorganizamos la consulta antes de contestar.\n\n== Lo que hice en la práctica ==\n# Consultamos la referencia institucional del pueblo Ese Eja y anotamos el origen de la información.\n# Separamos los datos culturales de la disponibilidad de una comunidad concreta.\n# Redactamos una pregunta para coordinar con sus representantes, sin anunciar una visita.\n\n== Qué aprendimos ==\nDocumentar una cultura no equivale a disponer de sus conocimientos, imágenes o espacios. La información publicada no debe convertirse en una oferta de visita por una deducción del equipo.\n\n{| class=\"wikitable\"\n! Elemento de la ficha !! Ejemplo del caso\n|-\n| Autor del relato || [[Usuario:Rosa Tambopata Demo|Rosa Tambopata Demo]] (perfil ficticio)\n|-\n| Tipo de aporte || Cultura y respeto\n|-\n| Estado || Caso redactado; revisión entre compañeros en el historial.\n|-\n| Pendiente || Contrastar cualquier dato real antes de utilizarlo fuera del ejercicio.\n|}\n\n== Para seguir trabajando ==\n[[Aprender de la cultura local]] · [[Discusión:Comunidad/Rutas y destinos]]\n\n[[Categoría:Experiencias de los guías]]\n[[Categoría:Casos de práctica]]\n[[Categoría:Cultura local]]\n"
+        },
+        {
+          "author": "María Sendero Demo",
+          "append": "\n== Revisión de un compañero ==\nLa fotografía es únicamente una referencia de vegetación; no representa a personas, prácticas culturales ni una comunidad identificada. Añadimos [[Pueblo Ese Eja — referencia institucional]].\n<!-- gw-community:case-cultura:final -->\n"
+        }
+      ]
+    },
+    {
+      "key": "case-relevo",
+      "title": "Del cuaderno personal a una ficha que otro guía puede continuar",
+      "base_sha256": null,
+      "stages": [
+        {
+          "author": "Diego Selva Demo",
+          "text": "<div class=\"gw-practice-note\">Caso de práctica · Amazonía Expediciones S.A.C. y los trabajadores son ficticios. El relato no acredita una salida ni un avistamiento real.</div>\n\n<div class=\"gw-card-summary\">Diego muestra cómo una nota incompleta se convierte en un aporte reutilizable, con fuentes, dudas y un responsable de revisión.</div>\n\n[[Archivo:Comunidad-Puerto-Maldonado.jpg|miniaturadeimagen|420px|Documentación colaborativa. Fotografía de referencia; créditos y licencia en la ficha del archivo.]]\n\n== Situación del caso ==\nLa nota inicial del ejercicio decía solamente “revisar antes de la siguiente salida”. No explicaba qué había que revisar ni dónde estaba la información. Un compañero que no había participado en la conversación no podía continuar el trabajo.\n\n== Lo que hice en la práctica ==\n# Reescribí la nota indicando tema, contexto y pregunta pendiente.\n# Enlacé el artículo y la conversación correspondientes sin copiar todo su contenido.\n# Pedí a un compañero que leyera la ficha y señalara qué parte seguía siendo ambigua.\n\n== Qué aprendimos ==\nUn aporte reutilizable conserva la pregunta, la fuente y el siguiente paso. El historial permite ver quién añadió cada mejora sin borrar las versiones anteriores.\n\n{| class=\"wikitable\"\n! Elemento de la ficha !! Ejemplo del caso\n|-\n| Autor del relato || [[Usuario:Diego Selva Demo|Diego Selva Demo]] (perfil ficticio)\n|-\n| Tipo de aporte || Documentación colaborativa\n|-\n| Estado || Caso redactado; revisión entre compañeros en el historial.\n|-\n| Pendiente || Contrastar cualquier dato real antes de utilizarlo fuera del ejercicio.\n|}\n\n== Para seguir trabajando ==\n[[Registrar una experiencia profesional]] · [[Discusión:Comunidad/Organización de documentos]]\n\n[[Categoría:Experiencias de los guías]]\n[[Categoría:Casos de práctica]]\n[[Categoría:Buenas prácticas]]\n"
+        },
+        {
+          "author": "Carlos Collpa Demo",
+          "append": "\n== Revisión de un compañero ==\nRevisamos juntos el apartado “pendiente” y añadimos una comparación de versiones. La wiki conserva dos autores reales de esta práctica, aunque sus perfiles y el relato sean ficticios.\n<!-- gw-community:case-relevo:final -->\n"
+        }
+      ]
+    },
+    {
+      "key": "case-moderacion",
+      "title": "Una diferencia de criterio resuelta con fuentes y conversación",
+      "base_sha256": null,
+      "stages": [
+        {
+          "author": "Pedro Guacamayo Demo",
+          "text": "<div class=\"gw-practice-note\">Caso de práctica · Amazonía Expediciones S.A.C. y los trabajadores son ficticios. El relato no acredita una salida ni un avistamiento real.</div>\n\n<div class=\"gw-card-summary\">Pedro presenta un intercambio de práctica en el que el equipo distingue desacuerdo, evidencia y decisión editorial.</div>\n\n[[Archivo:Referencia-Ara-macao.jpg|miniaturadeimagen|420px|Convivencia en los foros. Fotografía de referencia; créditos y licencia en la ficha del archivo.]]\n\n== Situación del caso ==\nDos participantes del caso preferían descripciones diferentes para una ficha de aves. Una versión era más atractiva, pero afirmaba una identificación que la documentación no respaldaba. El ejercicio no trató de elegir a un ganador.\n\n== Lo que hice en la práctica ==\n# Pedimos que cada propuesta enlazara la fuente que utilizaba.\n# Separamos los aspectos de redacción de las afirmaciones que necesitaban verificación.\n# Conservamos una frase prudente y dejamos la identificación pendiente en la discusión.\n\n== Qué aprendimos ==\nEl desacuerdo puede mejorar una ficha si se conserva el respeto y se identifica qué evidencia falta. El moderador facilita la conversación; no convierte una opinión en un hecho.\n\n{| class=\"wikitable\"\n! Elemento de la ficha !! Ejemplo del caso\n|-\n| Autor del relato || [[Usuario:Pedro Guacamayo Demo|Pedro Guacamayo Demo]] (perfil ficticio)\n|-\n| Tipo de aporte || Convivencia en los foros\n|-\n| Estado || Caso redactado; revisión entre compañeros en el historial.\n|-\n| Pendiente || Contrastar cualquier dato real antes de utilizarlo fuera del ejercicio.\n|}\n\n== Para seguir trabajando ==\n[[Organizar una discusión]] · [[Discusión:Comunidad/Convivencia y moderación]]\n\n[[Categoría:Experiencias de los guías]]\n[[Categoría:Casos de práctica]]\n[[Categoría:Buenas prácticas]]\n"
+        },
+        {
+          "author": "Rosa Tambopata Demo",
+          "append": "\n== Revisión de un compañero ==\nRelacionamos el caso con [[Ara macao — ficha taxonómica]] y dejamos un ejemplo de acuerdo editorial en el foro de convivencia.\n<!-- gw-community:case-moderacion:final -->\n"
+        }
+      ]
+    },
+    {
+      "key": "case-capacitacion",
+      "title": "La primera contribución de una compañera nueva",
+      "base_sha256": null,
+      "stages": [
+        {
+          "author": "Elena Hoja Demo",
+          "text": "<div class=\"gw-practice-note\">Caso de práctica · Amazonía Expediciones S.A.C. y los trabajadores son ficticios. El relato no acredita una salida ni un avistamiento real.</div>\n\n<div class=\"gw-card-summary\">Elena organiza una práctica de lectura, previsualización y revisión para que un primer aporte no se quede en un mensaje aislado.</div>\n\n[[Archivo:Comunidad-Vegetacion-Tambopata.jpg|miniaturadeimagen|420px|Aprendizaje entre compañeros. Fotografía de referencia; créditos y licencia en la ficha del archivo.]]\n\n== Situación del caso ==\nLa compañera del relato sabía qué quería explicar, pero no encontraba dónde escribirlo. Preparamos un recorrido breve por la biblioteca, la discusión y el editor para que pudiera elegir el lugar adecuado.\n\n== Lo que hice en la práctica ==\n# Leímos una ficha existente e identificamos el apartado que necesitaba una aclaración.\n# Redactamos la propuesta y usamos la previsualización antes de publicar.\n# Consultamos el historial y pedimos una segunda lectura para mejorar la claridad.\n\n== Qué aprendimos ==\nAprender la plataforma resulta más fácil con una tarea concreta y pequeña. Escribir en la discusión también es participar: no todo aporte necesita comenzar como un artículo nuevo.\n\n{| class=\"wikitable\"\n! Elemento de la ficha !! Ejemplo del caso\n|-\n| Autor del relato || [[Usuario:Elena Hoja Demo|Elena Hoja Demo]] (perfil ficticio)\n|-\n| Tipo de aporte || Aprendizaje entre compañeros\n|-\n| Estado || Caso redactado; revisión entre compañeros en el historial.\n|-\n| Pendiente || Contrastar cualquier dato real antes de utilizarlo fuera del ejercicio.\n|}\n\n== Para seguir trabajando ==\n[[Primeros pasos en GuíaWiki]] · [[Discusión:Comunidad/Primer aporte a la wiki]]\n\n[[Categoría:Experiencias de los guías]]\n[[Categoría:Casos de práctica]]\n[[Categoría:Capacitación]]\n"
+        },
+        {
+          "author": "Diego Selva Demo",
+          "append": "\n== Revisión de un compañero ==\nAñadimos enlaces a [[Ayuda:Publicar conocimientos]] y a la práctica de historial. Esta revisión forma parte de la demostración y no acredita una capacitación profesional real.\n<!-- gw-community:case-capacitacion:final -->\n"
+        }
+      ]
+    },
+    {
+      "key": "category",
+      "title": "Categoría:Casos de práctica",
+      "base_sha256": null,
+      "stages": [
+        {
+          "author": "@admin",
+          "text": "Colección de experiencias, conversaciones y ejercicios ficticios de Amazonía Expediciones S.A.C. Permite practicar la colaboración nativa; no acredita actividades, avistamientos ni procedimientos reales.",
+          "append": "\n<!-- gw-community:category:final -->\n"
+        }
+      ]
+    },
+    {
+      "key": "guide-0",
+      "title": "Lago Sandoval",
+      "base_sha256": "815f6ed057192b124f8245183f10b3f9dfa593b4a24b7be2af2cc355a55f20a6",
+      "stages": [
+        {
+          "author": "Ana Bosque Demo",
+          "text": "<div class=\"gw-practice-note\">Material académico · empresa ficticia. Los ejercicios se distinguen de las referencias institucionales.</div>\n\n<div class=\"gw-card-summary\">Una lectura inicial del paisaje y un punto de partida para contrastar preguntas entre guías.</div>\n\n[[Archivo:Referencia-Lago-Sandoval.jpg|miniaturadeimagen|420px|Imagen bibliográfica para Lago Sandoval. Fotografía de referencia; créditos y licencia en la ficha del archivo.]]\n\n== Referencia de partida ==\nSERNANP incluye el lago Sandoval en la presentación de la Reserva Nacional Tambopata.<ref>[https://www.gob.pe/institucion/sernanp/informes-publicaciones/1793047-reserva-nacional-tambopata SERNANP: Reserva Nacional Tambopata]. Consulta: 2026-12-23.</ref>\n\n== Para qué sirve esta ficha ==\nInterpretar el paisaje sin improvisar identificaciones. En la comunidad se propone leer la fuente, dejar una pregunta concreta y documentar por separado el ejemplo de práctica.\n\n== Ejemplo trabajado por el equipo ==\nConsulta [[Una pausa para interpretar el lago Sandoval]]. El relato tiene una versión inicial y una revisión de otro compañero. Compara el historial para reconocer qué se añadió y por qué.\n\n{| class=\"wikitable\"\n! Campo !! Ejemplo de una nota de trabajo\n|-\n| Pregunta || ¿Qué parte de esta explicación necesita una fuente específica?\n|-\n| Evidencia || Artículo o documento enlazado, con fecha de consulta.\n|-\n| Duda pendiente || La fuente general no confirma las condiciones de una salida concreta.\n|-\n| Siguiente paso || Proponer una mejora en la discusión y pedir revisión.\n|}\n\n== Aportes que puedes realizar ==\n* Añadir una referencia que responda a una pregunta concreta.\n* Explicar qué parte del ejemplo resulta ambigua para un compañero nuevo.\n* Revisar una propuesta sin borrar las versiones anteriores.\n\n== Lecturas relacionadas ==\n[[Una pausa para interpretar el lago Sandoval]] · [[Registrar una experiencia profesional]] · [[GuíaWiki:Fuentes institucionales]]\n\n== Referencias ==\n<references/>\n\n[[Categoría:Destinos amazónicos]]\n[[Categoría:Buenas prácticas]]\n",
+          "append": "\n<!-- gw-community:guide-0:final -->\n"
+        }
+      ]
+    },
+    {
+      "key": "guide-1",
+      "title": "Reserva Nacional Tambopata",
+      "base_sha256": "7fa843729a8660e8cea11dde6d776e1d41cc7a2c648df0aa8dafaf412ba27bed",
+      "stages": [
+        {
+          "author": "Ana Bosque Demo",
+          "text": "<div class=\"gw-practice-note\">Material académico · empresa ficticia. Los ejercicios se distinguen de las referencias institucionales.</div>\n\n<div class=\"gw-card-summary\">Fuentes y preguntas para preparar una explicación del territorio con el equipo.</div>\n\n[[Archivo:Comunidad-Vegetacion-Tambopata.jpg|miniaturadeimagen|420px|Imagen bibliográfica para Reserva Nacional Tambopata. Fotografía de referencia; créditos y licencia en la ficha del archivo.]]\n\n== Referencia de partida ==\nLa publicación de SERNANP relaciona la reserva con el turismo de naturaleza y la educación ambiental.<ref>[https://www.gob.pe/institucion/sernanp/informes-publicaciones/1793047-reserva-nacional-tambopata SERNANP: Reserva Nacional Tambopata]. Consulta: 2026-12-23.</ref>\n\n== Para qué sirve esta ficha ==\nDiferenciar la fuente institucional de la experiencia del equipo. En la comunidad se propone leer la fuente, dejar una pregunta concreta y documentar por separado el ejemplo de práctica.\n\n== Ejemplo trabajado por el equipo ==\nConsulta [[Una pausa para interpretar el lago Sandoval]]. El relato tiene una versión inicial y una revisión de otro compañero. Compara el historial para reconocer qué se añadió y por qué.\n\n{| class=\"wikitable\"\n! Campo !! Ejemplo de una nota de trabajo\n|-\n| Pregunta || ¿Qué parte de esta explicación necesita una fuente específica?\n|-\n| Evidencia || Artículo o documento enlazado, con fecha de consulta.\n|-\n| Duda pendiente || La fuente general no confirma las condiciones de una salida concreta.\n|-\n| Siguiente paso || Proponer una mejora en la discusión y pedir revisión.\n|}\n\n== Aportes que puedes realizar ==\n* Añadir una referencia que responda a una pregunta concreta.\n* Explicar qué parte del ejemplo resulta ambigua para un compañero nuevo.\n* Revisar una propuesta sin borrar las versiones anteriores.\n\n== Lecturas relacionadas ==\n[[Una pausa para interpretar el lago Sandoval]] · [[Registrar una experiencia profesional]] · [[GuíaWiki:Fuentes institucionales]]\n\n== Referencias ==\n<references/>\n\n[[Categoría:Destinos amazónicos]]\n[[Categoría:Buenas prácticas]]\n",
+          "append": "\n<!-- gw-community:guide-1:final -->\n"
+        }
+      ]
+    },
+    {
+      "key": "guide-2",
+      "title": "Río Madre de Dios",
+      "base_sha256": "54c7c01ebf2507f406064d083cc8b1214e33d99aa573a33765f09633b34be360",
+      "stages": [
+        {
+          "author": "Ana Bosque Demo",
+          "text": "<div class=\"gw-practice-note\">Material académico · empresa ficticia. Los ejercicios se distinguen de las referencias institucionales.</div>\n\n<div class=\"gw-card-summary\">Un paisaje compartido que permite conversar sobre territorio, observación y documentación.</div>\n\n[[Archivo:Comunidad-Puerto-Maldonado.jpg|miniaturadeimagen|420px|Imagen bibliográfica para Río Madre de Dios. Fotografía de referencia; créditos y licencia en la ficha del archivo.]]\n\n== Referencia de partida ==\nLa fuente institucional presenta Tambopata en relación con el entorno del río Madre de Dios.<ref>[https://www.gob.pe/institucion/sernanp/informes-publicaciones/1793047-reserva-nacional-tambopata SERNANP: Reserva Nacional Tambopata]. Consulta: 2026-12-23.</ref>\n\n== Para qué sirve esta ficha ==\nRegistrar preguntas sobre el paisaje antes de completar una ficha. En la comunidad se propone leer la fuente, dejar una pregunta concreta y documentar por separado el ejemplo de práctica.\n\n== Ejemplo trabajado por el equipo ==\nConsulta [[Del cuaderno personal a una ficha que otro guía puede continuar]]. El relato tiene una versión inicial y una revisión de otro compañero. Compara el historial para reconocer qué se añadió y por qué.\n\n{| class=\"wikitable\"\n! Campo !! Ejemplo de una nota de trabajo\n|-\n| Pregunta || ¿Qué parte de esta explicación necesita una fuente específica?\n|-\n| Evidencia || Artículo o documento enlazado, con fecha de consulta.\n|-\n| Duda pendiente || La fuente general no confirma las condiciones de una salida concreta.\n|-\n| Siguiente paso || Proponer una mejora en la discusión y pedir revisión.\n|}\n\n== Aportes que puedes realizar ==\n* Añadir una referencia que responda a una pregunta concreta.\n* Explicar qué parte del ejemplo resulta ambigua para un compañero nuevo.\n* Revisar una propuesta sin borrar las versiones anteriores.\n\n== Lecturas relacionadas ==\n[[Del cuaderno personal a una ficha que otro guía puede continuar]] · [[Registrar una experiencia profesional]] · [[GuíaWiki:Fuentes institucionales]]\n\n== Referencias ==\n<references/>\n\n[[Categoría:Destinos amazónicos]]\n[[Categoría:Buenas prácticas]]\n",
+          "append": "\n<!-- gw-community:guide-2:final -->\n"
+        }
+      ]
+    },
+    {
+      "key": "guide-3",
+      "title": "Bosques amazónicos",
+      "base_sha256": "02fbdffb21b1f382864614cfab33d9060eadac2e886d47c9117adae02d42fa0f",
+      "stages": [
+        {
+          "author": "Ana Bosque Demo",
+          "text": "<div class=\"gw-practice-note\">Material académico · empresa ficticia. Los ejercicios se distinguen de las referencias institucionales.</div>\n\n<div class=\"gw-card-summary\">Una ficha de lectura para observar el bosque y construir preguntas, sin identificar plantas a partir de una foto genérica.</div>\n\n[[Archivo:Comunidad-Vegetacion-Tambopata.jpg|miniaturadeimagen|420px|Imagen bibliográfica para Bosques amazónicos. Fotografía de referencia; créditos y licencia en la ficha del archivo.]]\n\n== Referencia de partida ==\nLa presentación institucional de Tambopata aborda su paisaje y sus recursos naturales.<ref>[https://www.gob.pe/institucion/sernanp/informes-publicaciones/1793047-reserva-nacional-tambopata SERNANP: Reserva Nacional Tambopata]. Consulta: 2026-12-23.</ref>\n\n== Para qué sirve esta ficha ==\nSeparar descripción, identificación y referencia bibliográfica. En la comunidad se propone leer la fuente, dejar una pregunta concreta y documentar por separado el ejemplo de práctica.\n\n== Ejemplo trabajado por el equipo ==\nConsulta [[Cuando un nombre común no basta para identificar un ave]]. El relato tiene una versión inicial y una revisión de otro compañero. Compara el historial para reconocer qué se añadió y por qué.\n\n{| class=\"wikitable\"\n! Campo !! Ejemplo de una nota de trabajo\n|-\n| Pregunta || ¿Qué parte de esta explicación necesita una fuente específica?\n|-\n| Evidencia || Artículo o documento enlazado, con fecha de consulta.\n|-\n| Duda pendiente || La fuente general no confirma las condiciones de una salida concreta.\n|-\n| Siguiente paso || Proponer una mejora en la discusión y pedir revisión.\n|}\n\n== Aportes que puedes realizar ==\n* Añadir una referencia que responda a una pregunta concreta.\n* Explicar qué parte del ejemplo resulta ambigua para un compañero nuevo.\n* Revisar una propuesta sin borrar las versiones anteriores.\n\n== Lecturas relacionadas ==\n[[Cuando un nombre común no basta para identificar un ave]] · [[Registrar una experiencia profesional]] · [[GuíaWiki:Fuentes institucionales]]\n\n== Referencias ==\n<references/>\n\n[[Categoría:Flora]]\n[[Categoría:Buenas prácticas]]\n",
+          "append": "\n<!-- gw-community:guide-3:final -->\n"
+        }
+      ]
+    },
+    {
+      "key": "guide-4",
+      "title": "Registrar una experiencia profesional",
+      "base_sha256": "180c196a06e1bc5d4101dc30b5061d81fc8abbab70382a0945af918819272ddf",
+      "stages": [
+        {
+          "author": "Diego Selva Demo",
+          "text": "<div class=\"gw-practice-note\">Material académico · empresa ficticia. Los ejercicios se distinguen de las referencias institucionales.</div>\n\n<div class=\"gw-card-summary\">Una experiencia se vuelve útil cuando otro compañero puede entender su contexto y continuar la revisión.</div>\n\n[[Archivo:Referencia-Lago-Sandoval.jpg|miniaturadeimagen|420px|Imagen bibliográfica para Registrar una experiencia profesional. Fotografía de referencia; créditos y licencia en la ficha del archivo.]]\n\n== Para qué sirve esta ficha ==\nEscribir un relato que pueda revisarse. En la comunidad se propone leer la fuente, dejar una pregunta concreta y documentar por separado el ejemplo de práctica.\n\n== Ejemplo trabajado por el equipo ==\nConsulta [[Del cuaderno personal a una ficha que otro guía puede continuar]]. El relato tiene una versión inicial y una revisión de otro compañero. Compara el historial para reconocer qué se añadió y por qué.\n\n{| class=\"wikitable\"\n! Campo !! Ejemplo de una nota de trabajo\n|-\n| Pregunta || ¿Qué parte de esta explicación necesita una fuente específica?\n|-\n| Evidencia || Artículo o documento enlazado, con fecha de consulta.\n|-\n| Duda pendiente || La fuente general no confirma las condiciones de una salida concreta.\n|-\n| Siguiente paso || Proponer una mejora en la discusión y pedir revisión.\n|}\n\n== Aportes que puedes realizar ==\n* Añadir una referencia que responda a una pregunta concreta.\n* Explicar qué parte del ejemplo resulta ambigua para un compañero nuevo.\n* Revisar una propuesta sin borrar las versiones anteriores.\n\n== Lecturas relacionadas ==\n[[Del cuaderno personal a una ficha que otro guía puede continuar]] · [[Registrar una experiencia profesional]] · [[GuíaWiki:Fuentes institucionales]]\n\n[[Categoría:Capacitación]]\n[[Categoría:Buenas prácticas]]\n",
+          "append": "\n<!-- gw-community:guide-4:final -->\n"
+        }
+      ]
+    },
+    {
+      "key": "guide-5",
+      "title": "Compartir observaciones de fauna",
+      "base_sha256": "3b83354379d4dc8727c0ac2bba0111a629bfba808838daaeb1ead80d8512f176",
+      "stages": [
+        {
+          "author": "Diego Selva Demo",
+          "text": "<div class=\"gw-practice-note\">Material académico · empresa ficticia. Los ejercicios se distinguen de las referencias institucionales.</div>\n\n<div class=\"gw-card-summary\">Cómo redactar una duda sobre fauna sin convertir una impresión en una identificación confirmada.</div>\n\n[[Archivo:Referencia-Anhinga-anhinga.jpg|miniaturadeimagen|420px|Imagen bibliográfica para Compartir observaciones de fauna. Fotografía de referencia; créditos y licencia en la ficha del archivo.]]\n\n== Para qué sirve esta ficha ==\nConservar la incertidumbre en una observación. En la comunidad se propone leer la fuente, dejar una pregunta concreta y documentar por separado el ejemplo de práctica.\n\n== Ejemplo trabajado por el equipo ==\nConsulta [[Cuando un nombre común no basta para identificar un ave]]. El relato tiene una versión inicial y una revisión de otro compañero. Compara el historial para reconocer qué se añadió y por qué.\n\n{| class=\"wikitable\"\n! Campo !! Ejemplo de una nota de trabajo\n|-\n| Pregunta || ¿Qué parte de esta explicación necesita una fuente específica?\n|-\n| Evidencia || Artículo o documento enlazado, con fecha de consulta.\n|-\n| Duda pendiente || La fuente general no confirma las condiciones de una salida concreta.\n|-\n| Siguiente paso || Proponer una mejora en la discusión y pedir revisión.\n|}\n\n== Aportes que puedes realizar ==\n* Añadir una referencia que responda a una pregunta concreta.\n* Explicar qué parte del ejemplo resulta ambigua para un compañero nuevo.\n* Revisar una propuesta sin borrar las versiones anteriores.\n\n== Lecturas relacionadas ==\n[[Cuando un nombre común no basta para identificar un ave]] · [[Registrar una experiencia profesional]] · [[GuíaWiki:Fuentes institucionales]]\n\n[[Categoría:Fauna]]\n[[Categoría:Buenas prácticas]]\n",
+          "append": "\n<!-- gw-community:guide-5:final -->\n"
+        }
+      ]
+    },
+    {
+      "key": "guide-6",
+      "title": "Responder consultas de visitantes",
+      "base_sha256": "2cfa9e769812cd365fb26ffc8b38cf88fc424153f64c48005e0361866caa1888",
+      "stages": [
+        {
+          "author": "Diego Selva Demo",
+          "text": "<div class=\"gw-practice-note\">Material académico · empresa ficticia. Los ejercicios se distinguen de las referencias institucionales.</div>\n\n<div class=\"gw-card-summary\">Preguntas abiertas, escucha y fuentes para preparar respuestas claras en un ejercicio de atención.</div>\n\n[[Archivo:Comunidad-Aves-del-rio.jpg|miniaturadeimagen|420px|Imagen bibliográfica para Responder consultas de visitantes. Fotografía de referencia; créditos y licencia en la ficha del archivo.]]\n\n== Para qué sirve esta ficha ==\nComprender qué necesita saber la persona. En la comunidad se propone leer la fuente, dejar una pregunta concreta y documentar por separado el ejemplo de práctica.\n\n== Ejemplo trabajado por el equipo ==\nConsulta [[Una bienvenida que comenzó escuchando al visitante]]. El relato tiene una versión inicial y una revisión de otro compañero. Compara el historial para reconocer qué se añadió y por qué.\n\n{| class=\"wikitable\"\n! Campo !! Ejemplo de una nota de trabajo\n|-\n| Pregunta || ¿Qué parte de esta explicación necesita una fuente específica?\n|-\n| Evidencia || Artículo o documento enlazado, con fecha de consulta.\n|-\n| Duda pendiente || La fuente general no confirma las condiciones de una salida concreta.\n|-\n| Siguiente paso || Proponer una mejora en la discusión y pedir revisión.\n|}\n\n== Aportes que puedes realizar ==\n* Añadir una referencia que responda a una pregunta concreta.\n* Explicar qué parte del ejemplo resulta ambigua para un compañero nuevo.\n* Revisar una propuesta sin borrar las versiones anteriores.\n\n== Lecturas relacionadas ==\n[[Una bienvenida que comenzó escuchando al visitante]] · [[Registrar una experiencia profesional]] · [[GuíaWiki:Fuentes institucionales]]\n\n[[Categoría:Atención al turista]]\n[[Categoría:Buenas prácticas]]\n",
+          "append": "\n<!-- gw-community:guide-6:final -->\n"
+        }
+      ]
+    },
+    {
+      "key": "guide-7",
+      "title": "Lista colaborativa de equipamiento",
+      "base_sha256": "18368583d35ab0f589b6c174a3365d91e2230b0e289eca1523cdeebb9b3b82f2",
+      "stages": [
+        {
+          "author": "Diego Selva Demo",
+          "text": "<div class=\"gw-practice-note\">Material académico · empresa ficticia. Los ejercicios se distinguen de las referencias institucionales.</div>\n\n<div class=\"gw-card-summary\">Ejemplo documental de entrega entre compañeros; no es una inspección técnica ni un inventario disponible.</div>\n\n[[Archivo:Comunidad-Puerto-Maldonado.jpg|miniaturadeimagen|420px|Imagen bibliográfica para Lista colaborativa de equipamiento. Fotografía de referencia; créditos y licencia en la ficha del archivo.]]\n\n== Para qué sirve esta ficha ==\nMantener una única versión compartida. En la comunidad se propone leer la fuente, dejar una pregunta concreta y documentar por separado el ejemplo de práctica.\n\n== Ejemplo trabajado por el equipo ==\nConsulta [[El relevo de equipo que dejó una lista más clara]]. El relato tiene una versión inicial y una revisión de otro compañero. Compara el historial para reconocer qué se añadió y por qué.\n\n{| class=\"wikitable\"\n! Campo !! Ejemplo de una nota de trabajo\n|-\n| Pregunta || ¿Qué parte de esta explicación necesita una fuente específica?\n|-\n| Evidencia || Artículo o documento enlazado, con fecha de consulta.\n|-\n| Duda pendiente || La fuente general no confirma las condiciones de una salida concreta.\n|-\n| Siguiente paso || Proponer una mejora en la discusión y pedir revisión.\n|}\n\n== Aportes que puedes realizar ==\n* Añadir una referencia que responda a una pregunta concreta.\n* Explicar qué parte del ejemplo resulta ambigua para un compañero nuevo.\n* Revisar una propuesta sin borrar las versiones anteriores.\n\n== Lecturas relacionadas ==\n[[El relevo de equipo que dejó una lista más clara]] · [[Registrar una experiencia profesional]] · [[GuíaWiki:Fuentes institucionales]]\n\n[[Categoría:Equipamiento]]\n[[Categoría:Buenas prácticas]]\n",
+          "append": "\n<!-- gw-community:guide-7:final -->\n"
+        }
+      ]
+    },
+    {
+      "key": "forum-0",
+      "title": "Discusión:Comunidad/Consultas generales",
+      "base_sha256": "4e4ad4d11a12e83375f9a88c129cc8cc6e7beb3bc0e5539aac76b9ce46ab0288",
+      "stages": [
+        {
+          "author": "Ana Bosque Demo",
+          "text": "<div class=\"gw-practice-note\">Conversación de práctica ficticia · las firmas y revisiones se registran en MediaWiki al publicar.</div>\n\n<div class=\"gw-card-summary\">¿Dónde publico una duda que todavía no puedo resolver?</div>\n\n== ¿Dónde publico una duda que todavía no puedo resolver? ==\nTengo una pregunta sobre una ficha, pero mi aporte aún no tiene una conclusión. ¿Lo añado al artículo o lo conversamos primero? — ~~~~\n"
+        },
+        {
+          "author": "Luis Río Demo",
+          "append": "\n: Podemos comenzar en la discusión con una pregunta concreta y el enlace de la fuente. Así otra persona puede continuar la búsqueda. — ~~~~\n"
+        },
+        {
+          "author": "María Sendero Demo",
+          "append": "\n:: Dejemos el artículo para la explicación revisada y conservemos aquí las dudas. En [[Ayuda:Publicar conocimientos]] está el recorrido del editor. — ~~~~\n\n[[Categoría:Foros]]\n[[Categoría:Casos de práctica]]\n\n<!-- gw-community:forum-0:final -->\n"
+        }
+      ]
+    },
+    {
+      "key": "forum-1",
+      "title": "Discusión:Comunidad/Rutas y destinos",
+      "base_sha256": "317939d30cb046de7fc17fcad974e55dbc6edde6ebb0735dc4050c4fbcc0ba03",
+      "stages": [
+        {
+          "author": "Luis Río Demo",
+          "text": "<div class=\"gw-practice-note\">Conversación de práctica ficticia · las firmas y revisiones se registran en MediaWiki al publicar.</div>\n\n<div class=\"gw-card-summary\">¿Cómo relacionamos una ficha de destino con las experiencias del equipo?</div>\n\n== ¿Cómo relacionamos una ficha de destino con las experiencias del equipo? ==\nLa ficha de Sandoval estaba muy breve. Preparé [[Una pausa para interpretar el lago Sandoval]] como caso de lectura del paisaje. — ~~~~\n"
+        },
+        {
+          "author": "María Sendero Demo",
+          "append": "\n: Añadí la referencia institucional de [[Lago Sandoval — referencia documentada]]. La experiencia es ficticia y no debe presentarse como un registro de esa visita. — ~~~~\n"
+        },
+        {
+          "author": "Carlos Collpa Demo",
+          "append": "\n:: Propongo conservar ambos enlaces: uno aporta bibliografía y el otro muestra cómo organizar las preguntas del equipo. — ~~~~\n\n[[Categoría:Foros]]\n[[Categoría:Casos de práctica]]\n\n<!-- gw-community:forum-1:final -->\n"
+        }
+      ]
+    },
+    {
+      "key": "forum-2",
+      "title": "Discusión:Comunidad/Experiencias profesionales",
+      "base_sha256": "ae8c820d8e2dc9d55bfcdf197198d763a2ad6bce7f89d0702297767cecd6c795",
+      "stages": [
+        {
+          "author": "Ana Bosque Demo",
+          "text": "<div class=\"gw-practice-note\">Conversación de práctica ficticia · las firmas y revisiones se registran en MediaWiki al publicar.</div>\n\n<div class=\"gw-card-summary\">De una nota de campo a un aprendizaje que podamos compartir</div>\n\n== De una nota de campo a un aprendizaje que podamos compartir ==\nEn [[Una pausa para interpretar el lago Sandoval]] organicé un relato de práctica: situación, preguntas del grupo, decisiones y aprendizaje. Me faltaba explicar qué haría distinto. — ~~~~\n"
+        },
+        {
+          "author": "Luis Río Demo",
+          "append": "\n: Al revisarlo vi que era útil distinguir la observación de la explicación. Añadí una revisión y dejé claro que la foto es bibliográfica, no una prueba del relato. — ~~~~\n"
+        },
+        {
+          "author": "Diego Selva Demo",
+          "append": "\n:: Me sirve para el relevo de guías. En [[Del cuaderno personal a una ficha que otro guía puede continuar]] propongo registrar también la fuente, la duda pendiente y el siguiente paso. — ~~~~\n\n[[Categoría:Foros]]\n[[Categoría:Casos de práctica]]\n\n<!-- gw-community:forum-2:final -->\n"
+        }
+      ]
+    },
+    {
+      "key": "forum-3",
+      "title": "Discusión:Comunidad/Flora y fauna",
+      "base_sha256": "47891f75fdf13fcb86419200223737d93fe261069be19ab82cfb34bc81cd5787",
+      "stages": [
+        {
+          "author": "Carlos Collpa Demo",
+          "text": "<div class=\"gw-practice-note\">Conversación de práctica ficticia · las firmas y revisiones se registran en MediaWiki al publicar.</div>\n\n<div class=\"gw-card-summary\">¿“Ave aguja” basta para completar la identificación?</div>\n\n== ¿“Ave aguja” basta para completar la identificación? ==\nEn el caso [[Cuando un nombre común no basta para identificar un ave]] dejamos una duda sobre el nombre “ave aguja”. ¿Qué información deberíamos conservar? — ~~~~\n"
+        },
+        {
+          "author": "Elena Hoja Demo",
+          "append": "\n: La búsqueda ofrece [[Anhinga anhinga — pato aguja]], pero el nombre común es ambiguo. La foto de referencia no demuestra que ese ejemplar apareciera en la situación del relato. — ~~~~\n"
+        },
+        {
+          "author": "Pedro Guacamayo Demo",
+          "append": "\n:: Conservemos la pregunta sin asignar una especie por intuición. La ficha taxonómica puede ayudar a contrastar, mientras la observación requiere su propia evidencia. — ~~~~\n\n[[Categoría:Foros]]\n[[Categoría:Casos de práctica]]\n\n<!-- gw-community:forum-3:final -->\n"
+        }
+      ]
+    },
+    {
+      "key": "forum-4",
+      "title": "Discusión:Comunidad/Equipamiento turístico",
+      "base_sha256": "6057e7cbff618cdab5f8ba3955f3bcba36d76452af0e6ade7666d5d4dcb0383f",
+      "stages": [
+        {
+          "author": "Elena Hoja Demo",
+          "text": "<div class=\"gw-practice-note\">Conversación de práctica ficticia · las firmas y revisiones se registran en MediaWiki al publicar.</div>\n\n<div class=\"gw-card-summary\">Dos versiones de la misma lista en el cambio de turno</div>\n\n== Dos versiones de la misma lista en el cambio de turno ==\nEn [[El relevo de equipo que dejó una lista más clara]] encontramos dos copias de un documento. ¿Cómo evitamos que la siguiente persona consulte la versión antigua? — ~~~~\n"
+        },
+        {
+          "author": "Pedro Guacamayo Demo",
+          "append": "\n: Podemos enlazar una única página y anotar el responsable de la revisión documental. El historial permite recuperar la versión anterior sin mantener copias sueltas. — ~~~~\n"
+        },
+        {
+          "author": "Rosa Tambopata Demo",
+          "append": "\n:: Añadí un ejemplo en [[Lista colaborativa de equipamiento]]. El estado documental no significa que el equipo esté disponible ni aprobado técnicamente. — ~~~~\n\n[[Categoría:Foros]]\n[[Categoría:Casos de práctica]]\n\n<!-- gw-community:forum-4:final -->\n"
+        }
+      ]
+    },
+    {
+      "key": "forum-5",
+      "title": "Discusión:Comunidad/Atención a visitantes",
+      "base_sha256": "dec52602f0161dcbc7e297f865a9439747f372f4c1a8363781aff3012b210cd9",
+      "stages": [
+        {
+          "author": "Pedro Guacamayo Demo",
+          "text": "<div class=\"gw-practice-note\">Conversación de práctica ficticia · las firmas y revisiones se registran en MediaWiki al publicar.</div>\n\n<div class=\"gw-card-summary\">La bienvenida debería comenzar con una pregunta abierta</div>\n\n== La bienvenida debería comenzar con una pregunta abierta ==\nEn [[Una bienvenida que comenzó escuchando al visitante]] propuse preguntar qué quiere conocer cada persona antes de preparar una explicación. — ~~~~\n"
+        },
+        {
+          "author": "Rosa Tambopata Demo",
+          "append": "\n: Me ayudó repetir la consulta con otras palabras. Una respuesta demasiado general puede no resolver la pregunta del visitante. — ~~~~\n"
+        },
+        {
+          "author": "Diego Selva Demo",
+          "append": "\n:: Podemos practicar con [[Responder consultas de visitantes]] y registrar qué información necesita contraste, sin prometer servicios ni avistamientos. — ~~~~\n\n[[Categoría:Foros]]\n[[Categoría:Casos de práctica]]\n\n<!-- gw-community:forum-5:final -->\n"
+        }
+      ]
+    },
+    {
+      "key": "forum-6",
+      "title": "Discusión:Comunidad/Capacitación",
+      "base_sha256": "2c0ce1fae6a21837df875bbc925610ab77901a761f999bd5ea1bee1113199065",
+      "stages": [
+        {
+          "author": "Rosa Tambopata Demo",
+          "text": "<div class=\"gw-practice-note\">Conversación de práctica ficticia · las firmas y revisiones se registran en MediaWiki al publicar.</div>\n\n<div class=\"gw-card-summary\">Una práctica corta para aprender a contribuir</div>\n\n== Una práctica corta para aprender a contribuir ==\nLa actividad [[La primera contribución de una compañera nueva]] comienza leyendo una ficha y localizando una aclaración pequeña. — ~~~~\n"
+        },
+        {
+          "author": "Diego Selva Demo",
+          "append": "\n: Después usamos previsualización y revisamos el historial. Me resultó más claro que explicar todos los botones sin una tarea. — ~~~~\n"
+        },
+        {
+          "author": "Ana Bosque Demo",
+          "append": "\n:: Añadamos una segunda lectura de un compañero. La publicación es una decisión del usuario; GuíaIA puede ayudar a preparar la propuesta. — ~~~~\n\n[[Categoría:Foros]]\n[[Categoría:Casos de práctica]]\n\n<!-- gw-community:forum-6:final -->\n"
+        }
+      ]
+    },
+    {
+      "key": "forum-7",
+      "title": "Discusión:Comunidad/Sugerencias para la empresa",
+      "base_sha256": "46920c960dbdb8367b23d27071c1e5a2efe26d7ac607395daaef69f3c3e82dc5",
+      "stages": [
+        {
+          "author": "Diego Selva Demo",
+          "text": "<div class=\"gw-practice-note\">Conversación de práctica ficticia · las firmas y revisiones se registran en MediaWiki al publicar.</div>\n\n<div class=\"gw-card-summary\">Convertir las notas del relevo en una pequeña bitácora</div>\n\n== Convertir las notas del relevo en una pequeña bitácora ==\nPropongo que la portada muestre experiencias con su autor, imagen de referencia y enlace al historial. Así se encuentra más rápido lo que el equipo aprendió. — ~~~~\n"
+        },
+        {
+          "author": "Ana Bosque Demo",
+          "append": "\n: También conviene que el resumen diga qué pregunta resuelve cada experiencia. Las cifras de contribuciones deben seguir saliendo de MediaWiki. — ~~~~\n"
+        },
+        {
+          "author": "Luis Río Demo",
+          "append": "\n:: Podemos probar la bitácora con los casos de práctica y pedir a un compañero que encuentre una ficha sin conocer antes su título. — ~~~~\n\n[[Categoría:Foros]]\n[[Categoría:Casos de práctica]]\n\n<!-- gw-community:forum-7:final -->\n"
+        }
+      ]
+    },
+    {
+      "key": "forum-8",
+      "title": "Discusión:Comunidad/Avisos de la comunidad",
+      "base_sha256": "a6be93313214dfc74816bfc519a279053c423839b46691a257000a1d92d10c09",
+      "stages": [
+        {
+          "author": "Ana Bosque Demo",
+          "text": "<div class=\"gw-practice-note\">Conversación de práctica ficticia · las firmas y revisiones se registran en MediaWiki al publicar.</div>\n\n<div class=\"gw-card-summary\">Material de práctica disponible para la presentación</div>\n\n== Material de práctica disponible para la presentación ==\nSe añadieron casos ficticios de interpretación, documentación, atención y convivencia. Los participantes utilizan cuentas de demostración identificadas como tales. — ~~~~\n"
+        },
+        {
+          "author": "Luis Río Demo",
+          "append": "\n: Las fotografías tienen su propia procedencia y licencia. No son imágenes tomadas por los personajes del relato. — ~~~~\n"
+        },
+        {
+          "author": "María Sendero Demo",
+          "append": "\n:: Para la exposición podemos recorrer un caso, abrir sus fuentes y comparar las revisiones de dos autores. No debemos presentarlo como una actividad turística realizada. — ~~~~\n\n[[Categoría:Foros]]\n[[Categoría:Casos de práctica]]\n\n<!-- gw-community:forum-8:final -->\n"
+        }
+      ]
+    },
+    {
+      "key": "forum-9",
+      "title": "Discusión:Comunidad/Referencias para nuevas fichas",
+      "base_sha256": "79e1516ac73a2d234b714c79b8e02a6c9e23b755433a39197cbf70038f7152c0",
+      "stages": [
+        {
+          "author": "Luis Río Demo",
+          "text": "<div class=\"gw-practice-note\">Conversación de práctica ficticia · las firmas y revisiones se registran en MediaWiki al publicar.</div>\n\n<div class=\"gw-card-summary\">Una fuente útil debe responder una pregunta concreta</div>\n\n== Una fuente útil debe responder una pregunta concreta ==\nEncontré una página institucional general, pero no responde la pregunta específica del artículo. ¿La dejamos como referencia principal? — ~~~~\n"
+        },
+        {
+          "author": "María Sendero Demo",
+          "append": "\n: Podemos conservarla como punto de partida y explicar qué no confirma. [[GuíaWiki:Fuentes institucionales]] ayuda a distinguir fuentes oficiales y científicas. — ~~~~\n"
+        },
+        {
+          "author": "Carlos Collpa Demo",
+          "append": "\n:: Añadir fecha de consulta y un enlace accesible permite al siguiente compañero contrastar el dato. El catálogo aportado también tiene enlace al PDF y a su ficha. — ~~~~\n\n[[Categoría:Foros]]\n[[Categoría:Casos de práctica]]\n\n<!-- gw-community:forum-9:final -->\n"
+        }
+      ]
+    },
+    {
+      "key": "forum-10",
+      "title": "Discusión:Comunidad/Organización de documentos",
+      "base_sha256": "6eb09c7c4fe9be6e132875a44a93d58257d6427e10b42a8d79dc69639972b5b2",
+      "stages": [
+        {
+          "author": "María Sendero Demo",
+          "text": "<div class=\"gw-practice-note\">Conversación de práctica ficticia · las firmas y revisiones se registran en MediaWiki al publicar.</div>\n\n<div class=\"gw-card-summary\">Un documento enlazado se encuentra mejor que una copia sin contexto</div>\n\n== Un documento enlazado se encuentra mejor que una copia sin contexto ==\nEn el ejercicio de relevo había una lista sin versión y una nota que decía “revisar”. Reorganicé el caso en [[Del cuaderno personal a una ficha que otro guía puede continuar]]. — ~~~~\n"
+        },
+        {
+          "author": "Carlos Collpa Demo",
+          "append": "\n: Propongo que la nota enlace el documento y explique para qué se consulta, en lugar de pegar un archivo sin descripción. — ~~~~\n"
+        },
+        {
+          "author": "Elena Hoja Demo",
+          "append": "\n:: Los archivos autorizados conservan su ficha de procedencia. Si la documentación es privada, debemos utilizar el espacio de documentos privados y sus permisos. — ~~~~\n\n[[Categoría:Foros]]\n[[Categoría:Casos de práctica]]\n\n<!-- gw-community:forum-10:final -->\n"
+        }
+      ]
+    },
+    {
+      "key": "forum-11",
+      "title": "Discusión:Comunidad/Mejorar un artículo",
+      "base_sha256": "b55bbbb515bc216417e9c418c9e288437b5ecfe746a57a4e8de1db711e349300",
+      "stages": [
+        {
+          "author": "Carlos Collpa Demo",
+          "text": "<div class=\"gw-practice-note\">Conversación de práctica ficticia · las firmas y revisiones se registran en MediaWiki al publicar.</div>\n\n<div class=\"gw-card-summary\">Una revisión puede aclarar sin borrar lo anterior</div>\n\n== Una revisión puede aclarar sin borrar lo anterior ==\nEl relato de Sandoval tenía una explicación poco precisa. Propuse una sección de revisión en lugar de eliminar la primera versión. — ~~~~\n"
+        },
+        {
+          "author": "Elena Hoja Demo",
+          "append": "\n: En el historial se ve quién aportó cada parte. La comparación permite discutir el cambio concreto sin perder el contexto del primer autor. — ~~~~\n"
+        },
+        {
+          "author": "Pedro Guacamayo Demo",
+          "append": "\n:: Antes de guardar, previsualicemos y comprobemos las fuentes. Una mejora editorial no sustituye una verificación del dato. — ~~~~\n\n[[Categoría:Foros]]\n[[Categoría:Casos de práctica]]\n\n<!-- gw-community:forum-11:final -->\n"
+        }
+      ]
+    },
+    {
+      "key": "forum-12",
+      "title": "Discusión:Comunidad/Primer aporte a la wiki",
+      "base_sha256": "aa2bb431999176fa7c121865e82714679a4470b1dc8902865bd24fd9da9e873a",
+      "stages": [
+        {
+          "author": "Elena Hoja Demo",
+          "text": "<div class=\"gw-practice-note\">Conversación de práctica ficticia · las firmas y revisiones se registran en MediaWiki al publicar.</div>\n\n<div class=\"gw-card-summary\">No sé si empezar por un artículo o por una conversación</div>\n\n== No sé si empezar por un artículo o por una conversación ==\nSoy nueva en este ejercicio y quiero aclarar una frase, pero todavía no tengo una fuente que cierre la duda. — ~~~~\n"
+        },
+        {
+          "author": "Pedro Guacamayo Demo",
+          "append": "\n: Puedes comenzar con una pregunta en la discusión. [[La primera contribución de una compañera nueva]] muestra cómo preparar un aporte pequeño. — ~~~~\n"
+        },
+        {
+          "author": "Rosa Tambopata Demo",
+          "append": "\n:: Si luego redactas una propuesta, utiliza la previsualización y pide una segunda lectura. El historial conservará las versiones después de publicar. — ~~~~\n\n[[Categoría:Foros]]\n[[Categoría:Casos de práctica]]\n\n<!-- gw-community:forum-12:final -->\n"
+        }
+      ]
+    },
+    {
+      "key": "forum-13",
+      "title": "Discusión:Comunidad/Preguntas sobre el historial",
+      "base_sha256": "957c63cf4d39b87bfca49c5520cf45d74fd5bec84e53e748738d78d17d0a5e3c",
+      "stages": [
+        {
+          "author": "Pedro Guacamayo Demo",
+          "text": "<div class=\"gw-practice-note\">Conversación de práctica ficticia · las firmas y revisiones se registran en MediaWiki al publicar.</div>\n\n<div class=\"gw-card-summary\">¿Cómo comprobamos qué añadió la segunda persona?</div>\n\n== ¿Cómo comprobamos qué añadió la segunda persona? ==\nEn la experiencia de Sandoval veo dos autores, pero quiero localizar la sección que cambió el revisor. — ~~~~\n"
+        },
+        {
+          "author": "Rosa Tambopata Demo",
+          "append": "\n: Abre el historial, selecciona la versión inicial y la siguiente y pulsa comparar. La sección de revisión se añadió después de la primera publicación. — ~~~~\n"
+        },
+        {
+          "author": "Diego Selva Demo",
+          "append": "\n:: Una comparación de la misma revisión muestra “Sin diferencias”. Para demostrar colaboración deben seleccionarse dos versiones distintas; no es necesario alterar ni ocultar esa pantalla nativa. — ~~~~\n\n[[Categoría:Foros]]\n[[Categoría:Casos de práctica]]\n\n<!-- gw-community:forum-13:final -->\n"
+        }
+      ]
+    },
+    {
+      "key": "forum-14",
+      "title": "Discusión:Comunidad/Convivencia y moderación",
+      "base_sha256": "2522f5ba376fed089bdf7080cdbc6c22e1edc9785d0fa0ee25a71a4116c5f997",
+      "stages": [
+        {
+          "author": "Rosa Tambopata Demo",
+          "text": "<div class=\"gw-practice-note\">Conversación de práctica ficticia · las firmas y revisiones se registran en MediaWiki al publicar.</div>\n\n<div class=\"gw-card-summary\">Desacuerdo sobre una ficha de aves: ¿qué dejamos publicado?</div>\n\n== Desacuerdo sobre una ficha de aves: ¿qué dejamos publicado? ==\nEn [[Una diferencia de criterio resuelta con fuentes y conversación]] dos propuestas no tenían el mismo respaldo. ¿Cómo conservamos un intercambio respetuoso? — ~~~~\n"
+        },
+        {
+          "author": "Diego Selva Demo",
+          "append": "\n: Podemos pedir la fuente de cada afirmación y separar la redacción de la identificación pendiente. No hace falta atribuir mala intención a quien pregunta. — ~~~~\n"
+        },
+        {
+          "author": "Ana Bosque Demo",
+          "append": "\n:: Acordamos conservar una explicación prudente y dejar la duda en la discusión. El moderador facilita el diálogo; no sustituye la evidencia. — ~~~~\n\n[[Categoría:Foros]]\n[[Categoría:Casos de práctica]]\n\n<!-- gw-community:forum-14:final -->\n"
+        }
+      ]
+    },
+    {
+      "key": "profile-sandoval",
+      "title": "Usuario:Ana Bosque Demo",
+      "base_sha256": "7a8d0833ee7fa6c2afbcd4959003d48576e76cd62d1993ccb3a5599dbfadcd5d",
+      "stages": [
+        {
+          "author": "Ana Bosque Demo",
+          "text": "== Perfil ficticio ==\n<div class=\"gw-practice-note\">Personaje de demostración de Amazonía Expediciones S.A.C.; no representa a una persona real.</div>\n\n<div class=\"gw-card-summary\">Mi espacio de aprendizaje, aportes y conversaciones con la comunidad.</div>\n\n'''Especialidad:''' Interpretación ambiental\n\n'''Idiomas:''' Español (dato ficticio del ejercicio).\n\n== En qué colaboro ==\nEn esta práctica comparto preguntas del equipo y ayudo a convertir notas en artículos que otro compañero pueda continuar. Distingo los relatos ficticios de las referencias documentadas y utilizo la discusión para contrastar una propuesta.\n\n== Una experiencia para compartir ==\n[[Una pausa para interpretar el lago Sandoval]] — Ana comparte cómo transformó una pregunta de visitantes en una pequeña actividad de lectura del paisaje y una ficha para la comunidad.\n\n== Mi forma de aportar ==\n* Explicar el contexto y enlazar la fuente utilizada.\n* Dejar visibles las dudas pendientes de revisión.\n* Leer una propuesta de otro compañero y mejorar su claridad.\n\n== Conversaciones y seguimiento ==\n[[Discusión:Comunidad/Experiencias profesionales]] · [[Discusión:Comunidad/Capacitación]]\n\n[[:Especial:Contribuciones/Ana Bosque Demo|Consultar mis contribuciones reales en esta wiki]]\n",
+          "append": "\n<!-- gw-community:profile-sandoval:final -->\n"
+        }
+      ]
+    },
+    {
+      "key": "profile-aves",
+      "title": "Usuario:Luis Río Demo",
+      "base_sha256": "c008eeb1d0f3bd132bc4267def839c2d0cca23367a4bf214171dd12ee5a8e41f",
+      "stages": [
+        {
+          "author": "Luis Río Demo",
+          "text": "== Perfil ficticio ==\n<div class=\"gw-practice-note\">Personaje de demostración de Amazonía Expediciones S.A.C.; no representa a una persona real.</div>\n\n<div class=\"gw-card-summary\">Mi espacio de aprendizaje, aportes y conversaciones con la comunidad.</div>\n\n'''Especialidad:''' Observación de aves\n\n'''Idiomas:''' Español (dato ficticio del ejercicio).\n\n== En qué colaboro ==\nEn esta práctica comparto preguntas del equipo y ayudo a convertir notas en artículos que otro compañero pueda continuar. Distingo los relatos ficticios de las referencias documentadas y utilizo la discusión para contrastar una propuesta.\n\n== Una experiencia para compartir ==\n[[Cuando un nombre común no basta para identificar un ave]] — Luis propone una forma de registrar la duda “¿es el ave aguja?” sin convertir una identificación tentativa en un dato confirmado.\n\n== Mi forma de aportar ==\n* Explicar el contexto y enlazar la fuente utilizada.\n* Dejar visibles las dudas pendientes de revisión.\n* Leer una propuesta de otro compañero y mejorar su claridad.\n\n== Conversaciones y seguimiento ==\n[[Discusión:Comunidad/Experiencias profesionales]] · [[Discusión:Comunidad/Capacitación]]\n\n[[:Especial:Contribuciones/Luis Río Demo|Consultar mis contribuciones reales en esta wiki]]\n",
+          "append": "\n<!-- gw-community:profile-aves:final -->\n"
+        }
+      ]
+    },
+    {
+      "key": "profile-visitantes",
+      "title": "Usuario:María Sendero Demo",
+      "base_sha256": "ae779f65c9e660d6496a2bf8399c0ae0733eb6919fd7099b70f6a054e3c0c760",
+      "stages": [
+        {
+          "author": "María Sendero Demo",
+          "text": "== Perfil ficticio ==\n<div class=\"gw-practice-note\">Personaje de demostración de Amazonía Expediciones S.A.C.; no representa a una persona real.</div>\n\n<div class=\"gw-card-summary\">Mi espacio de aprendizaje, aportes y conversaciones con la comunidad.</div>\n\n'''Especialidad:''' Atención al visitante\n\n'''Idiomas:''' Español (dato ficticio del ejercicio).\n\n== En qué colaboro ==\nEn esta práctica comparto preguntas del equipo y ayudo a convertir notas en artículos que otro compañero pueda continuar. Distingo los relatos ficticios de las referencias documentadas y utilizo la discusión para contrastar una propuesta.\n\n== Una experiencia para compartir ==\n[[Una bienvenida que comenzó escuchando al visitante]] — María comparte un guion de conversación para conocer intereses, aclarar dudas y evitar promesas que el equipo no ha verificado.\n\n== Mi forma de aportar ==\n* Explicar el contexto y enlazar la fuente utilizada.\n* Dejar visibles las dudas pendientes de revisión.\n* Leer una propuesta de otro compañero y mejorar su claridad.\n\n== Conversaciones y seguimiento ==\n[[Discusión:Comunidad/Experiencias profesionales]] · [[Discusión:Comunidad/Capacitación]]\n\n[[:Especial:Contribuciones/María Sendero Demo|Consultar mis contribuciones reales en esta wiki]]\n",
+          "append": "\n<!-- gw-community:profile-visitantes:final -->\n"
+        }
+      ]
+    },
+    {
+      "key": "profile-equipo",
+      "title": "Usuario:Carlos Collpa Demo",
+      "base_sha256": "5dc81369e80948780a2510b687631dab056e2e03a0484cb8104364447044b3b1",
+      "stages": [
+        {
+          "author": "Carlos Collpa Demo",
+          "text": "== Perfil ficticio ==\n<div class=\"gw-practice-note\">Personaje de demostración de Amazonía Expediciones S.A.C.; no representa a una persona real.</div>\n\n<div class=\"gw-card-summary\">Mi espacio de aprendizaje, aportes y conversaciones con la comunidad.</div>\n\n'''Especialidad:''' Logística de recorridos\n\n'''Idiomas:''' Español (dato ficticio del ejercicio).\n\n== En qué colaboro ==\nEn esta práctica comparto preguntas del equipo y ayudo a convertir notas en artículos que otro compañero pueda continuar. Distingo los relatos ficticios de las referencias documentadas y utilizo la discusión para contrastar una propuesta.\n\n== Una experiencia para compartir ==\n[[El relevo de equipo que dejó una lista más clara]] — Carlos convierte una confusión de documentación en una lista de entrega con responsable, versión y observaciones.\n\n== Mi forma de aportar ==\n* Explicar el contexto y enlazar la fuente utilizada.\n* Dejar visibles las dudas pendientes de revisión.\n* Leer una propuesta de otro compañero y mejorar su claridad.\n\n== Conversaciones y seguimiento ==\n[[Discusión:Comunidad/Experiencias profesionales]] · [[Discusión:Comunidad/Capacitación]]\n\n[[:Especial:Contribuciones/Carlos Collpa Demo|Consultar mis contribuciones reales en esta wiki]]\n",
+          "append": "\n<!-- gw-community:profile-equipo:final -->\n"
+        }
+      ]
+    },
+    {
+      "key": "profile-capacitacion",
+      "title": "Usuario:Elena Hoja Demo",
+      "base_sha256": "b7ad4f133cbbe3b05154c42320f40546fee90853c0827e21b21e36506f55c6e4",
+      "stages": [
+        {
+          "author": "Elena Hoja Demo",
+          "text": "== Perfil ficticio ==\n<div class=\"gw-practice-note\">Personaje de demostración de Amazonía Expediciones S.A.C.; no representa a una persona real.</div>\n\n<div class=\"gw-card-summary\">Mi espacio de aprendizaje, aportes y conversaciones con la comunidad.</div>\n\n'''Especialidad:''' Capacitación\n\n'''Idiomas:''' Español (dato ficticio del ejercicio).\n\n== En qué colaboro ==\nEn esta práctica comparto preguntas del equipo y ayudo a convertir notas en artículos que otro compañero pueda continuar. Distingo los relatos ficticios de las referencias documentadas y utilizo la discusión para contrastar una propuesta.\n\n== Una experiencia para compartir ==\n[[La primera contribución de una compañera nueva]] — Elena organiza una práctica de lectura, previsualización y revisión para que un primer aporte no se quede en un mensaje aislado.\n\n== Mi forma de aportar ==\n* Explicar el contexto y enlazar la fuente utilizada.\n* Dejar visibles las dudas pendientes de revisión.\n* Leer una propuesta de otro compañero y mejorar su claridad.\n\n== Conversaciones y seguimiento ==\n[[Discusión:Comunidad/Experiencias profesionales]] · [[Discusión:Comunidad/Capacitación]]\n\n[[:Especial:Contribuciones/Elena Hoja Demo|Consultar mis contribuciones reales en esta wiki]]\n",
+          "append": "\n<!-- gw-community:profile-capacitacion:final -->\n"
+        }
+      ]
+    },
+    {
+      "key": "profile-moderacion",
+      "title": "Usuario:Pedro Guacamayo Demo",
+      "base_sha256": "810607646d204b8d49eb35b44b3ca53ea17e1abb3ba5051b7bedd3319cad3c74",
+      "stages": [
+        {
+          "author": "Pedro Guacamayo Demo",
+          "text": "== Perfil ficticio ==\n<div class=\"gw-practice-note\">Personaje de demostración de Amazonía Expediciones S.A.C.; no representa a una persona real.</div>\n\n<div class=\"gw-card-summary\">Mi espacio de aprendizaje, aportes y conversaciones con la comunidad.</div>\n\n'''Especialidad:''' Comunidad y convivencia\n\n'''Idiomas:''' Español (dato ficticio del ejercicio).\n\n== En qué colaboro ==\nEn esta práctica comparto preguntas del equipo y ayudo a convertir notas en artículos que otro compañero pueda continuar. Distingo los relatos ficticios de las referencias documentadas y utilizo la discusión para contrastar una propuesta.\n\n== Una experiencia para compartir ==\n[[Una diferencia de criterio resuelta con fuentes y conversación]] — Pedro presenta un intercambio de práctica en el que el equipo distingue desacuerdo, evidencia y decisión editorial.\n\n== Mi forma de aportar ==\n* Explicar el contexto y enlazar la fuente utilizada.\n* Dejar visibles las dudas pendientes de revisión.\n* Leer una propuesta de otro compañero y mejorar su claridad.\n\n== Conversaciones y seguimiento ==\n[[Discusión:Comunidad/Experiencias profesionales]] · [[Discusión:Comunidad/Capacitación]]\n\n[[:Especial:Contribuciones/Pedro Guacamayo Demo|Consultar mis contribuciones reales en esta wiki]]\n",
+          "append": "\n<!-- gw-community:profile-moderacion:final -->\n"
+        }
+      ]
+    },
+    {
+      "key": "profile-cultura",
+      "title": "Usuario:Rosa Tambopata Demo",
+      "base_sha256": "8f948392c53ccc30246713e1a0bbab7cab3b7a802c2ef23cc878738ee9c99f32",
+      "stages": [
+        {
+          "author": "Rosa Tambopata Demo",
+          "text": "== Perfil ficticio ==\n<div class=\"gw-practice-note\">Personaje de demostración de Amazonía Expediciones S.A.C.; no representa a una persona real.</div>\n\n<div class=\"gw-card-summary\">Mi espacio de aprendizaje, aportes y conversaciones con la comunidad.</div>\n\n'''Especialidad:''' Patrimonio cultural\n\n'''Idiomas:''' Español (dato ficticio del ejercicio).\n\n== En qué colaboro ==\nEn esta práctica comparto preguntas del equipo y ayudo a convertir notas en artículos que otro compañero pueda continuar. Distingo los relatos ficticios de las referencias documentadas y utilizo la discusión para contrastar una propuesta.\n\n== Una experiencia para compartir ==\n[[Preparar una consulta respetuosa sobre comunidades nativas]] — Rosa documenta cómo separar una consulta cultural de una supuesta autorización para visitar una comunidad.\n\n== Mi forma de aportar ==\n* Explicar el contexto y enlazar la fuente utilizada.\n* Dejar visibles las dudas pendientes de revisión.\n* Leer una propuesta de otro compañero y mejorar su claridad.\n\n== Conversaciones y seguimiento ==\n[[Discusión:Comunidad/Experiencias profesionales]] · [[Discusión:Comunidad/Capacitación]]\n\n[[:Especial:Contribuciones/Rosa Tambopata Demo|Consultar mis contribuciones reales en esta wiki]]\n",
+          "append": "\n<!-- gw-community:profile-cultura:final -->\n"
+        }
+      ]
+    },
+    {
+      "key": "profile-relevo",
+      "title": "Usuario:Diego Selva Demo",
+      "base_sha256": "ae4ef2937da46a2e1a2187c8976e64b06b11c32c19413d33eee5ad36d3b60ccd",
+      "stages": [
+        {
+          "author": "Diego Selva Demo",
+          "text": "== Perfil ficticio ==\n<div class=\"gw-practice-note\">Personaje de demostración de Amazonía Expediciones S.A.C.; no representa a una persona real.</div>\n\n<div class=\"gw-card-summary\">Mi espacio de aprendizaje, aportes y conversaciones con la comunidad.</div>\n\n'''Especialidad:''' Documentación colaborativa\n\n'''Idiomas:''' Español (dato ficticio del ejercicio).\n\n== En qué colaboro ==\nEn esta práctica comparto preguntas del equipo y ayudo a convertir notas en artículos que otro compañero pueda continuar. Distingo los relatos ficticios de las referencias documentadas y utilizo la discusión para contrastar una propuesta.\n\n== Una experiencia para compartir ==\n[[Del cuaderno personal a una ficha que otro guía puede continuar]] — Diego muestra cómo una nota incompleta se convierte en un aporte reutilizable, con fuentes, dudas y un responsable de revisión.\n\n== Mi forma de aportar ==\n* Explicar el contexto y enlazar la fuente utilizada.\n* Dejar visibles las dudas pendientes de revisión.\n* Leer una propuesta de otro compañero y mejorar su claridad.\n\n== Conversaciones y seguimiento ==\n[[Discusión:Comunidad/Experiencias profesionales]] · [[Discusión:Comunidad/Capacitación]]\n\n[[:Especial:Contribuciones/Diego Selva Demo|Consultar mis contribuciones reales en esta wiki]]\n",
+          "append": "\n<!-- gw-community:profile-relevo:final -->\n"
+        }
+      ]
+    }
+  ]
+}

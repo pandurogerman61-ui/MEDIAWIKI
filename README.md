@@ -1,5 +1,7 @@
 # GuíaWiki Amazonía
 
+La demostración incluye una bitácora ilustrada, ocho experiencias ficticias revisadas entre compañeros y quince conversaciones con firmas e historial nativos. [Recorrido para exponer la comunidad](docs/DEMOSTRACION_PRACTICA.md).
+
 La consulta para trabajadores incluye fichas bibliográficas ilustradas, nombres comunes y enlaces institucionales. Prueba «ave aguja», «otorongo», «aguaje» o «Lago Sandoval» en la búsqueda o en GuíaIA. Alcance, fuentes y mantenimiento: [guía de consulta](docs/GUIA_CONSULTA_TRABAJADORES.md).
 
 Plataforma académica para **Amazonía Expediciones S.A.C., empresa ficticia**, construida sobre MediaWiki real. Conserva artículos, revisiones, discusiones, usuarios y documentos en MariaDB.

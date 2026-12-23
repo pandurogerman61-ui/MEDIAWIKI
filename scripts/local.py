@@ -244,6 +244,8 @@ def setup():
     with (RUNTIME / "logs/setup-jobs.log").open("w", encoding="utf-8") as log:
         run_php(["maintenance/run.php", "importImages", ROOT / "data/documentos", "--user=" + env["WIKI_ADMIN"], "--comment=Documento académico de demostración. No es un manual oficial."], env, stdout=log, stderr=subprocess.STDOUT)
         run_php(["maintenance/run.php", "importImages", ROOT / "data/field-images", "--user=" + env["WIKI_ADMIN"], "--comment-ext=txt", "--extensions=jpg"], env, stdout=log, stderr=subprocess.STDOUT)
+        run_php(["maintenance/run.php", "importImages", ROOT / "data/community-images", "--user=" + env["WIKI_ADMIN"], "--comment-ext=txt", "--extensions=jpg"], env, stdout=log, stderr=subprocess.STDOUT)
+        run_php([ROOT / "scripts/seed-community.php"], env, stdout=log, stderr=subprocess.STDOUT)
         run_php(["maintenance/run.php", "runJobs", "--maxjobs=1000"], env, stdout=log, stderr=subprocess.STDOUT)
         run_php(["maintenance/run.php", "initSiteStats", "--update"], env, stdout=log, stderr=subprocess.STDOUT)
     print("Documentos, tareas e indicadores actualizados. Detalles en .runtime/logs/setup-jobs.log", flush=True)

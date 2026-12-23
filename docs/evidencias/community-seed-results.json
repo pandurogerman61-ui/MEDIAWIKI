@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "target_database": "guiawiki_restore_6c4cce88dba7",
+  "first": {
+    "writes": 78,
+    "preserved": 0
+  },
+  "repeat": {
+    "writes": 0,
+    "preserved": 40
+  },
+  "main_database_unchanged_by_seed": true
+}

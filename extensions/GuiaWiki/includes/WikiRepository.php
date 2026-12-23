@@ -53,6 +53,26 @@ class WikiRepository {
         return $items;
     }
 
+    /** Resúmenes y fotografías del contenido vigente, con lectura comprobada en ambos títulos. */
+    public function illustrated( array $items ): array {
+        foreach ( $items as &$item ) {
+            $text = $this->text( \Title::newFromText( $item['fullTitle'] ) );
+            if ( !$text ) { continue; }
+            if ( preg_match( '/<div class="gw-card-summary">([^<]+)<\/div>/u', $text, $match ) ) { $item['excerpt'] = mb_substr( $match[1], 0, 200 ); $item['hasExcerpt'] = true; }
+            $item['simulation'] = str_contains( $text, '[[Categoría:Casos de práctica]]' );
+            if ( !preg_match( '/\[\[(?:Archivo|File):([^|\]\n]+)\|/u', $text, $match ) ) { continue; }
+            $title = \Title::makeTitle( NS_FILE, trim( $match[1] ) );
+            if ( !$this->text( $title ) ) { continue; }
+            $file = $this->services->getRepoGroup()->findFile( $title );
+            if ( !$file || !$file->isLocal() ) { continue; }
+            $path = $file->getUrl();
+            if ( !str_starts_with( $path, '/' ) || str_starts_with( $path, '//' ) ) { continue; }
+            $item['image'] = $path; $item['imageCredits'] = $title->getLocalURL(); $item['hasImage'] = true;
+        }
+        unset( $item );
+        return $items;
+    }
+
     public function topics( string $query = '', int $limit = 30 ): array {
         $items = $this->pages( NS_TALK, 100, $query );
         $topics = [];
@@ -60,6 +80,8 @@ class WikiRepository {
             if ( !str_starts_with( $item['title'], 'Comunidad/' ) ) { continue; }
             $item['title'] = substr( $item['title'], strlen( 'Comunidad/' ) );
             $title = \Title::newFromText( $item['fullTitle'] );
+            $text = $this->text( $title );
+            if ( preg_match( '/<div class="gw-card-summary">([^<]+)<\/div>/u', $text, $match ) ) { $item['excerpt'] = mb_substr( $match[1], 0, 200 ); $item['hasExcerpt'] = true; }
             $item['replyUrl'] = $title->getLocalURL( [ 'action'=>'edit', 'section'=>'new' ] );
             $item['commentsKnown'] = false;
             try {

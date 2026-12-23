@@ -1,5 +1,21 @@
 # Progreso
 
+## Demostración poblada y bitácora ilustrada — 23 de diciembre de 2026
+
+El usuario pidió una demostración más completa, con experiencias de trabajadores ficticios e imágenes de Internet. Se prepararon y previsualizaron 40 páginas: ocho experiencias nuevas con dos autores, una categoría, ocho artículos iniciales ampliados, quince conversaciones con tres participantes cada una y ocho perfiles ficticios enriquecidos. La publicación por API realizó 78 ediciones con las cuentas locales, permisos de servidor, CSRF y revisión base. No se fabricaron fechas antiguas; las firmas y el historial son nativos. Los relatos no representan actividades reales.
+
+Se creó el respaldo previo `backups/20261223-164403-118052`. Sólo se sustituyeron textos que coincidían exactamente con la semilla inicial; cualquier edición ajena habría sido conservada. La repetición por API conservó las 40 páginas y produjo cero escrituras. La semilla PHP equivalente, con transformación nativa de firmas y moderación, se ejecutó en la base restaurada aislada: 78 escrituras en la primera aplicación y cero en la repetición. Los instaladores local y Docker incorporan este paquete y sus imágenes; no se reconstruyó Docker en esta intervención.
+
+Se descargaron tres fotografías libres de Wikimedia Commons: puente de Puerto Maldonado, aves en paisaje fluvial y vegetación sin identificación taxonómica. Se redujeron a JPEG, se importaron como archivos nativos sin reemplazos y se conservaron autores, licencias y procedencia. Junto con las imágenes ya disponibles, ilustran los casos sin atribuir las fotos a los personajes ficticios. Los perfiles no utilizan retratos de personas reales.
+
+La portada muestra una bitácora de hasta seis experiencias autorizadas con fotografías diferentes, resúmenes, historial y créditos. Biblioteca, naturaleza, destinos y capacitación incluyen imágenes y resúmenes del contenido vigente; los foros muestran la pregunta tratada. El motor, los comentarios, el editor y el historial siguen siendo MediaWiki. La recuperación de GuíaIA añade un aviso a las fuentes de casos ficticios para diferenciarlas de referencias institucionales.
+
+Verificación real: 40 páginas con sus autores y marcas de publicación, seis tarjetas de portada con fotos decodificadas, cuatro módulos ilustrados, quince conversaciones con 45 intervenciones firmadas e indexadas por DiscussionTools, ocho perfiles, comparación entre dos revisiones distintas y consulta real con Ollama. Pasaron 17 estados de tamaño/módulo, incluida conversación, artículo y comparación nativos en móvil, sin desbordamiento; no hubo errores JavaScript ni solicitudes del navegador a terceros. Pasó también la regresión del asistente con 18 combinaciones de módulo/tamaño, vista previa y consulta real. Las pruebas de navegador no publicaron revisiones ni cambiaron las estadísticas.
+
+La prueba de rendimiento pasó sus 18 muestras bajo 2000 ms, máximo 1378 ms, y cuatro acciones, máximo 294 ms, con los servicios locales preparados; no garantiza esa latencia en otro equipo ni incluye la generación. La API nativa registró 134 páginas, 227 ediciones, 14 archivos públicos y 10 usuarios. PHP, Python y JSON pasaron sintaxis; la revisión de 422 archivos versionables encontró cero coincidencias con seis secretos locales. Se conservaron los documentos Word del usuario.
+
+Guía de demostración: [DEMOSTRACION_PRACTICA.md](docs/DEMOSTRACION_PRACTICA.md). Evidencias: `community-demo-results.json`, `community-demo-published.json`, `community-seed-results.json`, `community-idempotence.json`, `performance-budget.json` y capturas `comunidad-*` en `docs/evidencias`.
+
 ## Referencia documental con acceso al PDF — 23 de diciembre de 2026
 
 El usuario señaló que el catálogo citado aparecía como texto sin enlace. Se adjuntó a MediaWiki una copia de consulta del PDF aportado, con sus ocho páginas y sin metadatos personales. Se conserva el original sin cambios; el documento de tercero no se añadió a GitHub ni se relicenció. Respaldo previo: `backups/20261223-163501-826873`.

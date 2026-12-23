@@ -1,0 +1,456 @@
+{
+  "passed": true,
+  "writes": false,
+  "checks": [
+    "40 páginas con autores y revisión nativos",
+    "6 experiencias ilustradas en portada y fotos/resúmenes en cuatro módulos",
+    "15 conversaciones con al menos 3 comentarios firmados e indexados",
+    "Una experiencia con dos autores y diferencias reales",
+    "8 perfiles ficticios ampliados; IA real con aviso de ficción"
+  ],
+  "viewports": [
+    {
+      "module": "inicio",
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "module": "inicio",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "module": "inicio",
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "module": "inicio",
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "module": "inicio",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "module": "inicio",
+      "width": 1920,
+      "overflow": false
+    },
+    {
+      "module": "wiki",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "module": "wiki",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "module": "naturaleza",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "module": "naturaleza",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "module": "destinos",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "module": "destinos",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "module": "capacitacion",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "module": "capacitacion",
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "module": "conversacion-nativa",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "module": "experiencia-nativa",
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "module": "comparacion-nativa",
+      "width": 390,
+      "overflow": false
+    }
+  ],
+  "pages": [
+    {
+      "title": "Una pausa para interpretar el lago Sandoval",
+      "revision": 151,
+      "authors": [
+        "Luis Río Demo",
+        "Ana Bosque Demo"
+      ]
+    },
+    {
+      "title": "Cuando un nombre común no basta para identificar un ave",
+      "revision": 153,
+      "authors": [
+        "Ana Bosque Demo",
+        "Luis Río Demo"
+      ]
+    },
+    {
+      "title": "El relevo de equipo que dejó una lista más clara",
+      "revision": 155,
+      "authors": [
+        "Diego Selva Demo",
+        "Carlos Collpa Demo"
+      ]
+    },
+    {
+      "title": "Una bienvenida que comenzó escuchando al visitante",
+      "revision": 157,
+      "authors": [
+        "Elena Hoja Demo",
+        "María Sendero Demo"
+      ]
+    },
+    {
+      "title": "Preparar una consulta respetuosa sobre comunidades nativas",
+      "revision": 159,
+      "authors": [
+        "María Sendero Demo",
+        "Rosa Tambopata Demo"
+      ]
+    },
+    {
+      "title": "Del cuaderno personal a una ficha que otro guía puede continuar",
+      "revision": 161,
+      "authors": [
+        "Carlos Collpa Demo",
+        "Diego Selva Demo"
+      ]
+    },
+    {
+      "title": "Una diferencia de criterio resuelta con fuentes y conversación",
+      "revision": 163,
+      "authors": [
+        "Rosa Tambopata Demo",
+        "Pedro Guacamayo Demo"
+      ]
+    },
+    {
+      "title": "La primera contribución de una compañera nueva",
+      "revision": 165,
+      "authors": [
+        "Diego Selva Demo",
+        "Elena Hoja Demo"
+      ]
+    },
+    {
+      "title": "Categoría:Casos de práctica",
+      "revision": 166,
+      "authors": [
+        "Administrador"
+      ]
+    },
+    {
+      "title": "Lago Sandoval",
+      "revision": 167,
+      "authors": [
+        "Ana Bosque Demo",
+        "Elena Hoja Demo"
+      ]
+    },
+    {
+      "title": "Reserva Nacional Tambopata",
+      "revision": 168,
+      "authors": [
+        "Ana Bosque Demo",
+        "Pedro Guacamayo Demo"
+      ]
+    },
+    {
+      "title": "Río Madre de Dios",
+      "revision": 169,
+      "authors": [
+        "Ana Bosque Demo",
+        "Diego Selva Demo"
+      ]
+    },
+    {
+      "title": "Bosques amazónicos",
+      "revision": 170,
+      "authors": [
+        "Ana Bosque Demo",
+        "Administrador"
+      ]
+    },
+    {
+      "title": "Registrar una experiencia profesional",
+      "revision": 171,
+      "authors": [
+        "Diego Selva Demo",
+        "Luis Río Demo"
+      ]
+    },
+    {
+      "title": "Compartir observaciones de fauna",
+      "revision": 172,
+      "authors": [
+        "Diego Selva Demo",
+        "Carlos Collpa Demo"
+      ]
+    },
+    {
+      "title": "Responder consultas de visitantes",
+      "revision": 173,
+      "authors": [
+        "Diego Selva Demo",
+        "Pedro Guacamayo Demo"
+      ]
+    },
+    {
+      "title": "Lista colaborativa de equipamiento",
+      "revision": 174,
+      "authors": [
+        "Diego Selva Demo"
+      ]
+    },
+    {
+      "title": "Discusión:Comunidad/Consultas generales",
+      "revision": 177,
+      "authors": [
+        "María Sendero Demo",
+        "Luis Río Demo",
+        "Ana Bosque Demo",
+        "Diego Selva Demo"
+      ]
+    },
+    {
+      "title": "Discusión:Comunidad/Rutas y destinos",
+      "revision": 180,
+      "authors": [
+        "Carlos Collpa Demo",
+        "María Sendero Demo",
+        "Luis Río Demo",
+        "Administrador"
+      ]
+    },
+    {
+      "title": "Discusión:Comunidad/Experiencias profesionales",
+      "revision": 183,
+      "authors": [
+        "Diego Selva Demo",
+        "Luis Río Demo",
+        "Ana Bosque Demo"
+      ]
+    },
+    {
+      "title": "Discusión:Comunidad/Flora y fauna",
+      "revision": 186,
+      "authors": [
+        "Pedro Guacamayo Demo",
+        "Elena Hoja Demo",
+        "Carlos Collpa Demo",
+        "Luis Río Demo"
+      ]
+    },
+    {
+      "title": "Discusión:Comunidad/Equipamiento turístico",
+      "revision": 189,
+      "authors": [
+        "Rosa Tambopata Demo",
+        "Pedro Guacamayo Demo",
+        "Elena Hoja Demo",
+        "María Sendero Demo"
+      ]
+    },
+    {
+      "title": "Discusión:Comunidad/Atención a visitantes",
+      "revision": 192,
+      "authors": [
+        "Diego Selva Demo",
+        "Rosa Tambopata Demo",
+        "Pedro Guacamayo Demo",
+        "Carlos Collpa Demo"
+      ]
+    },
+    {
+      "title": "Discusión:Comunidad/Capacitación",
+      "revision": 195,
+      "authors": [
+        "Ana Bosque Demo",
+        "Diego Selva Demo",
+        "Rosa Tambopata Demo",
+        "Elena Hoja Demo"
+      ]
+    },
+    {
+      "title": "Discusión:Comunidad/Sugerencias para la empresa",
+      "revision": 198,
+      "authors": [
+        "Luis Río Demo",
+        "Ana Bosque Demo",
+        "Diego Selva Demo",
+        "Pedro Guacamayo Demo"
+      ]
+    },
+    {
+      "title": "Discusión:Comunidad/Avisos de la comunidad",
+      "revision": 201,
+      "authors": [
+        "María Sendero Demo",
+        "Luis Río Demo",
+        "Ana Bosque Demo",
+        "Rosa Tambopata Demo"
+      ]
+    },
+    {
+      "title": "Discusión:Comunidad/Referencias para nuevas fichas",
+      "revision": 204,
+      "authors": [
+        "Carlos Collpa Demo",
+        "María Sendero Demo",
+        "Luis Río Demo",
+        "Diego Selva Demo"
+      ]
+    },
+    {
+      "title": "Discusión:Comunidad/Organización de documentos",
+      "revision": 207,
+      "authors": [
+        "Elena Hoja Demo",
+        "Carlos Collpa Demo",
+        "María Sendero Demo",
+        "Administrador"
+      ]
+    },
+    {
+      "title": "Discusión:Comunidad/Mejorar un artículo",
+      "revision": 210,
+      "authors": [
+        "Pedro Guacamayo Demo",
+        "Elena Hoja Demo",
+        "Carlos Collpa Demo",
+        "Ana Bosque Demo"
+      ]
+    },
+    {
+      "title": "Discusión:Comunidad/Primer aporte a la wiki",
+      "revision": 213,
+      "authors": [
+        "Rosa Tambopata Demo",
+        "Pedro Guacamayo Demo",
+        "Elena Hoja Demo",
+        "Luis Río Demo"
+      ]
+    },
+    {
+      "title": "Discusión:Comunidad/Preguntas sobre el historial",
+      "revision": 216,
+      "authors": [
+        "Diego Selva Demo",
+        "Rosa Tambopata Demo",
+        "Pedro Guacamayo Demo",
+        "María Sendero Demo"
+      ]
+    },
+    {
+      "title": "Discusión:Comunidad/Convivencia y moderación",
+      "revision": 219,
+      "authors": [
+        "Ana Bosque Demo",
+        "Diego Selva Demo",
+        "Rosa Tambopata Demo",
+        "Carlos Collpa Demo"
+      ]
+    },
+    {
+      "title": "Usuario:Ana Bosque Demo",
+      "revision": 220,
+      "authors": [
+        "Ana Bosque Demo",
+        "María Sendero Demo"
+      ]
+    },
+    {
+      "title": "Usuario:Luis Río Demo",
+      "revision": 221,
+      "authors": [
+        "Luis Río Demo",
+        "Carlos Collpa Demo"
+      ]
+    },
+    {
+      "title": "Usuario:María Sendero Demo",
+      "revision": 222,
+      "authors": [
+        "María Sendero Demo",
+        "Elena Hoja Demo"
+      ]
+    },
+    {
+      "title": "Usuario:Carlos Collpa Demo",
+      "revision": 223,
+      "authors": [
+        "Carlos Collpa Demo",
+        "Pedro Guacamayo Demo"
+      ]
+    },
+    {
+      "title": "Usuario:Elena Hoja Demo",
+      "revision": 224,
+      "authors": [
+        "Elena Hoja Demo",
+        "Rosa Tambopata Demo"
+      ]
+    },
+    {
+      "title": "Usuario:Pedro Guacamayo Demo",
+      "revision": 225,
+      "authors": [
+        "Pedro Guacamayo Demo",
+        "Diego Selva Demo"
+      ]
+    },
+    {
+      "title": "Usuario:Rosa Tambopata Demo",
+      "revision": 226,
+      "authors": [
+        "Rosa Tambopata Demo",
+        "Administrador"
+      ]
+    },
+    {
+      "title": "Usuario:Diego Selva Demo",
+      "revision": 227,
+      "authors": [
+        "Diego Selva Demo",
+        "Ana Bosque Demo"
+      ]
+    }
+  ],
+  "signed_comments": 45,
+  "ai": {
+    "provider": "ollama",
+    "mode": "verified_excerpt",
+    "simulation_notice": true
+  },
+  "statistics_unchanged": true,
+  "javascript_errors": [],
+  "remote_browser_hosts": []
+}

@@ -54,6 +54,14 @@ class PortalRenderer {
         if ( $section === 'inicio' ) {
             $data['catalogueTopics'] = $this->catalogueTopics();
             $data['hasCatalogueTopics'] = (bool)$data['catalogueTopics'];
+            $availableStories = $this->repository->illustrated( $this->repository->pages( NS_MAIN, 12, '', [ 'Casos de práctica' ] ) );
+            $data['stories'] = []; $seenImages = [];
+            foreach ( $availableStories as $story ) {
+                if ( empty( $story['image'] ) || isset( $seenImages[$story['image']] ) ) { continue; }
+                $seenImages[$story['image']] = true; $data['stories'][] = $story;
+                if ( count( $data['stories'] ) >= 6 ) { break; }
+            }
+            $data['hasStories'] = (bool)$data['stories'];
             $data['catalogueUrl'] = \Title::newFromText( 'Catálogo de actividades de Tambopata — referencia aportada' )->getLocalURL();
             $data['featured'] = $this->repository->pages( NS_MAIN, 4, '', [ 'Destinos amazónicos' ] );
             $data['recentArticles'] = $this->repository->pages( NS_MAIN, 4 );
@@ -73,7 +81,7 @@ class PortalRenderer {
             foreach ( $data['categories'] as &$item ) { $item['selected'] = $item['title'] === $category; }
             unset( $item );
             $defaults = $data['nature'] ? [ 'Flora', 'Fauna' ] : ( $section === 'destinos' ? [ 'Destinos amazónicos', 'Rutas turísticas' ] : [] );
-            $data['articles'] = $this->repository->pages( NS_MAIN, 30, $query, $category ? [ $category ] : $defaults );
+            $data['articles'] = $this->repository->illustrated( $this->repository->pages( NS_MAIN, 30, $query, $category ? [ $category ] : $defaults ) );
             $data['explorer'] = $section !== 'wiki';
             $data['explorerTitle'] = $data['nature'] ? 'Flora y fauna amazónica' : 'Rutas y destinos';
             $data['explorerDescription'] = $data['nature'] ? 'Observaciones y fichas de la comunidad: consulta fuentes y conserva la incertidumbre al identificar una especie.' : 'Conocimientos de los guías sobre el territorio. Revisa fuentes y actualización; las fichas académicas no certifican acceso, tarifas ni condiciones actuales.';
@@ -88,7 +96,7 @@ class PortalRenderer {
             unset( $item );
             $data['count'] = count( $data['articles'] ); $template = 'Library';
         } elseif ( $section === 'capacitacion' ) {
-            $data['articles'] = $this->repository->pages( [ NS_MAIN, NS_HELP ], 30, $query, [ 'Capacitación', 'Manuales', 'Buenas prácticas' ] );
+            $data['articles'] = $this->repository->illustrated( $this->repository->pages( [ NS_MAIN, NS_HELP ], 30, $query, [ 'Capacitación', 'Manuales', 'Buenas prácticas' ] ) );
             $data['count'] = count( $data['articles'] );
             $data['editingHelpUrl'] = \Title::makeTitle( NS_HELP, 'Publicar conocimientos' )->getLocalURL();
             $data['historyUrl'] = \SpecialPage::getTitleFor( 'Recentchanges' )->getLocalURL();

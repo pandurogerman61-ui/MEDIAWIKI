@@ -1,46 +1,46 @@
 {
   "passed": true,
-  "executed_at": "2026-12-23T21:30:30.189Z",
+  "executed_at": "2026-12-23T22:00:58.911Z",
   "budget_ms": 2000,
   "samples": [
     {
-      "ready_ms": 1738,
-      "interactive_ms": 1656,
-      "ttfb_ms": 410,
-      "load_ms": 1589,
-      "fcp_ms": 0,
-      "lcp_ms": 0,
-      "bytes_transferred": 1211962,
+      "ready_ms": 1011,
+      "interactive_ms": 932,
+      "ttfb_ms": 358,
+      "load_ms": 893,
+      "fcp_ms": 472,
+      "lcp_ms": 472,
+      "bytes_transferred": 1428141,
       "slowest_resources": [
         {
           "path": "/load.php",
-          "modules": "ext.guiawiki.styles|ext.visualEditor.desktopArticleTarget.noscript|skins.citizen.codex.styles|skins.citizen.icons,styles,tokens",
-          "ms": 690,
-          "bytes": 313636
+          "modules": "startup",
+          "ms": 252,
+          "bytes": 38073
         },
         {
           "path": "/extensions/GuiaWiki/resources/logo.svg",
           "modules": null,
-          "ms": 685,
+          "ms": 250,
           "bytes": 717
-        },
-        {
-          "path": "/extensions/GuiaWiki/resources/images/catalogo/guacamayos.webp",
-          "modules": null,
-          "ms": 684,
-          "bytes": 121494
-        },
-        {
-          "path": "/load.php",
-          "modules": "startup",
-          "ms": 594,
-          "bytes": 38073
         },
         {
           "path": "/load.php",
           "modules": "ext.guiawiki|jquery,site|jquery.client,textSelection|mediawiki.String,Title,api,base,cldr,cookie,jqueryMsg,language,storage,user,util|mediawiki.editfont.styles|mediawiki.libs.pluralruleparser|mediawiki.page.ready|skins.citizen.scripts",
-          "ms": 528,
+          "ms": 248,
           "bytes": 427848
+        },
+        {
+          "path": "/skins/Citizen/resources/skins.citizen.styles/fonts/RobotoFlex_latin.woff2",
+          "modules": null,
+          "ms": 226,
+          "bytes": 34600
+        },
+        {
+          "path": "/extensions/GuiaWiki/resources/icons/files.svg",
+          "modules": null,
+          "ms": 223,
+          "bytes": 519
         }
       ],
       "citizen_icon_requests": 0,
@@ -50,43 +50,43 @@
       "within_budget": true
     },
     {
-      "ready_ms": 418,
-      "interactive_ms": 368,
-      "ttfb_ms": 277,
-      "load_ms": 380,
-      "fcp_ms": 352,
-      "lcp_ms": 0,
-      "bytes_transferred": 31063,
+      "ready_ms": 316,
+      "interactive_ms": 278,
+      "ttfb_ms": 212,
+      "load_ms": 286,
+      "fcp_ms": 256,
+      "lcp_ms": 292,
+      "bytes_transferred": 31479,
       "slowest_resources": [
+        {
+          "path": "/api.php",
+          "modules": null,
+          "ms": 28,
+          "bytes": 387
+        },
         {
           "path": "/resources/assets/poweredby_mediawiki.svg",
           "modules": null,
-          "ms": 11,
+          "ms": 5,
           "bytes": 300
         },
         {
           "path": "/extensions/GuiaWiki/resources/license.svg",
           "modules": null,
-          "ms": 10,
-          "bytes": 300
-        },
-        {
-          "path": "/extensions/GuiaWiki/resources/logo.svg",
-          "modules": null,
-          "ms": 8,
+          "ms": 5,
           "bytes": 300
         },
         {
           "path": "/extensions/GuiaWiki/resources/guide.svg",
           "modules": null,
-          "ms": 6,
+          "ms": 4,
           "bytes": 300
         },
         {
-          "path": "/load.php",
-          "modules": "ext.guiawiki.styles|ext.visualEditor.desktopArticleTarget.noscript|skins.citizen.codex.styles|skins.citizen.icons,styles,tokens",
-          "ms": 0,
-          "bytes": 0
+          "path": "/extensions/GuiaWiki/resources/logo.svg",
+          "modules": null,
+          "ms": 4,
+          "bytes": 300
         }
       ],
       "citizen_icon_requests": 0,
@@ -96,43 +96,43 @@
       "within_budget": true
     },
     {
-      "ready_ms": 527,
-      "interactive_ms": 459,
-      "ttfb_ms": 362,
-      "load_ms": 477,
-      "fcp_ms": 460,
-      "lcp_ms": 496,
-      "bytes_transferred": 45889,
+      "ready_ms": 369,
+      "interactive_ms": 324,
+      "ttfb_ms": 246,
+      "load_ms": 335,
+      "fcp_ms": 304,
+      "lcp_ms": 348,
+      "bytes_transferred": 425445,
       "slowest_resources": [
         {
-          "path": "/api.php",
+          "path": "/images/9/9f/Referencia-Ara-macao.jpg",
           "modules": null,
-          "ms": 41,
-          "bytes": 387
+          "ms": 10,
+          "bytes": 98569
         },
         {
-          "path": "/extensions/GuiaWiki/resources/logo.svg",
+          "path": "/images/9/9e/Comunidad-Vegetacion-Tambopata.jpg",
           "modules": null,
-          "ms": 7,
-          "bytes": 300
+          "ms": 9,
+          "bytes": 68764
         },
         {
-          "path": "/extensions/GuiaWiki/resources/guide.svg",
+          "path": "/images/3/38/Referencia-Lago-Sandoval.jpg",
           "modules": null,
-          "ms": 6,
-          "bytes": 300
+          "ms": 9,
+          "bytes": 41313
         },
         {
-          "path": "/load.php",
-          "modules": "ext.guiawiki.styles|ext.visualEditor.desktopArticleTarget.noscript|skins.citizen.codex.styles|skins.citizen.icons,styles,tokens",
-          "ms": 0,
-          "bytes": 0
+          "path": "/images/9/9f/Referencia-Anhinga-anhinga.jpg",
+          "modules": null,
+          "ms": 9,
+          "bytes": 68878
         },
         {
-          "path": "/load.php",
-          "modules": "startup",
-          "ms": 0,
-          "bytes": 0
+          "path": "/images/8/88/Comunidad-Aves-del-rio.jpg",
+          "modules": null,
+          "ms": 8,
+          "bytes": 45812
         }
       ],
       "citizen_icon_requests": 0,
@@ -142,43 +142,43 @@
       "within_budget": true
     },
     {
-      "ready_ms": 408,
-      "interactive_ms": 351,
-      "ttfb_ms": 247,
-      "load_ms": 365,
-      "fcp_ms": 344,
-      "lcp_ms": 376,
-      "bytes_transferred": 504432,
+      "ready_ms": 299,
+      "interactive_ms": 253,
+      "ttfb_ms": 188,
+      "load_ms": 267,
+      "fcp_ms": 240,
+      "lcp_ms": 276,
+      "bytes_transferred": 643863,
       "slowest_resources": [
         {
-          "path": "/api.php",
+          "path": "/resources/assets/poweredby_mediawiki.svg",
           "modules": null,
-          "ms": 40,
-          "bytes": 387
+          "ms": 16,
+          "bytes": 300
         },
         {
           "path": "/extensions/GuiaWiki/resources/images/amazonia-dosel.webp",
           "modules": null,
-          "ms": 19,
+          "ms": 16,
           "bytes": 466332
-        },
-        {
-          "path": "/resources/assets/poweredby_mediawiki.svg",
-          "modules": null,
-          "ms": 11,
-          "bytes": 300
         },
         {
           "path": "/extensions/GuiaWiki/resources/license.svg",
           "modules": null,
-          "ms": 10,
+          "ms": 15,
           "bytes": 300
         },
         {
-          "path": "/extensions/GuiaWiki/resources/logo.svg",
+          "path": "/images/9/9e/Comunidad-Vegetacion-Tambopata.jpg",
+          "modules": null,
+          "ms": 8,
+          "bytes": 68764
+        },
+        {
+          "path": "/images/9/9f/Referencia-Anhinga-anhinga.jpg",
           "modules": null,
           "ms": 7,
-          "bytes": 300
+          "bytes": 68878
         }
       ],
       "citizen_icon_requests": 0,
@@ -188,24 +188,30 @@
       "within_budget": true
     },
     {
-      "ready_ms": 393,
-      "interactive_ms": 342,
-      "ttfb_ms": 244,
-      "load_ms": 355,
-      "fcp_ms": 328,
-      "lcp_ms": 0,
-      "bytes_transferred": 41866,
+      "ready_ms": 342,
+      "interactive_ms": 296,
+      "ttfb_ms": 231,
+      "load_ms": 304,
+      "fcp_ms": 284,
+      "lcp_ms": 312,
+      "bytes_transferred": 43607,
       "slowest_resources": [
+        {
+          "path": "/api.php",
+          "modules": null,
+          "ms": 34,
+          "bytes": 387
+        },
         {
           "path": "/extensions/GuiaWiki/resources/guide.svg",
           "modules": null,
-          "ms": 7,
+          "ms": 6,
           "bytes": 300
         },
         {
           "path": "/extensions/GuiaWiki/resources/logo.svg",
           "modules": null,
-          "ms": 7,
+          "ms": 5,
           "bytes": 300
         },
         {
@@ -217,12 +223,6 @@
         {
           "path": "/load.php",
           "modules": "startup",
-          "ms": 0,
-          "bytes": 0
-        },
-        {
-          "path": "/skins/Citizen/resources/skins.citizen.styles/fonts/RobotoFlex_latin.woff2",
-          "modules": null,
           "ms": 0,
           "bytes": 0
         }
@@ -234,36 +234,36 @@
       "within_budget": true
     },
     {
-      "ready_ms": 378,
-      "interactive_ms": 331,
-      "ttfb_ms": 244,
-      "load_ms": 343,
-      "fcp_ms": 312,
-      "lcp_ms": 0,
-      "bytes_transferred": 35224,
+      "ready_ms": 345,
+      "interactive_ms": 304,
+      "ttfb_ms": 243,
+      "load_ms": 314,
+      "fcp_ms": 292,
+      "lcp_ms": 324,
+      "bytes_transferred": 35462,
       "slowest_resources": [
-        {
-          "path": "/extensions/GuiaWiki/resources/license.svg",
-          "modules": null,
-          "ms": 9,
-          "bytes": 300
-        },
         {
           "path": "/resources/assets/poweredby_mediawiki.svg",
           "modules": null,
-          "ms": 8,
+          "ms": 5,
           "bytes": 300
         },
         {
-          "path": "/extensions/GuiaWiki/resources/guide.svg",
+          "path": "/extensions/GuiaWiki/resources/license.svg",
           "modules": null,
-          "ms": 7,
+          "ms": 5,
           "bytes": 300
         },
         {
           "path": "/extensions/GuiaWiki/resources/logo.svg",
           "modules": null,
-          "ms": 6,
+          "ms": 5,
+          "bytes": 300
+        },
+        {
+          "path": "/extensions/GuiaWiki/resources/guide.svg",
+          "modules": null,
+          "ms": 4,
           "bytes": 300
         },
         {
@@ -280,36 +280,36 @@
       "within_budget": true
     },
     {
-      "ready_ms": 375,
-      "interactive_ms": 313,
-      "ttfb_ms": 218,
-      "load_ms": 331,
-      "fcp_ms": 308,
-      "lcp_ms": 344,
-      "bytes_transferred": 34398,
+      "ready_ms": 239,
+      "interactive_ms": 201,
+      "ttfb_ms": 140,
+      "load_ms": 209,
+      "fcp_ms": 188,
+      "lcp_ms": 216,
+      "bytes_transferred": 35929,
       "slowest_resources": [
         {
           "path": "/resources/assets/poweredby_mediawiki.svg",
           "modules": null,
-          "ms": 30,
+          "ms": 6,
           "bytes": 300
         },
         {
           "path": "/extensions/GuiaWiki/resources/license.svg",
           "modules": null,
-          "ms": 29,
-          "bytes": 300
-        },
-        {
-          "path": "/extensions/GuiaWiki/resources/guide.svg",
-          "modules": null,
-          "ms": 9,
+          "ms": 5,
           "bytes": 300
         },
         {
           "path": "/extensions/GuiaWiki/resources/logo.svg",
           "modules": null,
-          "ms": 8,
+          "ms": 5,
+          "bytes": 300
+        },
+        {
+          "path": "/extensions/GuiaWiki/resources/guide.svg",
+          "modules": null,
+          "ms": 4,
           "bytes": 300
         },
         {
@@ -326,43 +326,43 @@
       "within_budget": true
     },
     {
-      "ready_ms": 1099,
-      "interactive_ms": 995,
-      "ttfb_ms": 379,
-      "load_ms": 930,
-      "fcp_ms": 496,
-      "lcp_ms": 496,
-      "bytes_transferred": 500888,
+      "ready_ms": 813,
+      "interactive_ms": 737,
+      "ttfb_ms": 255,
+      "load_ms": 692,
+      "fcp_ms": 404,
+      "lcp_ms": 404,
+      "bytes_transferred": 888382,
       "slowest_resources": [
         {
           "path": "/load.php",
-          "modules": "ext.guiawiki|jquery,site|jquery.client,textSelection|mediawiki.String,Title,api,base,cldr,cookie,jqueryMsg,language,storage,user,util|mediawiki.editfont.styles|mediawiki.libs.pluralruleparser|mediawiki.page.ready|skins.citizen.scripts,toc",
-          "ms": 399,
-          "bytes": 452951
+          "modules": "ext.cite.ux-enhancements|ext.guiawiki|jquery,site|jquery.client,textSelection|mediawiki.String,Title,api,base,cldr,cookie,jqueryMsg,language,storage,toc,user,util|mediawiki.editfont.styles|mediawiki.libs.pluralruleparser|mediawiki.page.media,ready|skins.citizen.scripts,toc",
+          "ms": 265,
+          "bytes": 458929
         },
         {
-          "path": "/skins/Citizen/resources/skins.citizen.styles/assets/images/cdxIconArrowUp.svg",
-          "modules": null,
-          "ms": 9,
-          "bytes": 528
+          "path": "/load.php",
+          "modules": "ext.cite.styles|ext.guiawiki.styles|ext.visualEditor.desktopArticleTarget.noscript|skins.citizen.codex.styles|skins.citizen.icons,styles,tokens",
+          "ms": 26,
+          "bytes": 317636
         },
         {
-          "path": "/resources/assets/poweredby_mediawiki.svg",
+          "path": "/extensions/GuiaWiki/resources/logo.svg",
           "modules": null,
-          "ms": 9,
+          "ms": 18,
           "bytes": 300
         },
         {
-          "path": "/extensions/GuiaWiki/resources/guide.svg",
+          "path": "/images/3/38/Referencia-Lago-Sandoval.jpg",
           "modules": null,
-          "ms": 8,
-          "bytes": 300
+          "ms": 12,
+          "bytes": 41313
         },
         {
-          "path": "/skins/Citizen/resources/skins.citizen.styles/assets/images/cdxIconCollapse.svg",
+          "path": "/images/thumb/3/38/Referencia-Lago-Sandoval.jpg/420px-Referencia-Lago-Sandoval.jpg",
           "modules": null,
-          "ms": 7,
-          "bytes": 517
+          "ms": 11,
+          "bytes": 15868
         }
       ],
       "citizen_icon_requests": 0,
@@ -372,43 +372,43 @@
       "within_budget": true
     },
     {
-      "ready_ms": 1438,
-      "interactive_ms": 1352,
-      "ttfb_ms": 410,
-      "load_ms": 1301,
-      "fcp_ms": 556,
-      "lcp_ms": 1388,
-      "bytes_transferred": 1417289,
+      "ready_ms": 1150,
+      "interactive_ms": 888,
+      "ttfb_ms": 262,
+      "load_ms": 844,
+      "fcp_ms": 356,
+      "lcp_ms": 932,
+      "bytes_transferred": 1426753,
       "slowest_resources": [
         {
           "path": "/load.php",
           "modules": "ext.guiawiki|jquery,moment,oojs,oojs-ui-core,oojs-ui-widgets,site|jquery.client,lengthLimit,makeCollapsible,textSelection|mediawiki.String,Title,api,base,cldr,cookie,htmlform,jqueryMsg,language,storage,user,util|mediawiki.action.history|mediawiki.editfont.styles|mediawiki.htmlform.ooui|mediawiki.libs.pluralruleparser|mediawiki.page.ready|mediawiki.widgets.DateInputWidget,visibleLengthLimit|oojs-ui-widgets.icons|oojs-ui.styles.icons-movement|skins.citizen.scripts",
-          "ms": 783,
+          "ms": 534,
           "bytes": 906980
         },
         {
           "path": "/resources/assets/poweredby_mediawiki.svg",
           "modules": null,
-          "ms": 606,
+          "ms": 430,
           "bytes": 300
         },
         {
           "path": "/extensions/GuiaWiki/resources/license.svg",
           "modules": null,
-          "ms": 605,
+          "ms": 429,
           "bytes": 300
         },
         {
           "path": "/load.php",
-          "modules": "ext.guiawiki.styles|ext.visualEditor.desktopArticleTarget.noscript|jquery.makeCollapsible.styles|mediawiki.action.history.styles|mediawiki.feedlink,helplink|mediawiki.htmlform.ooui.styles|mediawiki.htmlform.styles|mediawiki.interface.helpers.styles|mediawiki.pager.styles|mediawiki.special.changeslist|mediawiki.widgets.DateInputWidget.styles|mediawiki.widgets.styles|oojs-ui-core.icons,styles|oojs-ui.styles.indicators|skins.citizen.codex.styles|skins.citizen.icons,styles,tokens",
-          "ms": 63,
-          "bytes": 464848
+          "modules": "mediawiki.widgets.SelectWithInputWidget|mediawiki.widgets.SelectWithInputWidget.styles",
+          "ms": 91,
+          "bytes": 4009
         },
         {
-          "path": "/extensions/GuiaWiki/resources/logo.svg",
+          "path": "/api.php",
           "modules": null,
-          "ms": 46,
-          "bytes": 300
+          "ms": 70,
+          "bytes": 387
         }
       ],
       "citizen_icon_requests": 0,
@@ -418,28 +418,22 @@
       "within_budget": true
     },
     {
-      "ready_ms": 543,
-      "interactive_ms": 481,
-      "ttfb_ms": 390,
-      "load_ms": 498,
-      "fcp_ms": 460,
-      "lcp_ms": 512,
+      "ready_ms": 265,
+      "interactive_ms": 226,
+      "ttfb_ms": 157,
+      "load_ms": 237,
+      "fcp_ms": 208,
+      "lcp_ms": 248,
       "bytes_transferred": 31044,
       "slowest_resources": [
         {
           "path": "/resources/assets/poweredby_mediawiki.svg",
           "modules": null,
-          "ms": 10,
+          "ms": 8,
           "bytes": 300
         },
         {
           "path": "/extensions/GuiaWiki/resources/license.svg",
-          "modules": null,
-          "ms": 9,
-          "bytes": 300
-        },
-        {
-          "path": "/extensions/GuiaWiki/resources/guide.svg",
           "modules": null,
           "ms": 8,
           "bytes": 300
@@ -447,7 +441,13 @@
         {
           "path": "/extensions/GuiaWiki/resources/logo.svg",
           "modules": null,
-          "ms": 8,
+          "ms": 6,
+          "bytes": 300
+        },
+        {
+          "path": "/extensions/GuiaWiki/resources/guide.svg",
+          "modules": null,
+          "ms": 5,
           "bytes": 300
         },
         {
@@ -464,42 +464,42 @@
       "within_budget": true
     },
     {
-      "ready_ms": 408,
-      "interactive_ms": 349,
-      "ttfb_ms": 250,
-      "load_ms": 367,
-      "fcp_ms": 344,
-      "lcp_ms": 376,
-      "bytes_transferred": 612334,
+      "ready_ms": 323,
+      "interactive_ms": 283,
+      "ttfb_ms": 200,
+      "load_ms": 294,
+      "fcp_ms": 252,
+      "lcp_ms": 308,
+      "bytes_transferred": 772886,
       "slowest_resources": [
         {
-          "path": "/resources/assets/poweredby_mediawiki.svg",
+          "path": "/images/9/9e/Comunidad-Vegetacion-Tambopata.jpg",
           "modules": null,
-          "ms": 23,
-          "bytes": 300
+          "ms": 17,
+          "bytes": 68764
         },
         {
           "path": "/extensions/GuiaWiki/resources/images/amazonia-sendero.webp",
           "modules": null,
-          "ms": 23,
+          "ms": 16,
           "bytes": 573494
         },
         {
-          "path": "/extensions/GuiaWiki/resources/license.svg",
+          "path": "/images/1/14/Comunidad-Puerto-Maldonado.jpg",
           "modules": null,
-          "ms": 13,
-          "bytes": 300
+          "ms": 16,
+          "bytes": 49457
         },
         {
-          "path": "/extensions/GuiaWiki/resources/logo.svg",
+          "path": "/images/3/38/Referencia-Lago-Sandoval.jpg",
           "modules": null,
-          "ms": 7,
-          "bytes": 300
+          "ms": 9,
+          "bytes": 41313
         },
         {
           "path": "/extensions/GuiaWiki/resources/guide.svg",
           "modules": null,
-          "ms": 5,
+          "ms": 6,
           "bytes": 300
         }
       ],
@@ -510,36 +510,82 @@
       "within_budget": true
     },
     {
-      "ready_ms": 377,
-      "interactive_ms": 313,
-      "ttfb_ms": 218,
-      "load_ms": 327,
-      "fcp_ms": 296,
-      "lcp_ms": 344,
-      "bytes_transferred": 34654,
+      "ready_ms": 352,
+      "interactive_ms": 303,
+      "ttfb_ms": 234,
+      "load_ms": 316,
+      "fcp_ms": 288,
+      "lcp_ms": 328,
+      "bytes_transferred": 414843,
+      "slowest_resources": [
+        {
+          "path": "/images/9/9f/Referencia-Ara-macao.jpg",
+          "modules": null,
+          "ms": 17,
+          "bytes": 98569
+        },
+        {
+          "path": "/images/8/88/Comunidad-Aves-del-rio.jpg",
+          "modules": null,
+          "ms": 14,
+          "bytes": 45812
+        },
+        {
+          "path": "/images/9/9f/Referencia-Anhinga-anhinga.jpg",
+          "modules": null,
+          "ms": 13,
+          "bytes": 68878
+        },
+        {
+          "path": "/images/3/38/Referencia-Lago-Sandoval.jpg",
+          "modules": null,
+          "ms": 13,
+          "bytes": 41313
+        },
+        {
+          "path": "/images/9/9e/Comunidad-Vegetacion-Tambopata.jpg",
+          "modules": null,
+          "ms": 12,
+          "bytes": 68764
+        }
+      ],
+      "citizen_icon_requests": 0,
+      "assistant_visible": true,
+      "reading_visible": true,
+      "name": "capacitacion",
+      "within_budget": true
+    },
+    {
+      "ready_ms": 250,
+      "interactive_ms": 213,
+      "ttfb_ms": 167,
+      "load_ms": 227,
+      "fcp_ms": 208,
+      "lcp_ms": 232,
+      "bytes_transferred": 30242,
       "slowest_resources": [
         {
           "path": "/resources/assets/poweredby_mediawiki.svg",
           "modules": null,
-          "ms": 10,
+          "ms": 7,
           "bytes": 300
         },
         {
           "path": "/extensions/GuiaWiki/resources/license.svg",
           "modules": null,
-          "ms": 10,
+          "ms": 6,
           "bytes": 300
         },
         {
           "path": "/extensions/GuiaWiki/resources/logo.svg",
           "modules": null,
-          "ms": 7,
+          "ms": 4,
           "bytes": 300
         },
         {
           "path": "/extensions/GuiaWiki/resources/guide.svg",
           "modules": null,
-          "ms": 7,
+          "ms": 3,
           "bytes": 300
         },
         {
@@ -552,92 +598,46 @@
       "citizen_icon_requests": 0,
       "assistant_visible": true,
       "reading_visible": true,
-      "name": "capacitacion",
-      "within_budget": true
-    },
-    {
-      "ready_ms": 559,
-      "interactive_ms": 506,
-      "ttfb_ms": 414,
-      "load_ms": 527,
-      "fcp_ms": 496,
-      "lcp_ms": 528,
-      "bytes_transferred": 30629,
-      "slowest_resources": [
-        {
-          "path": "/api.php",
-          "modules": null,
-          "ms": 40,
-          "bytes": 387
-        },
-        {
-          "path": "/extensions/GuiaWiki/resources/license.svg",
-          "modules": null,
-          "ms": 38,
-          "bytes": 300
-        },
-        {
-          "path": "/resources/assets/poweredby_mediawiki.svg",
-          "modules": null,
-          "ms": 37,
-          "bytes": 300
-        },
-        {
-          "path": "/extensions/GuiaWiki/resources/guide.svg",
-          "modules": null,
-          "ms": 17,
-          "bytes": 300
-        },
-        {
-          "path": "/extensions/GuiaWiki/resources/logo.svg",
-          "modules": null,
-          "ms": 12,
-          "bytes": 300
-        }
-      ],
-      "citizen_icon_requests": 0,
-      "assistant_visible": true,
-      "reading_visible": true,
       "name": "mi-espacio",
       "within_budget": true
     },
     {
-      "ready_ms": 843,
-      "interactive_ms": 773,
-      "ttfb_ms": 247,
-      "load_ms": 725,
-      "fcp_ms": 360,
-      "lcp_ms": 360,
-      "bytes_transferred": 839146,
+      "ready_ms": 1378,
+      "interactive_ms": 1339,
+      "ttfb_ms": 214,
+      "load_ms": 1307,
+      "fcp_ms": 1060,
+      "lcp_ms": 1060,
+      "bytes_transferred": 843360,
       "slowest_resources": [
         {
           "path": "/load.php",
           "modules": "ext.echo.api,init|ext.guiawiki|jquery,oojs,site|jquery.client,textSelection|mediawiki.ForeignApi,String,Title,api,base,cldr,cookie,jqueryMsg,language,storage,user,util|mediawiki.ForeignApi.core|mediawiki.editfont.styles|mediawiki.libs.pluralruleparser|mediawiki.page.ready|skins.citizen.scripts",
-          "ms": 386,
+          "ms": 1054,
           "bytes": 465063
+        },
+        {
+          "path": "/load.php",
+          "modules": "ext.echo.styles.badge|ext.guiawiki.styles|ext.visualEditor.desktopArticleTarget.noscript|oojs-ui.styles.icons-alerts|skins.citizen.codex.styles|skins.citizen.icons,styles,tokens",
+          "ms": 791,
+          "bytes": 333765
         },
         {
           "path": "/extensions/GuiaWiki/resources/icons/settings.svg",
           "modules": null,
-          "ms": 307,
+          "ms": 249,
           "bytes": 610
         },
         {
           "path": "/extensions/GuiaWiki/resources/icons/sliders.svg",
           "modules": null,
-          "ms": 304,
+          "ms": 248,
           "bytes": 561
         },
         {
           "path": "/resources/assets/poweredby_mediawiki.svg",
           "modules": null,
-          "ms": 296,
-          "bytes": 300
-        },
-        {
-          "path": "/extensions/GuiaWiki/resources/license.svg",
-          "modules": null,
-          "ms": 295,
+          "ms": 239,
           "bytes": 300
         }
       ],
@@ -648,42 +648,42 @@
       "within_budget": true
     },
     {
-      "ready_ms": 1485,
-      "interactive_ms": 1419,
-      "ttfb_ms": 252,
-      "load_ms": 1387,
-      "fcp_ms": 392,
-      "lcp_ms": 392,
-      "bytes_transferred": 994626,
+      "ready_ms": 1085,
+      "interactive_ms": 1035,
+      "ttfb_ms": 205,
+      "load_ms": 997,
+      "fcp_ms": 312,
+      "lcp_ms": 312,
+      "bytes_transferred": 998840,
       "slowest_resources": [
         {
           "path": "/load.php",
           "modules": "startup",
-          "ms": 583,
+          "ms": 420,
           "bytes": 38073
+        },
+        {
+          "path": "/extensions/GuiaWiki/resources/logo.svg",
+          "modules": null,
+          "ms": 416,
+          "bytes": 717
         },
         {
           "path": "/skins/Citizen/resources/skins.citizen.styles/fonts/RobotoFlex_latin.woff2",
           "modules": null,
-          "ms": 525,
+          "ms": 369,
           "bytes": 34600
-        },
-        {
-          "path": "/load.php",
-          "modules": "ext.echo.api,init|ext.guiawiki|jquery,oojs,site|jquery.client,textSelection|mediawiki.ForeignApi,String,Title,api,base,cldr,cookie,jqueryMsg,language,storage,user,util|mediawiki.ForeignApi.core|mediawiki.editfont.styles|mediawiki.libs.pluralruleparser|mediawiki.page.ready|skins.citizen.scripts",
-          "ms": 518,
-          "bytes": 465063
         },
         {
           "path": "/extensions/GuiaWiki/resources/icons/files.svg",
           "modules": null,
-          "ms": 516,
+          "ms": 362,
           "bytes": 519
         },
         {
           "path": "/extensions/GuiaWiki/resources/icons/settings.svg",
           "modules": null,
-          "ms": 515,
+          "ms": 361,
           "bytes": 610
         }
       ],
@@ -694,43 +694,43 @@
       "within_budget": true
     },
     {
-      "ready_ms": 1426,
-      "interactive_ms": 1335,
-      "ttfb_ms": 298,
-      "load_ms": 1278,
-      "fcp_ms": 604,
-      "lcp_ms": 604,
-      "bytes_transferred": 1116289,
+      "ready_ms": 1167,
+      "interactive_ms": 1120,
+      "ttfb_ms": 324,
+      "load_ms": 1078,
+      "fcp_ms": 552,
+      "lcp_ms": 552,
+      "bytes_transferred": 1121933,
       "slowest_resources": [
-        {
-          "path": "/load.php",
-          "modules": "startup",
-          "ms": 571,
-          "bytes": 38073
-        },
-        {
-          "path": "/extensions/GuiaWiki/resources/logo.svg",
-          "modules": null,
-          "ms": 569,
-          "bytes": 717
-        },
         {
           "path": "/skins/Citizen/resources/skins.citizen.styles/fonts/RobotoFlex_latin.woff2",
           "modules": null,
-          "ms": 519,
+          "ms": 440,
           "bytes": 34600
         },
         {
           "path": "/extensions/GuiaWiki/resources/icons/spark.svg",
           "modules": null,
-          "ms": 506,
+          "ms": 427,
           "bytes": 528
         },
         {
           "path": "/extensions/GuiaWiki/resources/icons/files.svg",
           "modules": null,
-          "ms": 504,
+          "ms": 427,
           "bytes": 519
+        },
+        {
+          "path": "/load.php",
+          "modules": "startup",
+          "ms": 423,
+          "bytes": 38073
+        },
+        {
+          "path": "/extensions/GuiaWiki/resources/logo.svg",
+          "modules": null,
+          "ms": 418,
+          "bytes": 717
         }
       ],
       "citizen_icon_requests": 0,
@@ -740,24 +740,24 @@
       "within_budget": true
     },
     {
-      "ready_ms": 417,
-      "interactive_ms": 366,
-      "ttfb_ms": 245,
-      "load_ms": 375,
-      "fcp_ms": 352,
-      "lcp_ms": 384,
-      "bytes_transferred": 41866,
+      "ready_ms": 588,
+      "interactive_ms": 523,
+      "ttfb_ms": 456,
+      "load_ms": 570,
+      "fcp_ms": 512,
+      "lcp_ms": 536,
+      "bytes_transferred": 43220,
       "slowest_resources": [
         {
           "path": "/extensions/GuiaWiki/resources/guide.svg",
           "modules": null,
-          "ms": 7,
+          "ms": 53,
           "bytes": 300
         },
         {
           "path": "/extensions/GuiaWiki/resources/logo.svg",
           "modules": null,
-          "ms": 7,
+          "ms": 26,
           "bytes": 300
         },
         {
@@ -786,43 +786,43 @@
       "within_budget": true
     },
     {
-      "ready_ms": 1452,
-      "interactive_ms": 1347,
-      "ttfb_ms": 255,
-      "load_ms": 1280,
-      "fcp_ms": 472,
-      "lcp_ms": 472,
-      "bytes_transferred": 1212349,
+      "ready_ms": 1107,
+      "interactive_ms": 1063,
+      "ttfb_ms": 294,
+      "load_ms": 1007,
+      "fcp_ms": 484,
+      "lcp_ms": 484,
+      "bytes_transferred": 1428141,
       "slowest_resources": [
         {
           "path": "/load.php",
           "modules": "startup",
-          "ms": 601,
+          "ms": 374,
           "bytes": 38073
         },
         {
           "path": "/extensions/GuiaWiki/resources/logo.svg",
           "modules": null,
-          "ms": 599,
+          "ms": 373,
           "bytes": 717
         },
         {
           "path": "/skins/Citizen/resources/skins.citizen.styles/fonts/RobotoFlex_latin.woff2",
           "modules": null,
-          "ms": 551,
+          "ms": 315,
           "bytes": 34600
+        },
+        {
+          "path": "/load.php",
+          "modules": "ext.guiawiki|jquery,site|jquery.client,textSelection|mediawiki.String,Title,api,base,cldr,cookie,jqueryMsg,language,storage,user,util|mediawiki.editfont.styles|mediawiki.libs.pluralruleparser|mediawiki.page.ready|skins.citizen.scripts",
+          "ms": 311,
+          "bytes": 427848
         },
         {
           "path": "/extensions/GuiaWiki/resources/icons/files.svg",
           "modules": null,
-          "ms": 536,
+          "ms": 306,
           "bytes": 519
-        },
-        {
-          "path": "/extensions/GuiaWiki/resources/icons/spark.svg",
-          "modules": null,
-          "ms": 536,
-          "bytes": 528
         }
       ],
       "citizen_icon_requests": 0,
@@ -835,22 +835,22 @@
   "actions": [
     {
       "name": "busqueda",
-      "duration_ms": 372,
+      "duration_ms": 274,
       "within_budget": true
     },
     {
       "name": "filtro-biblioteca",
-      "duration_ms": 615,
+      "duration_ms": 294,
       "within_budget": true
     },
     {
       "name": "filtro-foros",
-      "duration_ms": 427,
+      "duration_ms": 256,
       "within_budget": true
     },
     {
       "name": "filtro-comunidad",
-      "duration_ms": 436,
+      "duration_ms": 247,
       "within_budget": true
     }
   ],
@@ -859,17 +859,17 @@
   "server_preparation": {
     "pages": 3,
     "resources": 7,
-    "elapsed_ms": 9297,
+    "elapsed_ms": 7078,
     "origin": "http://localhost:8080",
     "generated_ai": false,
-    "executed_at": "2026-12-23T21:30:14.852546+00:00",
-    "php_pid": 16400
+    "executed_at": "2026-12-23T22:00:36.116146+00:00",
+    "php_pid": 28780
   },
   "statistics_before": {
-    "pages": 120,
-    "articles": 13,
-    "edits": 132,
-    "images": 10,
+    "pages": 134,
+    "articles": 29,
+    "edits": 227,
+    "images": 14,
     "users": 10,
     "activeusers": 10,
     "admins": 1,
@@ -877,16 +877,16 @@
   },
   "deferred_health_verified": true,
   "statistics_after": {
-    "pages": 120,
-    "articles": 13,
-    "edits": 132,
-    "images": 10,
+    "pages": 134,
+    "articles": 29,
+    "edits": 227,
+    "images": 14,
     "users": 10,
     "activeusers": 10,
     "admins": 1,
     "jobs": 0
   },
-  "max_ready_ms": 1738,
-  "max_action_ms": 615,
+  "max_ready_ms": 1378,
+  "max_action_ms": 294,
   "violations": []
 }
