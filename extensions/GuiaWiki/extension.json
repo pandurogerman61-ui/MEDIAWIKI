@@ -28,7 +28,7 @@
   "GroupPermissions": {"user": {"guiaia": true}, "sysop": {"guiawiki-admin": true}},
   "ResourceModules": {
     "ext.guiawiki.styles": {
-      "styles": ["resources/guiawiki.css", "resources/theme.css", "resources/layout.css", "resources/citizen.css", "resources/editorial.css"],
+      "styles": ["resources/guiawiki.css", "resources/theme.css", "resources/layout.css", "resources/citizen.css", "resources/editorial.css", "resources/wiki-portal.css"],
       "localBasePath": "",
       "remoteExtPath": "GuiaWiki"
     },

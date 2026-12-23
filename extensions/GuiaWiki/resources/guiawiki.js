@@ -44,6 +44,7 @@
             items.forEach( function ( item ) {
                 var li = element( 'li' ); li.append( safeLink( item.title, item.url ) );
                 if ( item.snippet ) { li.append( element( 'p', 'gw-muted', item.snippet ) ); }
+                if ( item.notice ) { li.append( element( 'small', 'gw-muted', item.notice ) ); }
                 if ( item.revision ) { var version = safeLink( 'Revisión ' + item.revision, item.revisionUrl ); version.className = 'gw-source-version'; li.append( version ); }
                 list.append( li );
             } );
@@ -190,7 +191,7 @@
             result.append( element( 'p', 'gw-muted', 'Revisa la propuesta. Puede contener errores y no es un procedimiento oficial de la empresa.' ) );
             if ( data.guiawiki.truncated ) { result.append( element( 'p', 'gw-notice gw-error', 'La respuesta alcanzó el límite y puede estar incompleta. Solicita una propuesta con un texto más corto antes de usarla en el borrador.' ) ); }
             if ( data.guiawiki.context_truncated ) { result.append( element( 'p', 'gw-notice', 'El contexto usa como máximo los primeros 6000 caracteres de cada fuente. Esta propuesta no cubre necesariamente todo el documento; consulta su revisión completa.' ) ); }
-            ( data.guiawiki.sources || [] ).forEach( function ( source, index ) { result.append( safeLink( '[' + ( index + 1 ) + '] ' + source.title, source.url ) ); } );
+            ( data.guiawiki.sources || [] ).forEach( function ( source, index ) { result.append( safeLink( '[' + ( index + 1 ) + '] ' + source.title, source.url ) ); if ( source.notice ) { result.append( element( 'small', 'gw-muted', source.notice ) ); } } );
             if ( draftTask && task !== 'moderate' && !data.guiawiki.truncated ) {
                 result.append( button( 'Usar esta propuesta en el borrador', function () {
                     var current = document.querySelector( '#wpTextbox1' );

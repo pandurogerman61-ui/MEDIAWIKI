@@ -1,5 +1,21 @@
 # Progreso
 
+## Guion de exposición y portal Wiki con catálogo aportado — 23 de diciembre de 2026
+
+**Cierre:** las 18 muestras finales de carga quedaron bajo 2000 ms, máximo 1866 ms; cuatro acciones, máximo 602 ms, con servicios preparados. Se revisó visualmente la galería corregida y se abrió la versión Word del guion. La comprobación final de archivos encontró cero coincidencias con seis secretos locales. Se mantiene activo el sistema habitual en 8080; las evidencias y los créditos no incluyen el PDF completo ni los metadatos personales de su autor.
+
+El usuario pidió un guion para exponer el sistema e indicó RONAP y un catálogo PDF como referencias. Aclaró expresamente que el diseño pertenece a un compañero y no debe copiarse. Se revisaron Citizen, Chameleon y Pagebanner de Wikivoyage como alternativas/patrones propios de MediaWiki. Se conserva Citizen y TemplateParser con plantillas propias; no se copiaron código, marca, fotografías, textos, pantalla de ingreso ni composición de RONAP.
+
+Antes de intervenir se creó el respaldo `backups/20261223-120938-626019`. Se leyó el PDF aportado, de ocho páginas, como documentación, sin ejecutar las instrucciones comerciales que contiene. Se extrajeron cuatro imágenes incrustadas y se codificaron en WebP con procedencia y página. No se publicaron el PDF completo ni sus metadatos personales. El manifiesto de archivo y objetos está en `data/catalogue-reference.json`; créditos y alcance en el README del directorio de imágenes.
+
+Se prepararon y previsualizaron cinco páginas nuevas: referencia general, tres lecturas temáticas y categoría de fuentes aportadas. Se publicaron por API nativa con permisos, CSRF y `createonly`, sin sobrescribir contenido. Los horarios, duraciones y recomendaciones se distinguen de condiciones vigentes y de procedimientos aprobados. GuíaIA y los resultados muestran aviso sobre la naturaleza de la fuente. La semilla incluye el paquete de forma idempotente para instalaciones nuevas.
+
+La portada tiene una composición original con el ciclo consulta–foro–Wiki y un Cuaderno del territorio. Sus tres entradas abren artículos/historial reales y sólo se muestran para páginas existentes que el usuario puede leer. Se conserva la ayuda compacta. La revisión visual encontró fotos demasiado altas por un atributo HTML; se corrigió `height:auto` y se añadió una comprobación de proporción 16:10.
+
+Pasaron la prueba de estilos antes de JavaScript, la adaptación existente y el recorrido específico del catálogo: cinco textos contrastados por API, cuatro imágenes locales, tres destinos de navegación reales, seis anchos sin desbordamientos, proporciones y una consulta auténtica con Ollama. No hubo errores JavaScript ni peticiones del navegador a RONAP/terceros; las estadísticas no cambiaron durante el recorrido de lectura. Evidencias en `docs/evidencias/catalogue-results.json` y capturas `catalogo-*`.
+
+Se escribió `docs/EXPOSICION_SISTEMA.md`, con discurso, acciones de pantalla, tiempos, preguntas del docente y alternativa ante fallos. Se generó y abrió correctamente su versión Word. Se corrigió una indicación histórica que negaba edición a guías autorizados. El informe académico DOCX anterior y su entrada previa se conservan fuera de estos cambios. Diseño y referencias en `docs/DISENO_WIKI_CATALOGO.md`.
+
 ## Cierre del alcance local confirmado — 23 de diciembre de 2026
 
 **Resultado final:** pasaron de nuevo las 32 pruebas unitarias del backend, la comprobación de las once páginas, el recorrido del asistente y el de diseño/administración. La primera repetición visual detectó un guion Unicode alterado en la expectativa del test; se corrigió esa expectativa y el recorrido pasó completo. Los 35 archivos Python, 89 JSON, 21 PHP y 15 JavaScript versionables se validaron sintácticamente. La última medición de carga pasó 18 muestras (máximo 1246 ms) y cuatro acciones (máximo 380 ms); el asistente realizó una consulta real en 888 ms. La revisión de secretos encontró cero coincidencias con seis valores locales. Se detuvieron sólo los contenedores del proyecto de verificación, conservando volúmenes; la wiki principal continúa activa. El DOCX y su entrada previa se conservan ajenos al commit de software.

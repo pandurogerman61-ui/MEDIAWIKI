@@ -185,6 +185,10 @@ node tests/documents_browser.cjs
 
 ## Documentación
 
+- [Cómo exponer el sistema en 8–10 minutos: guion y demostración](docs/EXPOSICION_SISTEMA.md).
+- [Guion de exposición en Word para leer o imprimir](docs/GUION_EXPOSICION_SISTEMA.docx).
+- [Diseño propio para MediaWiki y uso del catálogo aportado](docs/DISENO_WIKI_CATALOGO.md).
+
 - [Entrega local acordada: uso, criterios de aceptación y evidencias actuales](docs/ENTREGA_LOCAL.md).
 
 - [Rediseño del 22 de diciembre: GuíaIA compacta, destinos, capacitación y 27 requisitos](docs/REDISENO_20261222.md).

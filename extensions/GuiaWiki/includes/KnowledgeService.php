@@ -48,7 +48,8 @@ class KnowledgeService {
         return [ 'pageid'=>$title->getArticleID(), 'revision'=>$revision->getId(), 'title'=>$title->getPrefixedText(),
             'url'=>$title->getLocalURL(), 'revisionUrl'=>\SpecialPage::getTitleFor( 'PermanentLink', $revision->getId() )->getLocalURL(),
             'updated'=>wfTimestamp( TS_ISO_8601, $revision->getTimestamp() ), 'categories'=>array_map( static fn( $name )=>str_replace( '_', ' ', $name ), $categories ),
-            'text'=>mb_substr( $raw, 0, 6000 ), 'truncated'=>mb_strlen( $raw ) > 6000, 'snippet'=>mb_substr( self::plain( $raw ), 0, 280 ) ];
+            'text'=>mb_substr( $raw, 0, 6000 ), 'truncated'=>mb_strlen( $raw ) > 6000, 'snippet'=>mb_substr( self::plain( $raw ), 0, 280 ),
+            'notice'=>in_array( 'Fuentes_aportadas', $categories, true ) ? 'Fuente aportada sin fecha de publicación identificada; no confirma vigencia ni aprobación oficial.' : '' ];
     }
 
     private function native( string $query, string $what ): array {

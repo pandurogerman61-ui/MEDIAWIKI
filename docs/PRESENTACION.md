@@ -1,5 +1,7 @@
 # Exposición y propuesta comercial
 
+Guion vigente, centrado en la demostración del sistema y el catálogo aportado: [EXPOSICION_SISTEMA.md](EXPOSICION_SISTEMA.md). Incluye qué decir, qué pulsar y respuestas para el docente. Diseño propio y plantillas evaluadas: [DISENO_WIKI_CATALOGO.md](DISENO_WIKI_CATALOGO.md).
+
 ## Preparación de la entrega local
 
 El docente considera suficiente la ejecución local, según lo indicado por el usuario. La exposición se centra en **Wikis, Foros y Comunidades con MediaWiki real**. No requiere servidor cloud, dominio ni funcionamiento con la laptop apagada.
@@ -22,8 +24,8 @@ La solución conserva el conocimiento en páginas versionadas, enlaza discusione
 | --- | --- |
 | 0:00–1:00 | Presentar el problema simulado y aclarar que empresa, perfiles y procedimientos iniciales son ficticios. |
 | 1:00–2:00 | Iniciar sesión como guía, abrir Inicio, buscar Sandoval y mostrar resultados reales. Explicar que una ficha de demostración no contiene tarifas ni condiciones oficiales. |
-| 2:00–3:30 | Como guía, proponer un cambio en el foro y editar su propio perfil. Como administrador, revisar fuentes, previsualizar y publicar un artículo de práctica. |
-| 3:30–4:30 | Comparar revisiones y mostrar quién realizó cada aporte; confirmar que una cuenta normal no puede editar artículos. |
+| 2:00–3:30 | Como guía autorizado, revisar fuentes, previsualizar y publicar un artículo de práctica. Usar otra cuenta para añadir un aporte. |
+| 3:30–4:30 | Comparar revisiones y mostrar quién realizó cada aporte; explicar grupos de colaboración y administración restringida. |
 | 4:30–5:30 | Abrir los foros y crear un tema firmado. Responder con otra cuenta. Diferenciar foro de mensajería instantánea. |
 | 5:30–6:30 | Mostrar la biblioteca y descargar el PDF de bienvenida. Si se sube otro archivo, indicar su origen y autorización. |
 | 6:30–7:30 | Escribir un término de prueba en un borrador, mostrar la advertencia y preparar el reemplazo por asteriscos. Explicar el control adicional en servidor. |

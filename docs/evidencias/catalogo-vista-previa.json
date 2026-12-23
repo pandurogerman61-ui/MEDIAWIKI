@@ -1,0 +1,33 @@
+{
+  "base": "http://127.0.0.1:8080",
+  "pack": "catalogue-content.json",
+  "applied": false,
+  "pages": [
+    {
+      "title": "Categoría:Fuentes aportadas",
+      "status": "previewed",
+      "sha256": "a94d8066234a26beec269fcc024463e212ea21d35c6b49b724a1d8f7da0ff2ab"
+    },
+    {
+      "title": "Catálogo de actividades de Tambopata — referencia aportada",
+      "status": "previewed",
+      "sha256": "8fdd0c2cdb413dcf278abeae4c6546a991b94435318065eeca27284d521cfa13"
+    },
+    {
+      "title": "Lago Yacumama — referencia del catálogo",
+      "status": "previewed",
+      "sha256": "a459ef10b9a55603486ae2022d15ebb9aa840d5c8e1c90fb48a36f7506897091"
+    },
+    {
+      "title": "Collpas de loros y guacamayos — referencia del catálogo",
+      "status": "previewed",
+      "sha256": "7ade29e289c5d177ace9ad13b5025b6cac644af7a824f1eb24872a46a39a4307"
+    },
+    {
+      "title": "Observación nocturna de fauna — referencia del catálogo",
+      "status": "previewed",
+      "sha256": "d6449a1e0707a297ea3df04767f7122ce883a846a6e40ed4f3609ad72de27a5b"
+    }
+  ],
+  "overwritten": 0
+}

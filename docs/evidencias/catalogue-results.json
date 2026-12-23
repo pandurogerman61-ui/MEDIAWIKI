@@ -1,0 +1,135 @@
+{
+  "passed": true,
+  "checks": [
+    "Cinco páginas del catálogo coinciden con el paquete revisado, sin modificar artículos anteriores",
+    "Cuatro imágenes WebP locales con procedencia, tres artículos/historial accesibles y seis anchos sin desbordamiento",
+    "Consulta real con Ollama y aviso de fuente aportada; sin marcas Wiki ni llamadas del navegador a RONAP/terceros"
+  ],
+  "viewports": [
+    {
+      "width": 360,
+      "overflow": false
+    },
+    {
+      "width": 390,
+      "overflow": false
+    },
+    {
+      "width": 768,
+      "overflow": false
+    },
+    {
+      "width": 1024,
+      "overflow": false
+    },
+    {
+      "width": 1440,
+      "overflow": false
+    },
+    {
+      "width": 1920,
+      "overflow": false
+    }
+  ],
+  "images": [
+    {
+      "url": "/extensions/GuiaWiki/resources/images/catalogo/guacamayos.webp",
+      "width": 919,
+      "height": 611
+    },
+    {
+      "url": "/extensions/GuiaWiki/resources/images/catalogo/laguna-atardecer.webp",
+      "width": 818,
+      "height": 480
+    },
+    {
+      "url": "/extensions/GuiaWiki/resources/images/catalogo/collpa-loros.webp",
+      "width": 621,
+      "height": 382
+    },
+    {
+      "url": "/extensions/GuiaWiki/resources/images/catalogo/fauna-ribera.webp",
+      "width": 619,
+      "height": 445
+    }
+  ],
+  "writes": false,
+  "ai": {
+    "provider": "ollama",
+    "mode": "verified_excerpt",
+    "text": "«El catálogo presenta actividades de interpretación del paisaje y observación de naturaleza en el entorno de Puerto Maldonado y Tambopata.» [1]",
+    "sources": [
+      {
+        "pageid": 108,
+        "revision": 120,
+        "title": "Catálogo de actividades de Tambopata — referencia aportada",
+        "url": "/index.php?title=Cat%C3%A1logo_de_actividades_de_Tambopata_%E2%80%94_referencia_aportada",
+        "revisionUrl": "/index.php?title=Especial:EnlacePermanente/120",
+        "updated": "2026-12-23T17:13:53Z",
+        "categories": [
+          "Capacitación",
+          "Fuentes aportadas"
+        ],
+        "truncated": false,
+        "snippet": "Fuente aportada para uso académico. Resumen del catálogo comercial facilitado por el usuario, sin fecha de publicación identificada. No es un procedimiento aprobado de la empresa ficticia ni confirma disponibilidad, condiciones actuales o avistamientos. El catálogo presenta activ",
+        "notice": "Fuente aportada sin fecha de publicación identificada; no confirma vigencia ni aprobación oficial.",
+        "incomplete_hint": false,
+        "kind": "Página Wiki"
+      },
+      {
+        "pageid": 110,
+        "revision": 122,
+        "title": "Collpas de loros y guacamayos — referencia del catálogo",
+        "url": "/index.php?title=Collpas_de_loros_y_guacamayos_%E2%80%94_referencia_del_cat%C3%A1logo",
+        "revisionUrl": "/index.php?title=Especial:EnlacePermanente/122",
+        "updated": "2026-12-23T17:13:55Z",
+        "categories": [
+          "Destinos amazónicos",
+          "Fuentes aportadas"
+        ],
+        "truncated": false,
+        "snippet": "Fuente aportada para uso académico. Resumen del catálogo comercial facilitado por el usuario, sin fecha de publicación identificada. No es un procedimiento aprobado de la empresa ficticia ni confirma disponibilidad, condiciones actuales o avistamientos. El documento presenta una ",
+        "notice": "Fuente aportada sin fecha de publicación identificada; no confirma vigencia ni aprobación oficial.",
+        "incomplete_hint": false,
+        "kind": "Página Wiki"
+      },
+      {
+        "pageid": 109,
+        "revision": 121,
+        "title": "Lago Yacumama — referencia del catálogo",
+        "url": "/index.php?title=Lago_Yacumama_%E2%80%94_referencia_del_cat%C3%A1logo",
+        "revisionUrl": "/index.php?title=Especial:EnlacePermanente/121",
+        "updated": "2026-12-23T17:13:54Z",
+        "categories": [
+          "Destinos amazónicos",
+          "Fuentes aportadas"
+        ],
+        "truncated": false,
+        "snippet": "Fuente aportada para uso académico. Resumen del catálogo comercial facilitado por el usuario, sin fecha de publicación identificada. No es un procedimiento aprobado de la empresa ficticia ni confirma disponibilidad, condiciones actuales o avistamientos. El apartado del lago Yacum",
+        "notice": "Fuente aportada sin fecha de publicación identificada; no confirma vigencia ni aprobación oficial.",
+        "incomplete_hint": false,
+        "kind": "Página Wiki"
+      },
+      {
+        "pageid": 111,
+        "revision": 123,
+        "title": "Observación nocturna de fauna — referencia del catálogo",
+        "url": "/index.php?title=Observaci%C3%B3n_nocturna_de_fauna_%E2%80%94_referencia_del_cat%C3%A1logo",
+        "revisionUrl": "/index.php?title=Especial:EnlacePermanente/123",
+        "updated": "2026-12-23T17:13:55Z",
+        "categories": [
+          "Fauna",
+          "Fuentes aportadas"
+        ],
+        "truncated": false,
+        "snippet": "Fuente aportada para uso académico. Resumen del catálogo comercial facilitado por el usuario, sin fecha de publicación identificada. No es un procedimiento aprobado de la empresa ficticia ni confirma disponibilidad, condiciones actuales o avistamientos. El apartado de paseo noctu",
+        "notice": "Fuente aportada sin fecha de publicación identificada; no confirma vigencia ni aprobación oficial.",
+        "incomplete_hint": false,
+        "kind": "Página Wiki"
+      }
+    ]
+  },
+  "statistics_unchanged": true,
+  "javascript_errors": [],
+  "remote_browser_hosts": []
+}

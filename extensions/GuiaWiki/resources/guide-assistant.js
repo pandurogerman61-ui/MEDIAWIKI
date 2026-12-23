@@ -118,6 +118,7 @@
                 var sources = e( 'div', 'gw-answer-sources' );
                 ( turn.data.sources || [] ).forEach( function ( source, i ) {
                     sources.append( ui.safeLink( '[' + ( i + 1 ) + '] ' + source.title, source.url ) );
+                    if ( source.notice ) { sources.append( e( 'small', 'gw-muted', source.notice ) ); }
                     if ( source.revision ) { var version = ui.safeLink( 'Revisión ' + source.revision, source.revisionUrl ); version.className = 'gw-source-version'; var date = new Date( source.updated ); sources.append( version, e( 'small', 'gw-muted', isNaN( date.getTime() ) ? '' : date.toLocaleString( 'es-PE', { timeZone:'America/Lima' } ) ) ); }
                 } );
                 response.append( sources, e( 'small', 'gw-muted', 'Puede contener errores. Revisa las fuentes antes de usar la respuesta.' ) );

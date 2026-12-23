@@ -1,0 +1,41 @@
+{
+  "source_file": "CATALOGO DE ACTIVIDAES - PUERTO MALDONADO - TAMBOPATA.pdf",
+  "source_sha256": "ac2182d5fe2a52b53d3debc73ca143b1afbddd3d8694b14f2920150f8a4abbbd",
+  "pages": 8,
+  "date_in_document": null,
+  "use": "Material aportado por el usuario para referencia e ilustracion academica. Sin atribuir autoria al proyecto ni a RONAP.",
+  "images": [
+    {
+      "file": "guacamayos.webp",
+      "page": 5,
+      "xref": 73,
+      "width": 919,
+      "height": 611,
+      "bytes": 121194
+    },
+    {
+      "file": "laguna-atardecer.webp",
+      "page": 2,
+      "xref": 36,
+      "width": 818,
+      "height": 480,
+      "bytes": 71040
+    },
+    {
+      "file": "collpa-loros.webp",
+      "page": 4,
+      "xref": 64,
+      "width": 621,
+      "height": 382,
+      "bytes": 57336
+    },
+    {
+      "file": "fauna-ribera.webp",
+      "page": 3,
+      "xref": 50,
+      "width": 619,
+      "height": 445,
+      "bytes": 35558
+    }
+  ]
+}

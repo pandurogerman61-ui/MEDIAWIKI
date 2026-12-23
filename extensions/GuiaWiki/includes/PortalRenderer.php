@@ -21,6 +21,20 @@ class PortalRenderer {
         return ContributionPolicy::articles( $this->page->getUser() );
     }
 
+    private function catalogueTopics(): array {
+        $items = [];
+        foreach ( [
+            [ 'Lago Yacumama — referencia del catálogo', 'Paisajes y lagos', 'laguna-atardecer.webp', '2', 'Leer, contrastar y documentar las experiencias del territorio.' ],
+            [ 'Collpas de loros y guacamayos — referencia del catálogo', 'Aves y collpas', 'collpa-loros.webp', '4', 'Distinguir una fotografía, una observación y una fuente verificada.' ],
+            [ 'Observación nocturna de fauna — referencia del catálogo', 'Experiencias de campo', 'fauna-ribera.webp', '3', 'Convertir una actividad relatada en preguntas para la comunidad.' ]
+        ] as $entry ) {
+            $title = \Title::newFromText( $entry[0] );
+            if ( !$title->exists() || !\MediaWiki\MediaWikiServices::getInstance()->getPermissionManager()->userCan( 'read', $this->page->getUser(), $title ) ) { continue; }
+            $items[] = [ 'title'=>$entry[0], 'label'=>$entry[1], 'image'=>$entry[2], 'page'=>$entry[3], 'description'=>$entry[4], 'url'=>$title->getLocalURL(), 'history'=>$title->getLocalURL( [ 'action'=>'history' ] ) ];
+        }
+        return $items;
+    }
+
     private function base( string $section ): array {
         return [ 'wikiUrl'=>$this->url( 'wiki' ), 'forumsUrl'=>$this->url( 'foros' ), 'communityUrl'=>$this->url( 'comunidad' ),
             'assistantUrl'=>$this->url( 'ayuda' ), 'documentsUrl'=>$this->url( 'documentos' ), 'homeUrl'=>$this->url(),
@@ -38,6 +52,9 @@ class PortalRenderer {
         $data['q'] = $query;
         $data['canCreateArticles'] = $this->canCreateArticles();
         if ( $section === 'inicio' ) {
+            $data['catalogueTopics'] = $this->catalogueTopics();
+            $data['hasCatalogueTopics'] = (bool)$data['catalogueTopics'];
+            $data['catalogueUrl'] = \Title::newFromText( 'Catálogo de actividades de Tambopata — referencia aportada' )->getLocalURL();
             $data['featured'] = $this->repository->pages( NS_MAIN, 4, '', [ 'Destinos amazónicos' ] );
             $data['recentArticles'] = $this->repository->pages( NS_MAIN, 4 );
             $data['recentFiles'] = $this->repository->pages( NS_FILE, 3 );
